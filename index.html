@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Business Intelligence — Kuis Interaktif &amp; Rangkuman UTS</title>
+  <title>Kuis Interaktif UTS — Semester 7</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">
     globalThis.tailwind = globalThis.tailwind || {};
@@ -141,6 +141,85 @@
       background: #181814;
       border-radius: 9999px;
     }
+    /* Crisp Math Formula Styling (offline-safe & responsive) */
+    .math-eq {
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 1.04em;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.22em;
+      vertical-align: middle;
+      line-height: 1.3;
+    }
+    .math-block {
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 1.12em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.35em;
+      padding: 0.65rem 1rem;
+      background: #FDF9EF;
+      border: 2px solid #181814;
+      border-radius: 10px;
+      margin: 0.4rem 0;
+      overflow-x: auto;
+    }
+    .math-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 0 0.14em;
+      line-height: 1.15;
+      font-size: 0.92em;
+    }
+    .math-num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 0.32em 0.1em;
+      text-align: center;
+    }
+    .math-den {
+      padding: 0.1em 0.32em 0;
+      text-align: center;
+    }
+    .math-sqrt {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+    }
+    .math-sqrt-sym {
+      font-size: 1.25em;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      padding-right: 1px;
+    }
+    .math-sqrt-rad {
+      border-top: 1.5px solid currentColor;
+      padding: 0.12em 0.25em 0 0.18em;
+      display: inline-flex;
+      align-items: center;
+    }
+    .math-op-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1;
+      margin: 0 0.12em;
+    }
+    .math-op-top, .math-op-bot {
+      font-size: 0.65em;
+      line-height: 1.1;
+    }
+    .math-op-sym {
+      font-size: 1.25em;
+      line-height: 0.95;
+    }
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-sunshine-yellow selection:text-ink-black">
@@ -166,21 +245,6 @@
         </div>
 
         <!-- Desktop & Tablet Navigation Pills -->
-        <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-gutter-xs p-1.5 rounded-full bg-light-surface-container-lowest border-2 border-ink-black">
-          <button type="button" data-nav="beranda" onclick="navigateTo('beranda')" class="nav-pill inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
-            <span>Beranda</span>
-          </button>
-          <button type="button" data-nav="kuis" onclick="navigateTo('kuis')" class="nav-pill inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full text-ink-black hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">stadia_controller</span>
-            <span>Kuis Interaktif</span>
-          </button>
-          <button type="button" data-nav="rangkuman" onclick="navigateTo('rangkuman')" class="nav-pill inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full text-ink-black hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
-            <span>Rangkuman</span>
-          </button>
-        </nav>
-
         <!-- Global Actions -->
         <div class="flex items-center gap-gutter-sm">
           <span id="global-points-badge" role="status" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-sunshine-yellow text-ink-black border-2 border-ink-black font-mono text-mono-md tabular-nums">
@@ -202,7 +266,7 @@
             <input id="global-search-input" type="search" placeholder="Cari topik BI (misal: ETL, Star Schema, NPS, Looker, Clustering)..." oninput="handleGlobalSearch(this.value)" class="w-full border-0 bg-transparent p-1 font-body text-body-md text-ink-black focus:ring-0">
           </div>
           <div class="flex items-center gap-2 text-label-sm font-label text-light-on-surface-variant px-2">
-            <span id="global-search-count">Ketik untuk memfilter modul &amp; rangkuman</span>
+            <span id="global-search-count">Ketik untuk mencari mata kuliah</span>
           </div>
         </div>
       </div>
@@ -220,10 +284,10 @@
             Persiapan UTS • Semester 7
           </span>
           <h1 id="portal-title" class="font-display text-display-lg-mobile md:text-display-lg text-ink-black text-balance">
-            Latihan Soal UTS &amp; <span class="text-light-primary">Rangkuman</span>
+            <span class="text-light-primary">Kuis Interaktif</span> UTS
           </h1>
           <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-2xl">
-            Uji pemahaman materi dengan kuis interaktif atau pelajari rangkuman inti per pertemuan. Pilih mata kuliah di bawah untuk mulai dalam <strong>mode latihan</strong> (langsung cek) atau <strong>mode ujian</strong> (berbatas waktu).
+            Pilih mata kuliah untuk mulai kuis interaktif dalam <strong>mode latihan</strong> (langsung cek) atau <strong>mode ujian</strong> (berbatas waktu).
           </p>
         </section>
 
@@ -246,9 +310,9 @@
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
             <span>Kembali ke Mata Kuliah</span>
           </button>
-          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sky-blue border-2 border-ink-black font-label text-label-sm text-ink-black">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
-            <span>Business Intelligence • 130 Soal</span>
+          <span id="quiz-course-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sky-blue border-2 border-ink-black font-label text-label-sm text-ink-black">
+            <span id="quiz-course-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+            <span id="quiz-course-label">Semua Mata Kuliah • 200 Soal</span>
           </span>
         </div>
 
@@ -322,7 +386,7 @@
             <div class="flex flex-col gap-gutter-md pt-1">
               <div class="flex items-center gap-2 px-3.5 py-2.5 rounded-lg bg-sunshine-yellow/35 border-2 border-ink-black text-body-md text-ink-black">
                 <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">shuffle</span>
-                <span><strong>Acak Otomatis:</strong> Urutan soal dan opsi pilihan ganda (A, B, C, D) akan selalu diacak ulang setiap kali kamu memulai atau memainkan ulang kuis.</span>
+                <span><strong>Acak Otomatis:</strong> Urutan soal dan opsi pilihan ganda (A–D / A–E) akan selalu diacak ulang setiap kali kamu memulai atau memainkan ulang kuis.</span>
               </div>
 
               <button type="button" id="btn-start-quiz" onclick="startConfiguredQuiz()" class="w-full inline-flex items-center justify-center gap-2 px-gutter-lg py-3.5 rounded-full bg-ink-black text-light-surface font-headline text-headline-sm border-2 border-ink-black hover:bg-light-primary hover:border-light-primary transition-colors duration-state-change">
@@ -520,10 +584,6 @@
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
                 <span>Ubah Kategori / Mode</span>
               </button>
-              <button type="button" onclick="navigateTo('rangkuman')" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-sky-blue text-ink-black border-2 border-ink-black font-label text-label-lg hover:bg-sunshine-yellow transition-colors">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
-                <span>Pelajari Rangkuman</span>
-              </button>
             </div>
           </section>
 
@@ -552,7 +612,7 @@
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
             <span>Kembali ke Mata Kuliah</span>
           </button>
-          <button type="button" onclick="openCourseQuiz('bi')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink-black text-light-surface border-2 border-ink-black font-label text-label-sm hover:bg-light-primary hover:border-light-primary transition-colors">
+          <button type="button" onclick="openCourseQuiz(appState.activeCourseId)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink-black text-light-surface border-2 border-ink-black font-label text-label-sm hover:bg-light-primary hover:border-light-primary transition-colors">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">stadia_controller</span>
             <span>Ke Konfigurasi Kuis</span>
           </button>
@@ -560,14 +620,14 @@
 
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
           <div>
-            <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-sunshine-yellow border-2 border-ink-black font-label text-label-sm text-ink-black mb-2">
+            <span id="summary-course-badge" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-sunshine-yellow border-2 border-ink-black font-label text-label-sm text-ink-black mb-2">
               Materi Pertemuan 1 – 9
             </span>
-            <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-ink-black">Rangkuman Business Intelligence</h1>
+            <h1 id="summary-course-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-ink-black">Rangkuman Business Intelligence</h1>
           </div>
           <div class="flex items-center gap-2 bg-light-surface-container-lowest border-2 border-ink-black rounded-full px-4 py-1.5 w-full md:w-80">
             <span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">search</span>
-            <input id="summary-search-input" type="search" placeholder="Cari istilah (misal: ETL, OLAP, NPS)..." oninput="filterSummaryContent(this.value)" class="w-full border-0 bg-transparent p-1 font-body text-body-md text-ink-black focus:ring-0">
+            <input id="summary-search-input" type="search" placeholder="Cari istilah atau rumus..." oninput="filterSummaryContent(this.value)" class="w-full border-0 bg-transparent p-1 font-body text-body-md text-ink-black focus:ring-0">
           </div>
         </div>
 
@@ -594,24 +654,6 @@
 
     </main>
 
-    <!-- Mobile Floating Pill Navigation (visible < md) -->
-    <nav aria-label="Navigasi seluler" class="md:hidden fixed bottom-4 left-4 right-4 z-40">
-      <div class="flex items-center justify-between gap-gutter-xs p-1.5 rounded-full bg-light-surface-container-lowest border-2 border-ink-black hard-shadow-sm">
-        <button type="button" data-nav="beranda" onclick="navigateTo('beranda')" class="nav-pill-mobile flex-1 inline-flex items-center justify-center gap-gutter-xs py-2.5 px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
-          <span>Beranda</span>
-        </button>
-        <button type="button" data-nav="kuis" onclick="navigateTo('kuis')" class="nav-pill-mobile flex-1 inline-flex items-center justify-center gap-gutter-xs py-2.5 px-3 rounded-full text-ink-black font-label text-label-sm">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">stadia_controller</span>
-          <span>Kuis</span>
-        </button>
-        <button type="button" data-nav="rangkuman" onclick="navigateTo('rangkuman')" class="nav-pill-mobile flex-1 inline-flex items-center justify-center gap-gutter-xs py-2.5 px-3 rounded-full text-ink-black font-label text-label-sm">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
-          <span>Rangkuman</span>
-        </button>
-      </div>
-    </nav>
-
   </div>
 
   <script>
@@ -623,6 +665,8 @@
         shortTitle: 'Business Intelligence',
         icon: 'analytics',
         accentClass: 'bg-sky-blue',
+        summaryBadge: 'Materi Pertemuan 1 – 9',
+        defaultSummaryId: 'p1',
         description: 'Arsitektur Data Warehouse, skema bintang & salju, proses ETL, analisis OLAP, pengukuran KPI & NPS, hingga prinsip desain dashboard.',
         highlights: [
           'VCLASS Pertemuan 6 (Materi 3) & Pertemuan 9 (60 Soal)',
@@ -632,13 +676,32 @@
         ],
         totalQuestions: 130,
         totalChapters: 7
+      },
+      {
+        id: 'spk',
+        title: 'Sistem Penunjang Keputusan',
+        shortTitle: 'Sistem Penunjang Keputusan',
+        icon: 'account_tree',
+        accentClass: 'bg-coral-orange',
+        summaryBadge: 'Materi Pertemuan 1 – 14',
+        defaultSummaryId: 'spk_m1_2',
+        description: 'Konsep dasar SPK & CBIS, metode optimasi (LP & Simpleks), pemodelan MADM (SAW, WP, TOPSIS, AHP), hingga BI, KM, EIS, & GDSS.',
+        highlights: [
+          'VClass 1 (P8) & VClass 2 (P10) (30 Soal)',
+          'Konsep Dasar SPK, CBIS & Sosioteknologi (P1–P2)',
+          'Optimasi, Pohon Keputusan, LP & Simpleks (P3–P4)',
+          'MADM (SAW, WP, TOPSIS, AHP) & EIS/GDSS (P5–P14)'
+        ],
+        totalQuestions: 70,
+        totalChapters: 4
       }
     ];
 
-    // ==================== DATA KATEGORI & 130 SOAL ====================
+    // ==================== DATA KATEGORI & 200 SOAL ====================
     const CATEGORIES = [
+      // --- Business Intelligence ---
       {
-        id: 'vclass_p6',
+        id: 'vclass_p6', courseId: 'bi',
         group: 'vclass',
         title: 'VCLASS Pertemuan 6 (Materi 3)',
         shortTitle: 'VCLASS P6 (Materi 3)',
@@ -647,7 +710,7 @@
         summaryModuleId: 'p3_4',
       },
       {
-        id: 'vclass_p9',
+        id: 'vclass_p9', courseId: 'bi',
         group: 'vclass',
         title: 'VCLASS Pertemuan 9',
         shortTitle: 'VCLASS P9',
@@ -656,7 +719,7 @@
         summaryModuleId: 'p8',
       },
       {
-        id: 'p1',
+        id: 'p1', courseId: 'bi',
         group: 'pertemuan',
         title: 'Pertemuan 1: Pengantar Business Intelligence',
         shortTitle: 'Pertemuan 1',
@@ -665,7 +728,7 @@
         summaryModuleId: 'p1',
       },
       {
-        id: 'p2',
+        id: 'p2', courseId: 'bi',
         group: 'pertemuan',
         title: 'Pertemuan 2: Arsitektur Keputusan & KPI',
         shortTitle: 'Pertemuan 2',
@@ -674,7 +737,7 @@
         summaryModuleId: 'p2',
       },
       {
-        id: 'p3_4',
+        id: 'p3_4', courseId: 'bi',
         group: 'pertemuan',
         title: 'Pertemuan 3 & 4: Konsep & Arsitektur Data Warehouse',
         shortTitle: 'Pertemuan 3 & 4',
@@ -683,7 +746,7 @@
         summaryModuleId: 'p3_4',
       },
       {
-        id: 'p5',
+        id: 'p5', courseId: 'bi',
         group: 'pertemuan',
         title: 'Pertemuan 5: Konsep ETL, Extract, Transform & Load',
         shortTitle: 'Pertemuan 5',
@@ -692,7 +755,7 @@
         summaryModuleId: 'p5',
       },
       {
-        id: 'p6',
+        id: 'p6', courseId: 'bi',
         group: 'pertemuan',
         title: 'Pertemuan 6: Implementasi Basis Data BI & OLAP',
         shortTitle: 'Pertemuan 6',
@@ -701,7 +764,7 @@
         summaryModuleId: 'p6',
       },
       {
-        id: 'p8',
+        id: 'p8', courseId: 'bi',
         group: 'pertemuan',
         title: 'Pertemuan 8: Jenis Analitik dan Analisis',
         shortTitle: 'Pertemuan 8',
@@ -710,13 +773,68 @@
         summaryModuleId: 'p8',
       },
       {
-        id: 'p9',
+        id: 'p9', courseId: 'bi',
         group: 'pertemuan',
         title: 'Pertemuan 9: Prinsip Desain Dashboard (Part 1)',
         shortTitle: 'Pertemuan 9',
         subtitle: 'Pengertian & Tujuan Dashboard, 6 Prinsip Desain, Strategic/Tactical/Operational, Pemilihan Visual',
         badgeColor: 'bg-light-primary text-light-on-primary',
         summaryModuleId: 'p9',
+      },
+      // --- Sistem Penunjang Keputusan ---
+      {
+        id: 'spk_vclass1', courseId: 'spk',
+        group: 'vclass',
+        title: 'VCLASS Pertemuan 8 - VClass 1',
+        shortTitle: 'VClass 1 (P8)',
+        subtitle: 'Quiz VClass 1 • Knowledge Management, Tacit/Explicit Knowledge, BI, ETL, KPI & Dashboard',
+        badgeColor: 'bg-sunshine-yellow text-ink-black',
+        summaryModuleId: 'spk_m13_14',
+      },
+      {
+        id: 'spk_vclass2', courseId: 'spk',
+        group: 'vclass',
+        title: 'VCLASS Pertemuan 10 - VClass 2',
+        shortTitle: 'VClass 2 (P10)',
+        subtitle: 'Quiz VClass 2 • TOPSIS, Fuzzy Logic, Alternatif, WP, AHP, Komponen SPK, Bobot & SAW',
+        badgeColor: 'bg-sky-blue text-ink-black',
+        summaryModuleId: 'spk_m5_12',
+      },
+      {
+        id: 'spk_p1_2', courseId: 'spk',
+        group: 'pertemuan',
+        title: 'Paket 1: Materi SPK - Pertemuan 1 - 2',
+        shortTitle: 'Pertemuan 1 - 2',
+        subtitle: 'Social Evolution, Industri 4.0, Sosioteknologi, CBIS, Fase Keputusan, Benefit/Cost & Bobot',
+        badgeColor: 'bg-coral-orange text-ink-black',
+        summaryModuleId: 'spk_m1_2',
+      },
+      {
+        id: 'spk_p3_4', courseId: 'spk',
+        group: 'pertemuan',
+        title: 'Paket 2: Materi SPK - Pertemuan 3 - 4',
+        shortTitle: 'Pertemuan 3 - 4',
+        subtitle: 'Model Heuristik, Tabel & Pohon Keputusan, Pemodelan LP, Metode Grafik & Simpleks Big-M',
+        badgeColor: 'bg-light-primary text-light-on-primary',
+        summaryModuleId: 'spk_m3_4',
+      },
+      {
+        id: 'spk_p5_12', courseId: 'spk',
+        group: 'pertemuan',
+        title: 'Paket 3: Materi SPK - Pertemuan 5 - 12',
+        shortTitle: 'Pertemuan 5 - 12',
+        subtitle: 'MADM, Rumus Normalisasi SAW, WP, TOPSIS, AHP (Skala Saaty & CR ≤ 0,1), Studi Kasus Gudang',
+        badgeColor: 'bg-light-tertiary text-light-on-tertiary',
+        summaryModuleId: 'spk_m5_12',
+      },
+      {
+        id: 'spk_p13_14', courseId: 'spk',
+        group: 'pertemuan',
+        title: 'Paket 4: Materi SPK - Pertemuan 13 - 14',
+        shortTitle: 'Pertemuan 13 - 14',
+        subtitle: 'Sifat Data, Data Warehouse & Data Mart, Analitik Bisnis, OLAP/HOLAP, KM, EIS & GDSS',
+        badgeColor: 'bg-sunshine-yellow text-ink-black',
+        summaryModuleId: 'spk_m13_14',
       }
     ];
 
@@ -2299,13 +2417,905 @@
         ],
         ans: 2,
         exp: 'Scatter Plot efektif menunjukkan korelasi/hubungan antara dua variabel numerik.'
+      },
+
+      // ===== SPK: VCLASS Pertemuan 8 - VClass 1 (20 Soal) =====
+      {
+        id: 'spkv1_1', cat: 'spk_vclass1',
+        q: 'Jika dashboard BI menunjukkan bahwa stok obat tertentu sering kosong, tindakan awal yang paling tepat adalah ….',
+        options: [
+          'Mengurangi jumlah seluruh jenis obat tanpa analisis',
+          'Menghapus indikator persediaan dari dashboard',
+          'Menelusuri pola pemakaian, persediaan, dan proses pengadaan obat',
+          'Mengabaikan data karena stok dapat berubah'
+        ],
+        ans: 2,
+        exp: 'Dashboard membantu mendeteksi masalah sehingga langkah awal yang tepat adalah menelusuri akar penyebab pada pola pemakaian, stok, dan proses pengadaan.'
+      },
+      {
+        id: 'spkv1_2', cat: 'spk_vclass1',
+        q: 'Manakah contoh keputusan yang didukung oleh hasil analisis Business Intelligence?',
+        options: [
+          'Menentukan jadwal promosi hanya berdasarkan tebakan',
+          'Mengubah target tanpa melihat hasil kinerja',
+          'Memilih pemasok berdasarkan kedekatan pribadi',
+          'Menambah persediaan produk berdasarkan pola penjualan dan prediksi permintaan'
+        ],
+        ans: 3,
+        exp: 'Keputusan berbasis BI mengandalkan data historis, pola penjualan, serta analitik prediktif.'
+      },
+      {
+        id: 'spkv1_3', cat: 'spk_vclass1',
+        q: 'Dalam siklus Knowledge Management, kegiatan menyimpan SOP, panduan, dan praktik terbaik ke dalam repositori termasuk tahap ….',
+        options: [
+          'Knowledge avoidance',
+          'Knowledge storage',
+          'Knowledge destruction',
+          'Knowledge isolation'
+        ],
+        ans: 1,
+        exp: 'Siklus KM terdiri dari Creation (penciptaan), Storage (penyimpanan), Sharing (berbagi), dan Application (penerapan).'
+      },
+      {
+        id: 'spkv1_4', cat: 'spk_vclass1',
+        q: 'Salah satu manfaat knowledge sharing antarunit dalam rumah sakit adalah ….',
+        options: [
+          'Menghambat pertukaran pengalaman',
+          'Mengurangi pengulangan kesalahan dan menyebarkan praktik kerja yang baik',
+          'Membuat setiap unit bekerja tanpa standar',
+          'Menghilangkan kebutuhan pelatihan'
+        ],
+        ans: 1,
+        exp: 'Berbagi pengetahuan mempercepat penyebaran praktik terbaik dan mencegah kesalahan berulang antarunit.'
+      },
+      {
+        id: 'spkv1_5', cat: 'spk_vclass1',
+        q: 'Seorang pegawai senior akan pensiun. Langkah Knowledge Management yang tepat untuk mengurangi risiko hilangnya pengetahuan adalah ….',
+        options: [
+          'Menunda proses transfer pengetahuan sampai pegawai keluar',
+          'Menghapus seluruh catatan pekerjaan pegawai',
+          'Membiarkan pengetahuan tetap menjadi milik pribadi pegawai',
+          'Melakukan wawancara, mentoring, dan mendokumentasikan pengalaman kerja'
+        ],
+        ans: 3,
+        exp: 'Tacit knowledge pegawai senior perlu dikonversi dan didokumentasikan melalui mentoring, wawancara, dan dokumentasi kerja.'
+      },
+      {
+        id: 'spkv1_6', cat: 'spk_vclass1',
+        q: 'Proses ETL dalam pengolahan data Business Intelligence merupakan singkatan dari ….',
+        options: [
+          'Explore, Track, List',
+          'Evaluate, Transfer, Link',
+          'Enter, Test, Launch',
+          'Extract, Transform, Load'
+        ],
+        ans: 3,
+        exp: 'ETL berarti Extract (ambil data), Transform (olah/bersihkan), dan Load (muat ke Data Warehouse).'
+      },
+      {
+        id: 'spkv1_7', cat: 'spk_vclass1',
+        q: 'Berikut ini yang termasuk sumber data untuk analisis BI pada rumah sakit adalah ….',
+        options: [
+          'Catatan pribadi yang tidak berkaitan dengan operasional',
+          'Koleksi foto kegiatan tanpa informasi pendukung',
+          'Data pendaftaran pasien, transaksi farmasi, dan data rawat inap',
+          'Daftar warna seragam pegawai saja'
+        ],
+        ans: 2,
+        exp: 'Data operasional seperti registrasi pasien, farmasi, dan rawat inap menjadi sumber data utama analitik rumah sakit.'
+      },
+      {
+        id: 'spkv1_8', cat: 'spk_vclass1',
+        q: 'Tacit knowledge merupakan jenis pengetahuan yang ….',
+        options: [
+          'Berasal dari pengalaman, keterampilan, dan intuisi seseorang',
+          'Selalu tersimpan dalam dokumen resmi',
+          'Hanya berupa angka dalam laporan keuangan',
+          'Dapat diperoleh tanpa pengalaman atau interaksi'
+        ],
+        ans: 0,
+        exp: 'Tacit knowledge bersifat personal, berasal dari pengalaman, insting, dan keahlian individu.'
+      },
+      {
+        id: 'spkv1_9', cat: 'spk_vclass1',
+        q: 'Apa fungsi dashboard dalam penerapan Business Intelligence?',
+        options: [
+          'Menggantikan sistem keamanan jaringan',
+          'Menampilkan ringkasan informasi penting secara visual',
+          'Menyimpan kata sandi seluruh pengguna',
+          'Menghapus kebutuhan terhadap basis data'
+        ],
+        ans: 1,
+        exp: 'Dashboard menyajikan ringkasan indikator dan informasi penting secara visual untuk memudahkan pemantauan.'
+      },
+      {
+        id: 'spkv1_10', cat: 'spk_vclass1',
+        q: 'Dalam konteks rumah sakit, pengelolaan pengetahuan harus memperhatikan aspek ….',
+        options: [
+          'Penggunaan akun bersama untuk semua pengguna',
+          'Penyebaran bebas seluruh data pasien kepada semua pegawai',
+          'Kerahasiaan dan keamanan informasi pasien',
+          'Penghapusan seluruh aturan akses informasi'
+        ],
+        ans: 2,
+        exp: 'Informasi medis/pasien bersifat sensitif sehingga keamanan dan kerahasiaannya harus dijaga ketat.'
+      },
+      {
+        id: 'spkv1_11', cat: 'spk_vclass1',
+        q: 'Apa tujuan utama penerapan Knowledge Management (KM) dalam organisasi?',
+        options: [
+          'Menggantikan semua komunikasi antarpegawai',
+          'Membatasi akses seluruh karyawan terhadap informasi kerja',
+          'Menghilangkan seluruh pengetahuan yang dimiliki karyawan',
+          'Mengidentifikasi, menyimpan, membagikan, dan menerapkan pengetahuan organisasi'
+        ],
+        ans: 3,
+        exp: 'KM secara sistematis menciptakan, menyimpan, membagikan, dan menerapkan pengetahuan organisasi.'
+      },
+      {
+        id: 'spkv1_12', cat: 'spk_vclass1',
+        q: 'Manakah contoh explicit knowledge dalam sebuah organisasi?',
+        options: [
+          'Keterampilan pribadi yang belum pernah didokumentasikan',
+          'Keahlian perawat yang diperoleh melalui pengalaman bertahun-tahun',
+          'Intuisi dokter saat menghadapi situasi tertentu',
+          'Dokumen Standar Operasional Prosedur (SOP)'
+        ],
+        ans: 3,
+        exp: 'Explicit knowledge adalah pengetahuan yang sudah terdokumentasi dan terstruktur, seperti SOP dan panduan sistem.'
+      },
+      {
+        id: 'spkv1_13', cat: 'spk_vclass1',
+        q: 'Mengapa organisasi perlu melakukan validasi terhadap dokumen pengetahuan?',
+        options: [
+          'Agar informasi yang dibagikan akurat, relevan, dan sesuai kebijakan',
+          'Agar dokumen lama selalu digunakan tanpa pemeriksaan',
+          'Agar hanya satu orang yang mengetahui prosedur kerja',
+          'Agar semua dokumen memiliki ukuran file yang sama'
+        ],
+        ans: 0,
+        exp: 'Validasi menjaga akurasi, relevansi, keterkinian, dan kesesuaian dokumen pengetahuan dengan kebijakan.'
+      },
+      {
+        id: 'spkv1_14', cat: 'spk_vclass1',
+        q: 'Jenis visualisasi yang paling sesuai untuk melihat tren jumlah kunjungan pasien dari bulan ke bulan adalah ….',
+        options: [
+          'Line chart',
+          'Word cloud',
+          'Diagram organisasi',
+          'Peta konsep'
+        ],
+        ans: 0,
+        exp: 'Line chart sangat tepat untuk memvisualisasikan tren perubahan dari waktu ke waktu.'
+      },
+      {
+        id: 'spkv1_15', cat: 'spk_vclass1',
+        q: 'Fitur yang paling mendukung pencarian pengetahuan pada portal Knowledge Management adalah ….',
+        options: [
+          'Mesin pencari dengan kategori dan kata kunci',
+          'Pengatur kecerahan layar',
+          'Pemutar musik',
+          'Pengubah wallpaper komputer'
+        ],
+        ans: 0,
+        exp: 'Pencarian berbasis kategori dan kata kunci memudahkan penemuan kembali dokumen pengetahuan dengan cepat.'
+      },
+      {
+        id: 'spkv1_16', cat: 'spk_vclass1',
+        q: 'Mengapa kualitas data penting dalam penerapan Business Intelligence?',
+        options: [
+          'Data yang tidak akurat dapat menghasilkan analisis dan keputusan yang keliru',
+          'Data yang tidak lengkap selalu menghasilkan keputusan lebih cepat',
+          'Kualitas data hanya memengaruhi warna dashboard',
+          'Data tidak perlu diperiksa jika jumlahnya besar'
+        ],
+        ans: 0,
+        exp: 'Kualitas data (akurasi, kelengkapan, konsistensi) menentukan keandalan hasil analitik dan keputusan.'
+      },
+      {
+        id: 'spkv1_17', cat: 'spk_vclass1',
+        q: 'Apa hubungan yang tepat antara Business Intelligence (BI) dan Knowledge Management (KM)?',
+        options: [
+          'BI dan KM tidak dapat digunakan dalam organisasi yang sama',
+          'BI hanya berfungsi menyimpan pengalaman karyawan',
+          'KM hanya digunakan untuk menghitung penjualan',
+          'BI membantu menganalisis data, sedangkan KM membantu mengelola dan membagikan pengetahuan organisasi'
+        ],
+        ans: 3,
+        exp: 'BI berfokus pada pengolahan dan analisis data menjadi wawasan, sementara KM mengelola serta membagikan pengetahuan organisasi.'
+      },
+      {
+        id: 'spkv1_18', cat: 'spk_vclass1',
+        q: 'Rumah sakit ingin mengetahui rata-rata waktu pasien menunggu sebelum diperiksa dokter. Indikator yang paling tepat digunakan adalah ….',
+        options: [
+          'Rata-rata waktu tunggu pasien',
+          'Jumlah komputer di rumah sakit',
+          'Tingkat pergantian karyawan',
+          'Jumlah rapat manajemen'
+        ],
+        ans: 0,
+        exp: 'Indikator harus mengukur aspek kinerja yang relevan langsung dengan tujuan pemantauan, yakni rata-rata waktu tunggu pasien.'
+      },
+      {
+        id: 'spkv1_19', cat: 'spk_vclass1',
+        q: 'Apa tujuan utama penerapan Business Intelligence (BI) dalam organisasi?',
+        options: [
+          'Mengubah data menjadi informasi dan insight untuk mendukung keputusan',
+          'Menggantikan seluruh peran manajer dalam mengambil keputusan',
+          'Mengelola jadwal kerja karyawan saja',
+          'Menyimpan seluruh dokumen tanpa melakukan analisis'
+        ],
+        ans: 0,
+        exp: 'BI bertujuan mengolah data menjadi informasi dan wawasan strategis guna mendukung pengambil keputusan.'
+      },
+      {
+        id: 'spkv1_20', cat: 'spk_vclass1',
+        q: 'Apa yang dimaksud dengan Key Performance Indicator (KPI)?',
+        options: [
+          'Daftar seluruh pegawai dalam organisasi',
+          'Metode untuk menghapus data lama',
+          'Aplikasi untuk menyimpan dokumen',
+          'Ukuran yang digunakan untuk menilai pencapaian kinerja terhadap tujuan'
+        ],
+        ans: 3,
+        exp: 'KPI adalah ukuran kuantitatif untuk mengevaluasi seberapa efektif pencapaian target dan tujuan organisasi.'
+      },
+
+      // ===== SPK: VCLASS Pertemuan 10 - VClass 2 (10 Soal) =====
+      {
+        id: 'spkv2_1', cat: 'spk_vclass2',
+        q: 'Metode TOPSIS menentukan alternatif terbaik berdasarkan …',
+        options: [
+          'Jarak terdekat dari solusi ideal positif dan terjauh dari solusi ideal negatif',
+          'Urutan alternatif berdasarkan waktu input',
+          'Jumlah kriteria yang paling banyak',
+          'Nilai tertinggi pada satu kriteria saja'
+        ],
+        ans: 0,
+        exp: 'TOPSIS memilih alternatif dengan jarak terpendek ke solusi ideal positif (A⁺) dan jarak terjauh dari solusi ideal negatif (A⁻).'
+      },
+      {
+        id: 'spkv2_2', cat: 'spk_vclass2',
+        q: 'Apa yang membedakan Fuzzy Logic dari logika Boolean?',
+        options: [
+          'Fuzzy Logic tidak menggunakan aturan',
+          'Fuzzy Logic menggunakan derajat keanggotaan antara 0 dan 1',
+          'Fuzzy Logic hanya mengenal nilai benar dan salah',
+          'Fuzzy Logic tidak dapat mengolah data numerik'
+        ],
+        ans: 1,
+        exp: 'Berbeda dengan Boolean (0 atau 1), Fuzzy Logic mengenal derajat keanggotaan kontinu dalam rentang 0 sampai 1.'
+      },
+      {
+        id: 'spkv2_3', cat: 'spk_vclass2',
+        q: 'Dalam SPK, istilah alternatif merujuk pada …',
+        options: [
+          'Tingkat kepentingan suatu kriteria',
+          'Pilihan atau objek yang akan dievaluasi',
+          'Hasil akhir dari proses normalisasi',
+          'Faktor yang digunakan untuk menilai pilihan'
+        ],
+        ans: 1,
+        exp: 'Alternatif adalah pilihan-pilihan atau kandidat yang dibandingkan dalam pengambilan keputusan.'
+      },
+      {
+        id: 'spkv2_4', cat: 'spk_vclass2',
+        q: 'Apa ciri utama metode Weighted Product (WP)?',
+        options: [
+          'Hanya dapat digunakan untuk satu kriteria',
+          'Menggunakan proses penjumlahan sederhana',
+          'Menggunakan perkalian nilai kriteria yang dipangkatkan dengan bobot',
+          'Tidak memerlukan bobot kriteria'
+        ],
+        ans: 2,
+        exp: 'WP menghubungkan rating setiap atribut melalui perkalian, di mana setiap rating dipangkatkan bobotnya.'
+      },
+      {
+        id: 'spkv2_5', cat: 'spk_vclass2',
+        q: 'Metode AHP (Analytic Hierarchy Process) menggunakan teknik utama berupa …',
+        options: [
+          'Pengelompokan data secara acak',
+          'Perbandingan berpasangan (pairwise comparison)',
+          'Pengurutan data berdasarkan abjad',
+          'Perhitungan rata-rata seluruh alternatif'
+        ],
+        ans: 1,
+        exp: 'AHP menggunakan struktur hierarki dan perbandingan berpasangan (pairwise comparison) menggunakan Skala Saaty.'
+      },
+      {
+        id: 'spkv2_6', cat: 'spk_vclass2',
+        q: 'Komponen utama dalam Sistem Pendukung Keputusan (SPK) yang berfungsi mengelola dan menyimpan data adalah …',
+        options: [
+          'Subsistem antarmuka pengguna',
+          'Sistem operasi',
+          'Subsistem manajemen data',
+          'Subsistem manajemen model'
+        ],
+        ans: 2,
+        exp: 'Subsistem manajemen data menyimpan serta mengelola data yang menjadi input proses analisis SPK.'
+      },
+      {
+        id: 'spkv2_7', cat: 'spk_vclass2',
+        q: 'Apa fungsi bobot kriteria dalam metode SPK?',
+        options: [
+          'Mengubah data menjadi informasi teks',
+          'Menunjukkan tingkat kepentingan setiap kriteria',
+          'Menghapus kriteria yang tidak digunakan',
+          'Menentukan jumlah alternatif'
+        ],
+        ans: 1,
+        exp: 'Bobot kriteria merepresentasikan tingkat kepentingan relatif tiap kriteria terhadap tujuan keputusan.'
+      },
+      {
+        id: 'spkv2_8', cat: 'spk_vclass2',
+        q: 'Metode SAW (Simple Additive Weighting) menentukan nilai preferensi alternatif dengan cara …',
+        options: [
+          'Menjumlahkan nilai kriteria yang telah dinormalisasi dan dikalikan bobot',
+          'Mengalikan seluruh nilai kriteria tanpa bobot',
+          'Membandingkan alternatif secara berpasangan',
+          'Menghitung jarak terhadap solusi ideal'
+        ],
+        ans: 0,
+        exp: 'SAW merupakan metode penjumlahan terbobot (Vᵢ = ∑ wⱼ · rᵢⱼ) dari matriks keputusan ternormalisasi.'
+      },
+      {
+        id: 'spkv2_9', cat: 'spk_vclass2',
+        q: 'Mengapa penentuan bobot kriteria penting dalam pengambilan keputusan SPK?',
+        options: [
+          'Menunjukkan tingkat kepentingan relatif setiap kriteria dalam penilaian',
+          'Menentukan jumlah alternatif yang tersedia',
+          'Menghapus kriteria yang tidak digunakan',
+          'Mengubah data menjadi informasi teks'
+        ],
+        ans: 0,
+        exp: 'Bobot menentukan seberapa besar pengaruh suatu kriteria terhadap skor akhir setiap alternatif.'
+      },
+      {
+        id: 'spkv2_10', cat: 'spk_vclass2',
+        q: 'Apa fungsi utama Sistem Pendukung Keputusan (SPK)?',
+        options: [
+          'Membantu pengambil keputusan dalam menyelesaikan masalah',
+          'Menggantikan seluruh tugas pengambil keputusan',
+          'Mengatur tampilan halaman web',
+          'Menyimpan seluruh data tanpa proses analisis'
+        ],
+        ans: 0,
+        exp: 'SPK dirancang untuk membantu (bukan menggantikan) pengambil keputusan pada masalah semi-terstruktur dan tidak terstruktur.'
+      },
+
+      // ===== SPK: Paket 1 - Pertemuan 1 - 2 (10 Soal, 5 Opsi A-E) =====
+      {
+        id: 'spk1_1', cat: 'spk_p1_2',
+        q: 'Teori yang menjelaskan bagaimana masyarakat dan budaya berubah seiring waktu, termasuk proses <em>degeneration</em> dan <em>cladogenesis</em>, disebut...',
+        options: [
+          '<em>The Evolution of Technology</em>',
+          '<em>Social Evolution</em>',
+          '<em>Paradigma Sosioteknologi</em>',
+          '<em>System Approach</em>',
+          '<em>Organizational Culture</em>'
+        ],
+        ans: 1,
+        exp: 'Social evolution menjelaskan perubahan masyarakat dan budaya seiring waktu, mencakup proses degeneration dan cladogenesis.'
+      },
+      {
+        id: 'spk1_2', cat: 'spk_p1_2',
+        q: 'Dalam <em>The Evolution of Technology</em>, era Industri 4.0 (± 2010 – Sekarang) ditandai dengan fokus utama pada...',
+        options: [
+          'Mekanisasi (tenaga air dan uap)',
+          'Elektrifikasi & produksi massal',
+          'Otomatisasi (elektronik, komputer, dan sistem kontrol)',
+          'Konektivitas & sistem cerdas (IoT, data, dan kecerdasan buatan)',
+          'Berpusat pada manusia (kolaborasi manusia-AI untuk keberlanjutan)'
+        ],
+        ans: 3,
+        exp: 'Industri 1.0 Mekanisasi, 2.0 Elektrifikasi, 3.0 Otomatisasi, 4.0 Konektivitas & sistem cerdas, 5.0 Berpusat pada manusia.'
+      },
+      {
+        id: 'spk1_3', cat: 'spk_p1_2',
+        q: 'Empat elemen utama dalam Paradigma Sosioteknologi yang harus dirancang dan dikembangkan secara selaras agar mencapai tujuan organisasi adalah...',
+        options: [
+          'Data, Model, Dialog, Pengetahuan',
+          'Input, Proses, Output, Feedback',
+          'Manusia, Organisasi, Teknologi, Proses',
+          '<em>Intelligence</em>, <em>Design</em>, <em>Choice</em>, <em>Implementation</em>',
+          'TPS, SIM, SPK, OAS'
+        ],
+        ans: 2,
+        exp: 'Paradigma Sosioteknologi memadukan 4 elemen secara selaras: Manusia (People), Organisasi, Teknologi, dan Proses.'
+      },
+      {
+        id: 'spk1_4', cat: 'spk_p1_2',
+        q: 'Komponen dalam <em>Computer-Based Information System</em> (CBIS) yang bertugas membantu analisis masalah semi-terstruktur dan tidak terstruktur dengan menggunakan model, data, dan alat analisis interaktif adalah...',
+        options: [
+          'TPS (<em>Transaction Processing System</em>)',
+          'SIM (<em>Management Information System</em>)',
+          'SPK (<em>Decision Support System</em>)',
+          'OAS (<em>Office Automation System</em>)',
+          'ES (<em>Expert System</em>)'
+        ],
+        ans: 2,
+        exp: 'SPK (DSS) fokus membantu analisis masalah semi-terstruktur dan tidak terstruktur lewat data, model, dan dialog interaktif.'
+      },
+      {
+        id: 'spk1_5', cat: 'spk_p1_2',
+        q: 'Fase dalam proses pengambilan keputusan yang bertujuan membangun atau menganalisis alternatif dan model dengan pertanyaan utama <em>"APA saja pilihan &amp; kriterianya?"</em> adalah fase...',
+        options: [
+          '<em>Intelligence</em>',
+          '<em>Design</em>',
+          '<em>Choice</em>',
+          '<em>Implementation</em>',
+          '<em>Evaluation</em>'
+        ],
+        ans: 1,
+        exp: 'Intelligence: memahami masalah ("Apa yang terjadi?"); Design: membangun alternatif & kriteria; Choice: memilih; Implementation: menerapkan.'
+      },
+      {
+        id: 'spk1_6', cat: 'spk_p1_2',
+        q: 'Manakah pernyataan berikut yang paling tepat membedakan antara Data, Model, dan Pengetahuan dalam SPK?',
+        options: [
+          'Data adalah aturan kelayakan, Model adalah fakta/rekam, Pengetahuan adalah rumus perhitungan',
+          'Data adalah fakta/rekam input, Model adalah cara formal/analitis mengolah input, Pengetahuan adalah aturan/kebijakan yang mendukung penalaran',
+          'Data adalah antarmuka pengguna, Model adalah basis data, Pengetahuan adalah laporan hasil',
+          'Data dan Model bersifat statis, sedangkan Pengetahuan selalu berupa angka kuantitatif',
+          'Ketiganya memiliki fungsi yang sama sebagai pengganti pengambil keputusan'
+        ],
+        ans: 1,
+        exp: '4 Komponen SPK: Data (fakta input), Model (cara analitis mengolah input), Dialog (interaksi), dan Pengetahuan (aturan/kebijakan penalaran).'
+      },
+      {
+        id: 'spk1_7', cat: 'spk_p1_2',
+        q: 'Keputusan yang sebagian dapat dimodelkan secara matematis, namun sebagian lainnya tetap membutuhkan pertimbangan (<em>judgment</em>) manusia diklasifikasikan sebagai keputusan...',
+        options: [
+          'Terstruktur',
+          'Semi-terstruktur',
+          'Tidak terstruktur',
+          'Rutin dan otomatis',
+          'Operasional'
+        ],
+        ans: 1,
+        exp: 'Keputusan semi-terstruktur mengombinasikan analisis sistem/matematis dan pertimbangan (judgment) manusia.'
+      },
+      {
+        id: 'spk1_8', cat: 'spk_p1_2',
+        q: 'Perbedaan mendasar antara "Masalah" dan "Keputusan" adalah...',
+        options: [
+          'Masalah menjawab "apa yang harus dipilih", sedangkan Keputusan menjawab "apa yang perlu diselesaikan"',
+          'Masalah adalah pilihan tindakan, sedangkan Keputusan adalah kesenjangan keadaan',
+          'Masalah menunjukkan kesenjangan antara keadaan yang terjadi dan diharapkan, sedangkan Keputusan adalah pilihan tindakan untuk merespons masalah',
+          'Masalah hanya ada pada tingkat manajerial, sedangkan Keputusan hanya pada tingkat operasional',
+          'Masalah selalu membutuhkan komputer, sedangkan Keputusan tidak'
+        ],
+        ans: 2,
+        exp: 'Masalah = kesenjangan kondisi aktual vs harapan; Keputusan = pilihan tindakan untuk merespons masalah.'
+      },
+      {
+        id: 'spk1_9', cat: 'spk_p1_2',
+        q: 'Dalam menentukan kriteria penilaian alternatif, kriteria dengan arah preferensi di mana <em>"semakin kecil nilainya semakin diinginkan"</em> disebut kriteria...',
+        options: [
+          '<em>Benefit</em>',
+          '<em>Cost</em>',
+          '<em>Weight</em>',
+          '<em>Ideal</em>',
+          '<em>Feasible</em>'
+        ],
+        ans: 1,
+        exp: 'Cost = semakin kecil nilainya semakin baik; Benefit = semakin besar nilainya semakin baik.'
+      },
+      {
+        id: 'spk1_10', cat: 'spk_p1_2',
+        q: 'Pernyataan manakah yang BENAR mengenai bobot kriteria dalam SPK?',
+        options: [
+          'Bobot merupakan nilai kinerja masing-masing alternatif',
+          'Bobot sepenuhnya objektif dan tidak pernah dipengaruhi preferensi pengambil keputusan',
+          'Bobot merepresentasikan tingkat kepentingan relatif suatu kriteria terhadap tujuan keputusan',
+          'Tanpa bobot, kriteria dengan nilai tertinggi otomatis menjadi yang terpenting',
+          'Bobot tidak perlu dijelaskan atau dipertanggungjawabkan'
+        ],
+        ans: 2,
+        exp: 'Bobot bukan nilai alternatif, melainkan tingkat kepentingan relatif kriteria terhadap tujuan keputusan.'
+      },
+
+      // ===== SPK: Paket 2 - Pertemuan 3 - 4 (10 Soal, 5 Opsi A-E) =====
+      {
+        id: 'spk2_1', cat: 'spk_p3_4',
+        q: 'Model optimasi yang menggunakan aturan praktis atau pendekatan berbasis pengalaman untuk memperoleh solusi yang cukup baik dalam waktu yang relatif cepat adalah...',
+        options: [
+          'Model optimasi dengan formula analitik',
+          'Model simulasi',
+          'Model heuristik',
+          'Model prediktif',
+          'Model dengan algoritma'
+        ],
+        ans: 2,
+        exp: 'Model heuristik memakai aturan praktis/pengalaman untuk memperoleh solusi cukup baik dalam waktu cepat.'
+      },
+      {
+        id: 'spk2_2', cat: 'spk_p3_4',
+        q: 'Untuk masalah dengan alternatif dalam jumlah relatif kecil, teknik penyelesaian yang menggunakan bantuan tabel berisi hubungan antar-atribut dengan nilai kebenaran logika (<span class="math-eq"><i>E</i><sub><i>k</i></sub> = benar</span> atau <span class="math-eq"><i>E</i><sub><i>k</i></sub> = salah</span>) adalah...',
+        options: [
+          'Pohon Keputusan',
+          'Tabel Keputusan',
+          'Metode Grafik',
+          'Metode Simpleks',
+          'Simulasi Monte Carlo'
+        ],
+        ans: 1,
+        exp: 'Tabel Keputusan menyajikan hubungan antaratribut dengan dua nilai kebenaran logika (benar/salah) dalam bentuk D = E {E₁, E₂, …, Eₖ}.'
+      },
+      {
+        id: 'spk2_3', cat: 'spk_p3_4',
+        q: 'Pada Pohon Keputusan (<em>Decision Tree</em>), elemen yang menunjukkan kebenaran suatu ekspresi atau atribut (berupa nilai <em>boolean</em> atau beberapa alternatif nilai) disebut...',
+        options: [
+          '<em>Root</em>',
+          '<em>Leaf</em>',
+          '<em>Conditional node</em>',
+          '<em>Feasible region</em>',
+          '<em>Entering variable</em>'
+        ],
+        ans: 2,
+        exp: 'Setiap node pada Pohon Keputusan disebut conditional node yang menunjukkan kebenaran ekspresi atau atribut.'
+      },
+      {
+        id: 'spk2_4', cat: 'spk_p3_4',
+        q: 'Urutan tahap-tahap pemodelan dalam Program Linear (LP) yang benar adalah...',
+        options: [
+          'Definisi Masalah → Pengembangan Model → Pemecahan/Solusi Model → Validasi Model → Implementasikan',
+          'Pengembangan Model → Definisi Masalah → Validasi Model → Pemecahan Model → Implementasikan',
+          'Definisi Masalah → Validasi Model → Pengembangan Model → Implementasikan → Pemecahan Model',
+          'Pengumpulan Data → Pemecahan Model → Definisi Masalah → Validasi Model → Implementasikan',
+          'Validasi Model → Definisi Masalah → Pengembangan Model → Pemecahan Model → Implementasikan'
+        ],
+        ans: 0,
+        exp: '5 Tahap LP: 1. Definisi Masalah → 2. Pengembangan Model → 3. Pemecahan/Solusi Model → 4. Validasi Model → 5. Implementasikan.'
+      },
+      {
+        id: 'spk2_5', cat: 'spk_p3_4',
+        q: 'Dalam konsep <em>Feasibility</em> dan <em>Optimality</em> pada Program Linear, himpunan/kumpulan titik solusi yang memenuhi semua pertidaksamaan kendala disebut...',
+        options: [
+          'Titik pojok (<em>corner point</em>)',
+          'Fungsi tujuan (<span class="math-eq"><i>Z</i></span>)',
+          'Daerah solusi fisibel (<span class="math-eq"><i>S</i></span>)',
+          'Variabel <em>slack</em>',
+          'Solusi tak terbatas'
+        ],
+        ans: 2,
+        exp: 'Daerah solusi fisibel (S) adalah himpunan titik solusi gᵢ(x) ≤ 0 yang memenuhi seluruh pertidaksamaan kendala.'
+      },
+      {
+        id: 'spk2_6', cat: 'spk_p3_4',
+        q: 'Pada penyelesaian Program Linear menggunakan Metode Grafik, di manakah letak calon titik solusi optimal?',
+        options: [
+          'Di luar daerah solusi fisibel',
+          'Tepat di tengah daerah solusi fisibel',
+          'Pada titik-titik perpotongan persamaan kendalanya dalam daerah solusi fisibel (<span class="math-eq"><i>S</i></span>)',
+          'Selalu berada di titik pusat koordinat <span class="math-eq">(0, 0)</span>',
+          'Pada garis sumbu <span class="math-eq"><i>x</i><sub>1</sub></span> saja'
+        ],
+        ans: 2,
+        exp: 'Calon titik solusi optimal berada pada titik-titik pojok (perpotongan persamaan kendala) di dalam daerah solusi fisibel S.'
+      },
+      {
+        id: 'spk2_7', cat: 'spk_p3_4',
+        q: 'Algoritma optimasi pemrograman linear yang dikembangkan oleh George Dantzig pada tahun 1947 untuk menemukan solusi optimal melalui proses iterasi tabel adalah...',
+        options: [
+          'Metode Grafik',
+          'Metode Simpleks',
+          'Metode <em>Weighted Product</em>',
+          'Metode AHP',
+          'Metode <em>Heuristik</em>'
+        ],
+        ans: 1,
+        exp: 'Metode Simpleks dikembangkan George Dantzig (1947) menggunakan iterasi tabel dan operasi baris (pivoting).'
+      },
+      {
+        id: 'spk2_8', cat: 'spk_p3_4',
+        q: 'Dalam mengubah model Program Linear ke bentuk standar Metode Simpleks, jika suatu kendala berbentuk pertidaksamaan kurang dari atau sama dengan (<span class="math-eq">≤</span>), maka variabel yang ditambahkan adalah...',
+        options: [
+          'Variabel <em>surplus</em> (<span class="math-eq"><i>s</i></span>)',
+          'Variabel artifisial (<span class="math-eq"><i>a</i></span>)',
+          'Variabel <em>slack</em> (<span class="math-eq"><i>s</i></span>)',
+          'Variabel penalti (<span class="math-eq"><i>M</i></span>)',
+          'Variabel bebas'
+        ],
+        ans: 2,
+        exp: 'Kendala ≤ ditambah variabel slack (s); sedangkan kendala ≥ dikurangi variabel surplus (s) dan ditambah variabel artifisial (a).'
+      },
+      {
+        id: 'spk2_9', cat: 'spk_p3_4',
+        q: 'Pada Metode Simpleks dengan metode Big-M (untuk kendala berbentuk <span class="math-eq">≥</span>), cara menentukan Variabel Keluar (<em>Leaving Variable</em>) adalah dengan menghitung...',
+        options: [
+          'Nilai terbesar pada baris <span class="math-eq"><i>C</i><sub><i>j</i></sub> − <i>Z</i><sub><i>j</i></sub></span>',
+          'Nilai negatif terbesar pada baris <span class="math-eq"><i>Z</i></span>',
+          'Rasio (<span class="math-eq">RHS / Koefisien variabel masuk</span>) terkecil yang bernilai positif',
+          'Rasio terbesar dari seluruh baris',
+          'Jumlah koefisien pada kolom RHS'
+        ],
+        ans: 2,
+        exp: 'Variabel keluar ditentukan oleh rasio positif terkecil antara nilai RHS dan koefisien kolom variabel masuk agar solusi tetap fisibel.'
+      },
+      {
+        id: 'spk2_10', cat: 'spk_p3_4',
+        q: 'Kapan proses iterasi pada Metode Simpleks untuk masalah maksimisasi dinyatakan selesai dan telah mencapai solusi optimal?',
+        options: [
+          'Ketika semua variabel <em>slack</em> bernilai positif',
+          'Ketika elemen pivot bernilai 1',
+          'Ketika semua koefisien pada baris <span class="math-eq"><i>Z</i></span> sudah tidak negatif (atau tidak ada lagi koefisien negatif)',
+          'Setelah dilakukan tepat 2 kali operasi pivot',
+          'Ketika nilai RHS menjadi nol'
+        ],
+        ans: 2,
+        exp: 'Pada maksimisasi, iterasi selesai saat seluruh koefisien baris Z sudah non-negatif (≥ 0) sehingga nilai tujuan tidak dapat ditingkatkan lagi.'
+      },
+
+      // ===== SPK: Paket 3 - Pertemuan 5 - 12 (10 Soal, 5 Opsi A-E) =====
+      {
+        id: 'spk3_1', cat: 'spk_p5_12',
+        q: 'Tujuan utama dari <em>Multi-Attribute Decision Making</em> (MADM) dalam mengevaluasi sekumpulan alternatif terhadap beberapa kriteria adalah...',
+        options: [
+          'Meminimumkan kriteria keuntungan dan memaksimumkan kriteria biaya',
+          'Memaksimumkan seluruh kriteria keuntungan (<em>benefit</em>) dan meminimumkan seluruh kriteria biaya (<em>cost</em>)',
+          'Menyamakan seluruh bobot kriteria agar bersifat netral',
+          'Menghilangkan kriteria yang bersifat kualitatif',
+          'Mencari jarak terjauh dari solusi ideal positif'
+        ],
+        ans: 1,
+        exp: 'MADM mencari solusi ideal dengan memaksimumkan kriteria benefit dan meminimumkan kriteria cost.'
+      },
+      {
+        id: 'spk3_2', cat: 'spk_p5_12',
+        q: 'Rumus normalisasi matriks keputusan (<span class="math-eq"><i>r</i><sub><i>ij</i></sub></span>) pada metode <em>Simple Additive Weighting</em> (SAW) apabila kriteria <span class="math-eq"><i>j</i></span> merupakan atribut biaya (<em>cost</em>) adalah...',
+        options: [
+          '<span class="math-eq"><i>r</i><sub><i>ij</i></sub> = <span class="math-frac"><span class="math-num"><i>x</i><sub><i>ij</i></sub></span><span class="math-den">max<sub><i>i</i></sub> <i>x</i><sub><i>ij</i></sub></span></span></span>',
+          '<span class="math-eq"><i>r</i><sub><i>ij</i></sub> = <span class="math-frac"><span class="math-num">min<sub><i>i</i></sub> <i>x</i><sub><i>ij</i></sub></span><span class="math-den"><i>x</i><sub><i>ij</i></sub></span></span></span>',
+          '<span class="math-eq"><i>r</i><sub><i>ij</i></sub> = <span class="math-frac"><span class="math-num"><i>x</i><sub><i>ij</i></sub></span><span class="math-den"><span class="math-sqrt"><span class="math-sqrt-sym">√</span><span class="math-sqrt-rad">∑<sub><i>i</i>=1</sub><sup><i>m</i></sup> <i>x</i><sub><i>ij</i></sub><sup>2</sup></span></span></span></span></span>',
+          '<span class="math-eq"><i>r</i><sub><i>ij</i></sub> = <span class="math-frac"><span class="math-num"><i>S</i><sub><i>i</i></sub></span><span class="math-den">∑ <i>S</i><sub><i>i</i></sub></span></span></span>',
+          '<span class="math-eq"><i>r</i><sub><i>ij</i></sub> = <i>w</i><sub><i>j</i></sub> · <i>x</i><sub><i>ij</i></sub></span>'
+        ],
+        ans: 1,
+        exp: 'Pada SAW, normalisasi atribut cost membagi nilai minimum kolom dengan xᵢⱼ (rᵢⱼ = minᵢ xᵢⱼ / xᵢⱼ), sedangkan benefit membagi xᵢⱼ dengan nilai maksimum.'
+      },
+      {
+        id: 'spk3_3', cat: 'spk_p5_12',
+        q: 'Karakteristik utama yang membedakan metode <em>Weighted Product</em> (WP) dengan metode SAW adalah...',
+        options: [
+          'WP menggunakan penjumlahan terbobot, sedangkan SAW menggunakan perkalian terbobot',
+          'WP menggunakan operasi perkalian di mana rating setiap atribut dipangkatkan dengan bobot atribut yang bersangkutan',
+          'WP menggunakan perbandingan berpasangan antar-kriteria',
+          'WP menghitung jarak Euclidean ke solusi ideal',
+          'WP tidak membedakan antara kriteria <em>benefit</em> dan <em>cost</em>'
+        ],
+        ans: 1,
+        exp: 'WP memakai perkalian antar-rating berpangkat bobot (Sᵢ = ∏ xᵢⱼ^(wⱼ)), sedangkan SAW memakai penjumlahan terbobot.'
+      },
+      {
+        id: 'spk3_4', cat: 'spk_p5_12',
+        q: 'Pada rumus vektor <span class="math-eq"><i>S</i></span> dalam metode <em>Weighted Product</em> (<span class="math-eq"><i>S</i><sub><i>i</i></sub> = ∏<sub><i>j</i>=1</sub><sup><i>n</i></sup> <i>x</i><sub><i>ij</i></sub><sup><i>w</i><sub><i>j</i></sub></sup></span>), perlakuan terhadap pangkat <span class="math-eq"><i>w</i><sub><i>j</i></sub></span> adalah...',
+        options: [
+          'Bernilai positif untuk atribut biaya (<em>cost</em>) dan negatif untuk keuntungan (<em>benefit</em>)',
+          'Bernilai positif untuk atribut keuntungan (<em>benefit</em>) dan bernilai negatif untuk atribut biaya (<em>cost</em>)',
+          'Selalu bernilai positif untuk semua jenis atribut',
+          'Selalu bernilai negatif untuk semua jenis atribut',
+          'Dikalikan dengan nilai rata-rata kolom'
+        ],
+        ans: 1,
+        exp: 'Pada metode WP, bobot pangkat wⱼ bernilai positif (+wⱼ) untuk atribut benefit dan negatif (−wⱼ) untuk atribut cost.'
+      },
+      {
+        id: 'spk3_5', cat: 'spk_p5_12',
+        q: 'Metode TOPSIS menentukan alternatif terbaik berdasarkan prinsip...',
+        options: [
+          'Penjumlahan skor terbobot tertinggi',
+          'Perkalian rating berpangkat bobot terbesar',
+          'Jarak terpendek dari solusi ideal positif (<span class="math-eq"><i>A</i><sup>+</sup></span>) dan jarak terpanjang dari solusi ideal negatif (<span class="math-eq"><i>A</i><sup>−</sup></span>)',
+          'Nilai rasio konsistensi terkecil',
+          'Nilai vektor <span class="math-eq"><i>S</i></span> tertinggi'
+        ],
+        ans: 2,
+        exp: 'TOPSIS memilih alternatif yang paling dekat ke solusi ideal positif A⁺ dan paling jauh dari solusi ideal negatif A⁻.'
+      },
+      {
+        id: 'spk3_6', cat: 'spk_p5_12',
+        q: 'Dalam langkah penyelesaian metode TOPSIS, rumus untuk menghitung nilai preferensi setiap alternatif (<span class="math-eq"><i>V</i><sub><i>i</i></sub></span>) adalah...',
+        options: [
+          '<span class="math-eq"><i>V</i><sub><i>i</i></sub> = <span class="math-frac"><span class="math-num"><i>D</i><sub><i>i</i></sub><sup>+</sup></span><span class="math-den"><i>D</i><sub><i>i</i></sub><sup>−</sup> + <i>D</i><sub><i>i</i></sub><sup>+</sup></span></span></span>',
+          '<span class="math-eq"><i>V</i><sub><i>i</i></sub> = <span class="math-frac"><span class="math-num"><i>D</i><sub><i>i</i></sub><sup>−</sup></span><span class="math-den"><i>D</i><sub><i>i</i></sub><sup>−</sup> + <i>D</i><sub><i>i</i></sub><sup>+</sup></span></span></span>',
+          '<span class="math-eq"><i>V</i><sub><i>i</i></sub> = ∑<sub><i>j</i>=1</sub><sup><i>n</i></sup> <i>w</i><sub><i>j</i></sub> <i>r</i><sub><i>ij</i></sub></span>',
+          '<span class="math-eq"><i>V</i><sub><i>i</i></sub> = <span class="math-sqrt"><span class="math-sqrt-sym">√</span><span class="math-sqrt-rad">∑<sub><i>j</i>=1</sub><sup><i>n</i></sup> (<i>y</i><sub><i>j</i></sub><sup>+</sup> − <i>y</i><sub><i>ij</i></sub>)<sup>2</sup></span></span></span>',
+          '<span class="math-eq"><i>V</i><sub><i>i</i></sub> = <span class="math-frac"><span class="math-num"><i>CI</i></span><span class="math-den"><i>RI</i></span></span></span>'
+        ],
+        ans: 1,
+        exp: 'Nilai preferensi TOPSIS: Vᵢ = Dᵢ⁻ / (Dᵢ⁻ + Dᵢ⁺). Semakin besar Vᵢ, semakin dekat alternatif ke solusi ideal positif.'
+      },
+      {
+        id: 'spk3_7', cat: 'spk_p5_12',
+        q: 'Metode MADM yang menggunakan struktur hierarki (tujuan, kriteria, alternatif) dan perbandingan berpasangan untuk menentukan bobot kriteria serta prioritas alternatif adalah...',
+        options: [
+          '<em>Simple Additive Weighting</em> (SAW)',
+          '<em>Weighted Product</em> (WP)',
+          'TOPSIS',
+          '<em>Analytic Hierarchy Process</em> (AHP)',
+          '<em>Linear Programming</em> (LP)'
+        ],
+        ans: 3,
+        exp: 'AHP mendekomposisi masalah ke dalam hierarki tujuan-kriteria-alternatif dan menilai prioritas via perbandingan berpasangan.'
+      },
+      {
+        id: 'spk3_8', cat: 'spk_p5_12',
+        q: 'Menurut skala penilaian perbandingan berpasangan (Skala Saaty) dalam metode AHP, jika suatu elemen "sangat lebih penting" (<em>very strong</em>) dibandingkan elemen lainnya, maka nilai skalanya adalah...',
+        options: [
+          '1',
+          '3',
+          '5',
+          '7',
+          '9'
+        ],
+        ans: 3,
+        exp: 'Skala Saaty: 1 = equal, 3 = moderate, 5 = strong, 7 = very strong, 9 = extreme.'
+      },
+      {
+        id: 'spk3_9', cat: 'spk_p5_12',
+        q: 'Pada tahap Uji Konsistensi dalam metode AHP, matriks perbandingan berpasangan dinyatakan konsisten sehingga bobot dapat digunakan apabila nilai <em>Consistency Ratio</em> (<span class="math-eq"><i>CR</i></span>) memenuhi syarat...',
+        options: [
+          '<span class="math-eq"><i>CR</i> &gt; 1,0</span>',
+          '<span class="math-eq"><i>CR</i> = 0,5</span>',
+          '<span class="math-eq"><i>CR</i> ≤ 0,1</span>',
+          '<span class="math-eq"><i>CR</i> ≥ 0,1</span>',
+          '<span class="math-eq"><i>CR</i> &lt; 0</span>'
+        ],
+        ans: 2,
+        exp: 'Matriks AHP dinyatakan konsisten jika CR = CI / RI memenuhi CR ≤ 0,1.'
+      },
+      {
+        id: 'spk3_10', cat: 'spk_p5_12',
+        q: 'Pada studi kasus pemilihan lokasi gudang di DIY (Ngemplak, Kalasan, Kota Gedhe) menggunakan metode WP maupun TOPSIS, manakah kriteria yang dikategorikan sebagai <em>Benefit</em> (Keuntungan)?',
+        options: [
+          'Jarak dengan pasar terdekat (km)',
+          'Jarak dari pabrik (km)',
+          'Harga tanah untuk lokasi (× 1000 Rp/m²)',
+          'Kepadatan penduduk di sekitar lokasi (orang/km²) dan jarak dengan gudang yang sudah ada (km)',
+          'Biaya operasional transportasi'
+        ],
+        ans: 3,
+        exp: 'Pada studi kasus gudang DIY, kepadatan penduduk dan jarak dengan gudang yang sudah ada merupakan kriteria Benefit (semakin besar semakin menguntungkan).'
+      },
+
+      // ===== SPK: Paket 4 - Pertemuan 13 - 14 (10 Soal, 5 Opsi A-E) =====
+      {
+        id: 'spk4_1', cat: 'spk_p13_14',
+        q: 'Data seperti dokumen teks, email, video, audio, dan media sosial yang tidak memiliki format tertentu diklasifikasikan berdasarkan sifatnya sebagai...',
+        options: [
+          'Data Terstruktur',
+          'Data Tidak Terstruktur',
+          'Data Semi-Terstruktur',
+          'Data Historis',
+          'Data Transaksional'
+        ],
+        ans: 1,
+        exp: 'Dokumen teks, email, audio, video, dan media sosial tanpa format tetap termasuk Data Tidak Terstruktur.'
+      },
+      {
+        id: 'spk4_2', cat: 'spk_p13_14',
+        q: 'Karakteristik utama <em>Data Warehousing</em> yang berarti bahwa data di dalamnya bersifat tetap dan tidak berubah setelah dimasukkan untuk keperluan pelacakan jangka panjang disebut...',
+        options: [
+          'Terpusat dan Terintegrasi',
+          'Orientasi Subjek',
+          'Waktu-Historis',
+          'Non-Volatilitas',
+          'Dioptimalkan untuk Analisis'
+        ],
+        ans: 3,
+        exp: 'Non-Volatilitas berarti data di dalam Data Warehouse bersifat tetap dan tidak diubah setelah dimasukkan.'
+      },
+      {
+        id: 'spk4_3', cat: 'spk_p13_14',
+        q: '<em>Subset</em> dari <em>data warehouse</em> yang dirancang khusus untuk memenuhi kebutuhan spesifik departemen, fungsi, atau unit bisnis tertentu (seperti penjualan, pemasaran, atau keuangan) disebut...',
+        options: [
+          '<em>Data Mining</em>',
+          '<em>Data Mart</em>',
+          '<em>Database Relasional</em>',
+          '<em>Log Server</em>',
+          '<em>Knowledge Repository</em>'
+        ],
+        ans: 1,
+        exp: 'Data Mart adalah subset dari Data Warehouse yang difokuskan pada satu departemen/unit bisnis tertentu.'
+      },
+      {
+        id: 'spk4_4', cat: 'spk_p13_14',
+        q: 'Metode Analitik Bisnis yang berfokus memproyeksikan apa yang kemungkinan terjadi di masa depan menggunakan teknik statistik lanjutan, pembelajaran mesin, dan regresi adalah...',
+        options: [
+          'Analitik Deskriptif',
+          'Analitik Diagnostik',
+          'Analitik Prediktif',
+          'Analitik Preskriptif',
+          'Analitik Operasional'
+        ],
+        ans: 2,
+        exp: 'Analitik Deskriptif (apa yang terjadi), Analitik Prediktif (proyeksi masa depan), Analitik Preskriptif (rekomendasi tindakan optimal).'
+      },
+      {
+        id: 'spk4_5', cat: 'spk_p13_14',
+        q: 'Fitur interaktivitas pada teknologi OLAP (<em>Online Analytical Processing</em>) yang memungkinkan pengguna melakukan eksplorasi data secara mendalam dari ringkasan ke detail maupun memotong data berdasarkan dimensi tertentu dikenal dengan istilah...',
+        options: [
+          '<em>Extract, Transform, Load</em> (ETL)',
+          '<em>Drill-down, roll-up, serta slicing and dicing</em>',
+          '<em>Brainstorming &amp; voting</em>',
+          '<em>Pivoting &amp; iterasi</em>',
+          '<em>Input, proses, output</em>'
+        ],
+        ans: 1,
+        exp: 'Interaktivitas OLAP mencakup drill-down (merinci), roll-up (meringkas), serta slicing and dicing (memotong dimensi).'
+      },
+      {
+        id: 'spk4_6', cat: 'spk_p13_14',
+        q: 'Jenis OLAP yang mengombinasikan kecepatan penyimpanan format kubus multidimensional (MOLAP) dan fleksibilitas basis data relasional (ROLAP) adalah...',
+        options: [
+          'MOLAP',
+          'ROLAP',
+          'HOLAP',
+          'DOLAP',
+          'SOLAP'
+        ],
+        ans: 2,
+        exp: 'HOLAP (Hybrid OLAP) menggabungkan kecepatan MOLAP dengan fleksibilitas penyimpanan relasional ROLAP.'
+      },
+      {
+        id: 'spk4_7', cat: 'spk_p13_14',
+        q: 'Dalam Manajemen Pengetahuan (<em>Knowledge Management</em>), pengetahuan yang berasal dari pengalaman, insting, dan keahlian pribadi karyawan (seperti tips mengatasi antrian saat jam ramai) disebut...',
+        options: [
+          '<em>Explicit Knowledge</em>',
+          '<em>Tacit Knowledge</em>',
+          '<em>Structured Knowledge</em>',
+          '<em>Domain Knowledge</em>',
+          '<em>System Knowledge</em>'
+        ],
+        ans: 1,
+        exp: 'Tacit Knowledge melekat pada pengalaman, insting, dan keahlian individu karyawan.'
+      },
+      {
+        id: 'spk4_8', cat: 'spk_p13_14',
+        q: 'Urutan tahapan dalam siklus <em>Knowledge Management</em> (KM) yang benar adalah...',
+        options: [
+          'Penyimpanan → Penciptaan → Penerapan → Berbagi',
+          'Penciptaan (<em>Creation</em>) → Penyimpanan (<em>Storage</em>) → Berbagi (<em>Sharing</em>) → Penerapan (<em>Application</em>)',
+          'Berbagi → Penciptaan → Penyimpanan → Penerapan',
+          'Penerapan → Berbagi → Penyimpanan → Penciptaan',
+          'Penciptaan → Berbagi → Penerapan → Penyimpanan'
+        ],
+        ans: 1,
+        exp: 'Siklus KM: 1. Creation → 2. Storage → 3. Sharing → 4. Application.'
+      },
+      {
+        id: 'spk4_9', cat: 'spk_p13_14',
+        q: 'Sistem berbasis komputer yang menyediakan informasi strategis (ringkasan data organisasi, deteksi tren bisnis, dan akses cepat laporan penting) kepada eksekutif untuk mendukung pengambilan keputusan jangka panjang adalah...',
+        options: [
+          '<em>Transaction Processing System</em> (TPS)',
+          '<em>Executive Information System</em> (EIS)',
+          '<em>Group Decision Support System</em> (GDSS)',
+          '<em>Office Automation System</em> (OAS)',
+          '<em>Supply Chain Management</em> (SCM)'
+        ],
+        ans: 1,
+        exp: 'EIS (Executive Information System) menyajikan ringkasan strategis, deteksi tren, dan laporan cepat untuk eksekutif.'
+      },
+      {
+        id: 'spk4_10', cat: 'spk_p13_14',
+        q: 'Fungsi utama dari <em>Group Decision Support System</em> (GSS/GDSS) dalam organisasi adalah...',
+        options: [
+          'Menggantikan peran direktur dalam mengambil keputusan tunggal',
+          'Memproses transaksi harian kasir secara otomatis',
+          'Mendukung kegiatan kelompok dalam pengambilan keputusan, rapat daring, <em>brainstorming &amp; voting</em>, serta manajemen ide dan konsensus',
+          'Menyimpan data mentah historis dalam skala besar tanpa visualisasi',
+          'Menghitung persamaan linear dengan metode grafik'
+        ],
+        ans: 2,
+        exp: 'GDSS memfasilitasi kerja kelompok: rapat daring, brainstorming & voting, serta manajemen ide dan pencapaian konsensus.'
       }
     ];
 
     // ==================== DATA RANGKUMAN PERTEMUAN 1 - 9 ====================
     const SUMMARY_MODULES = [
       {
-        id: 'p1',
+        id: 'p1', courseId: 'bi',
         quizCatId: 'p1',
         badge: 'Pertemuan 1',
         title: 'Pengantar Business Intelligence',
@@ -2441,7 +3451,7 @@
         `
       },
       {
-        id: 'p2',
+        id: 'p2', courseId: 'bi',
         quizCatId: 'p2',
         badge: 'Pertemuan 2',
         title: 'Arsitektur Keputusan & Pengukuran KPI',
@@ -2513,7 +3523,7 @@
         `
       },
       {
-        id: 'p3_4',
+        id: 'p3_4', courseId: 'bi',
         quizCatId: 'p3_4',
         badge: 'Pertemuan 3 & 4',
         title: 'Konsep dan Arsitektur Data Warehouse',
@@ -2595,7 +3605,7 @@
         `
       },
       {
-        id: 'p5',
+        id: 'p5', courseId: 'bi',
         quizCatId: 'p5',
         badge: 'Pertemuan 5',
         title: 'Konsep ETL, Skema, Extract, Transform, dan Load',
@@ -2660,7 +3670,7 @@
         `
       },
       {
-        id: 'p6',
+        id: 'p6', courseId: 'bi',
         quizCatId: 'p6',
         badge: 'Pertemuan 6',
         title: 'Implementasi Basis Data BI dan Analisis OLAP',
@@ -2717,7 +3727,7 @@
         `
       },
       {
-        id: 'p8',
+        id: 'p8', courseId: 'bi',
         quizCatId: 'p8',
         badge: 'Pertemuan 8',
         title: 'Jenis Analitik dan Analisis',
@@ -2792,7 +3802,7 @@
         `
       },
       {
-        id: 'p9',
+        id: 'p9', courseId: 'bi',
         quizCatId: 'p9',
         badge: 'Pertemuan 9',
         title: 'Prinsip Desain Dashboard (Part 1)',
@@ -2854,6 +3864,324 @@
             </section>
           </div>
         `
+      },
+      {
+        id: 'spk_m1_2', courseId: 'spk',
+        quizCatId: 'spk_p1_2',
+        badge: 'Pertemuan 1–2',
+        title: 'Konsep Dasar Sistem Penunjang Keputusan',
+        subtitle: 'Evolusi sosial dan teknologi, CBIS, proses keputusan, komponen SPK, alternatif, kriteria, dan bobot',
+        keywords: 'spk dss cbis evolusi sosial teknologi sosioteknologi people organization technology process intelligence design choice implementation tps mis oas expert system structured semi-structured unstructured benefit cost alternatif kriteria bobot',
+        html: `
+          <div class="space-y-6">
+            <section class="p-4 rounded-xl bg-light-surface-container-low border-2 border-ink-black">
+              <h3 class="font-headline text-headline-sm text-ink-black mb-2">1. Evolusi Sosial &amp; Teknologi</h3>
+              <p class="text-body-md mb-3"><strong>Evolusi sosial</strong> menjelaskan perubahan masyarakat dan budaya dari waktu ke waktu. Perubahan dapat mengurangi kompleksitas (<em>degeneration</em>), menyebarkan variasi tanpa perubahan kompleksitas yang besar (<em>cladogenesis</em>), atau membentuk struktur baru.</p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-body-md">
+                <div class="p-3 rounded-lg bg-light-surface-container-lowest border-2 border-ink-black">
+                  <h4 class="font-title text-title-md mb-1">Tahapan Masyarakat</h4>
+                  <p>Agraris (±10.000 SM–1700) → Industrial (1700–1950) → Informasi (1950–2000) → Jaringan (2000–2020) → Digital (2020–sekarang) → Smart Society (masa depan).</p>
+                </div>
+                <div class="p-3 rounded-lg bg-light-surface-container-lowest border-2 border-ink-black">
+                  <h4 class="font-title text-title-md mb-1">Tahapan Industri</h4>
+                  <p>Industri 1.0: mekanisasi → 2.0: elektrifikasi dan produksi massal → 3.0: otomatisasi → 4.0: konektivitas dan sistem cerdas → 5.0: berpusat pada manusia.</p>
+                </div>
+              </div>
+              <p class="text-body-md mt-3"><strong>Evolusi teknologi</strong> adalah perkembangan dari teknologi sederhana menuju sistem yang makin mekanis, otomatis, terhubung, cerdas, dan berpusat pada manusia.</p>
+            </section>
+
+            <section>
+              <h3 class="font-headline text-headline-sm text-ink-black mb-2">2. Paradigma Sosioteknologi &amp; CBIS</h3>
+              <p class="text-body-md mb-3">Sistem organisasi terdiri atas aspek sosial dan teknologi yang saling berinteraksi. Keduanya perlu selaras agar sistem dapat diterima dan mencapai tujuannya.</p>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-body-md mb-3">
+                <div class="p-3 rounded-lg bg-sunshine-yellow border-2 border-ink-black"><strong>People</strong><br>Manusia</div>
+                <div class="p-3 rounded-lg bg-sky-blue border-2 border-ink-black"><strong>Organization</strong><br>Organisasi</div>
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>Technology</strong><br>Teknologi</div>
+                <div class="p-3 rounded-lg bg-coral-orange border-2 border-ink-black"><strong>Process</strong><br>Proses</div>
+              </div>
+              <p class="text-body-md mb-3"><strong>Analisis keputusan:</strong> sisi sosial (siapa memutuskan dan terdampak), teknis (data, model, antarmuka, keandalan), organisasi (proses, kewenangan, SOP), serta keselarasan (<em>fit</em>).</p>
+              <div class="overflow-x-auto border-2 border-ink-black rounded-xl">
+                <table class="w-full text-left text-body-md border-collapse min-w-[560px]">
+                  <thead class="bg-sunshine-yellow border-b-2 border-ink-black font-label"><tr><th class="p-3 border-r-2 border-ink-black">Sistem CBIS</th><th class="p-3">Peran</th></tr></thead>
+                  <tbody class="divide-y-2 divide-paper-line">
+                    <tr><td class="p-3 font-bold border-r-2 border-ink-black">TPS</td><td class="p-3">Memproses transaksi rutin secara cepat, akurat, dan andal.</td></tr>
+                    <tr><td class="p-3 font-bold border-r-2 border-ink-black">MIS / SIM</td><td class="p-3">Menyediakan laporan untuk perencanaan, pengendalian, dan keputusan manajerial.</td></tr>
+                    <tr><td class="p-3 font-bold border-r-2 border-ink-black">DSS / SPK</td><td class="p-3">Membantu analisis masalah semi-terstruktur dan tidak terstruktur dengan data dan model.</td></tr>
+                    <tr><td class="p-3 font-bold border-r-2 border-ink-black">OAS</td><td class="p-3">Mendukung komunikasi, kolaborasi, dan produktivitas kerja.</td></tr>
+                    <tr><td class="p-3 font-bold border-r-2 border-ink-black">ES</td><td class="p-3">Memanfaatkan pengetahuan pakar untuk memberi solusi atau rekomendasi.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section>
+              <h3 class="font-headline text-headline-sm text-ink-black mb-2">3. Proses, Karakteristik, &amp; Komponen SPK</h3>
+              <div class="math-block"><strong>Input</strong><span>→</span><strong>Proses</strong><span>→</span><strong>Output</strong><span>→</span><strong>Feedback</strong></div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-body-md">
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>1. Intelligence:</strong> menemukan dan memahami masalah — apa yang terjadi?</div>
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>2. Design:</strong> membangun alternatif dan model — pilihan serta kriterianya apa?</div>
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>3. Choice:</strong> memilih alternatif berdasarkan analisis — mana yang dipilih?</div>
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>4. Implementation:</strong> menjalankan keputusan dan melihat hasilnya.</div>
+              </div>
+              <p class="text-body-md mt-3"><strong>SPK mendukung, bukan menggantikan manusia.</strong> SPK berorientasi pada masalah, menggabungkan data dan model, menyediakan interaksi dialog, serta fleksibel untuk analisis.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-body-md mt-3">
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>Data:</strong> apa yang diketahui sebagai input.</div>
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>Model:</strong> bagaimana data dianalisis.</div>
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>Dialog:</strong> bagaimana pengguna berinteraksi, misalnya melalui formulir atau dashboard.</div>
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>Pengetahuan:</strong> aturan dan kebijakan yang mendukung penalaran.</div>
+              </div>
+            </section>
+
+            <section>
+              <h3 class="font-headline text-headline-sm text-ink-black mb-2">4. Keputusan, Alternatif, Kriteria, &amp; Bobot</h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-body-md">
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>Terstruktur:</strong> prosedur jelas, rutin, dan dapat diotomatisasi.</div>
+                <div class="p-3 rounded-lg bg-sunshine-yellow/50 border-2 border-ink-black"><strong>Semi-terstruktur:</strong> sebagian dapat dimodelkan, sebagian memerlukan pertimbangan manusia.</div>
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>Tidak terstruktur:</strong> unik dan kompleks; konteks serta <em>judgment</em> dominan.</div>
+              </div>
+              <p class="text-body-md mt-3"><strong>Masalah</strong> adalah kesenjangan antara keadaan aktual dan yang diharapkan. <strong>Keputusan</strong> adalah pilihan tindakan untuk merespons masalah.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-body-md mt-3">
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>Alternatif:</strong> pilihan yang dibandingkan.</div>
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>Kriteria:</strong> aspek untuk membandingkan alternatif.</div>
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>Benefit:</strong> nilai lebih besar lebih diinginkan.</div>
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>Cost:</strong> nilai lebih kecil lebih diinginkan.</div>
+              </div>
+              <p class="text-body-md mt-3"><strong>Bobot</strong> menyatakan tingkat kepentingan relatif suatu kriteria, bukan nilai alternatif. Masalah SPK umumnya memiliki keputusan, alternatif, kriteria, data, kebutuhan analisis, dan pengambil keputusan.</p>
+            </section>
+          </div>
+        `
+      },
+      {
+        id: 'spk_m3_4', courseId: 'spk',
+        quizCatId: 'spk_p3_4',
+        badge: 'Pertemuan 3–4',
+        title: 'Metode Optimasi & Program Linear',
+        subtitle: 'Model optimasi, tabel dan pohon keputusan, Linear Programming, metode grafik, dan Simpleks',
+        keywords: 'optimasi algoritma formula analitik simulasi heuristik prediktif tabel keputusan pohon keputusan linear programming program linear feasible fisibel fungsi tujuan metode grafik simpleks slack surplus artificial Big-M pivoting entering leaving',
+        html: `
+          <div class="space-y-6">
+            <section>
+              <h3 class="font-headline text-headline-sm text-ink-black mb-2">1. Jenis Model Optimasi</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-body-md">
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>Alternatif terbatas:</strong> evaluasi pilihan satu per satu, misalnya dengan tabel atau pohon keputusan.</div>
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>Algoritma:</strong> pencarian solusi dengan prosedur komputasi, misalnya Linear Programming atau Dynamic Programming.</div>
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>Formula analitik:</strong> mencari solusi secara langsung menggunakan rumus matematis.</div>
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>Simulasi:</strong> menirukan kondisi nyata untuk mengevaluasi skenario.</div>
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>Heuristik:</strong> aturan praktis untuk solusi cukup baik dengan cepat.</div>
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>Prediktif &amp; lainnya:</strong> memanfaatkan data historis, statistik, machine learning, fuzzy logic, atau neural network.</div>
+              </div>
+            </section>
+
+            <section class="p-4 rounded-xl bg-light-surface-container-low border-2 border-ink-black">
+              <h3 class="font-headline text-headline-sm text-ink-black mb-2">2. Tabel &amp; Pohon Keputusan</h3>
+              <p class="text-body-md">Tabel keputusan menghubungkan atribut dan kondisi untuk masalah dengan alternatif yang tidak terlalu banyak. Setiap kondisi dapat bernilai benar atau salah.</p>
+              <div class="math-block"><span><i>E</i><sub>k</sub> = benar</span><span>atau</span><span><i>E</i><sub>k</sub> = salah</span><span class="mx-2">|</span><span><i>D</i> = <i>E</i> {<i>E</i><sub>1</sub>, <i>E</i><sub>2</sub>, …, <i>E</i><sub>K</sub>}</span></div>
+              <p class="text-body-md"><strong>Pohon keputusan</strong> merepresentasikan pengetahuan dalam struktur pohon. <em>Conditional node</em> menunjukkan kebenaran ekspresi atau atribut, misalnya nilai Boolean atau beberapa alternatif.</p>
+            </section>
+
+            <section>
+              <h3 class="font-headline text-headline-sm text-ink-black mb-2">3. Linear Programming (LP)</h3>
+              <p class="text-body-md mb-3">LP adalah pendekatan Riset Operasi untuk mendapatkan keputusan optimal dari fungsi dan kendala linear. Penyelesaian dapat menggunakan metode grafik atau Simpleks.</p>
+              <div class="flex flex-wrap gap-2 text-body-md mb-3">
+                <span class="px-3 py-1 rounded-full bg-sunshine-yellow border-2 border-ink-black">Definisi masalah</span>
+                <span class="px-3 py-1 rounded-full bg-sky-blue border-2 border-ink-black">Pengembangan model</span>
+                <span class="px-3 py-1 rounded-full bg-light-surface-container-low border-2 border-ink-black">Pemecahan model</span>
+                <span class="px-3 py-1 rounded-full bg-coral-orange border-2 border-ink-black">Validasi</span>
+                <span class="px-3 py-1 rounded-full bg-light-surface-container-low border-2 border-ink-black">Implementasi</span>
+              </div>
+              <div class="math-block"><span><i>g</i><sub>i</sub>(<i>x</i>) ≤ 0, ∀ <i>i</i></span><span class="mx-2">•</span><span><i>S</i> = himpunan solusi fisibel</span></div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-body-md">
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>Solusi fisibel:</strong> memenuhi semua kendala dan berada di daerah solusi <i>S</i>.</div>
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>Kandidat optimum:</strong> titik pojok atau perpotongan kendala di dalam <i>S</i>.</div>
+              </div>
+              <div class="math-block"><span>Minimisasi: <i>f</i>(<i>x</i><sup>*</sup>) ≤ <i>f</i>(<i>x</i>), ∀ <i>x</i> ∈ <i>S</i></span><span class="mx-2">|</span><span>Maksimisasi: <i>f</i>(<i>x</i><sup>*</sup>) ≥ <i>f</i>(<i>x</i>), ∀ <i>x</i> ∈ <i>S</i></span></div>
+              <p class="text-body-md"><strong>Metode grafik:</strong> gambarkan kendala → tentukan daerah fisibel → cari titik pojok → evaluasi fungsi tujuan → pilih solusi optimal.</p>
+            </section>
+
+            <section>
+              <h3 class="font-headline text-headline-sm text-ink-black mb-2">4. Metode Simpleks</h3>
+              <p class="text-body-md mb-3">Algoritma untuk mencari nilai optimal fungsi tujuan dengan tetap memenuhi kendala linear.</p>
+              <div class="overflow-x-auto border-2 border-ink-black rounded-xl mb-3">
+                <table class="w-full text-left text-body-md border-collapse min-w-[520px]">
+                  <thead class="bg-sunshine-yellow border-b-2 border-ink-black font-label"><tr><th class="p-3 border-r-2 border-ink-black">Bentuk kendala</th><th class="p-3">Penyesuaian ke bentuk standar</th></tr></thead>
+                  <tbody class="divide-y-2 divide-paper-line">
+                    <tr><td class="p-3 border-r-2 border-ink-black"><i>≤</i></td><td class="p-3">Tambahkan variabel <em>slack</em> (<i>s</i>).</td></tr>
+                    <tr><td class="p-3 border-r-2 border-ink-black"><i>≥</i></td><td class="p-3">Kurangi variabel <em>surplus</em> (<i>s</i>) dan tambahkan variabel artifisial (<i>a</i>) dengan penalti Big-M.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <ol class="list-decimal pl-5 space-y-2 text-body-md">
+                <li>Bentuk tabel Simpleks dari fungsi tujuan dan seluruh kendala.</li>
+                <li>Pilih variabel masuk (<em>entering variable</em>) yang paling meningkatkan fungsi tujuan.</li>
+                <li>Pilih variabel keluar (<em>leaving variable</em>) berdasarkan rasio terkecil yang positif agar solusi tetap fisibel.</li>
+                <li>Lakukan <em>pivoting</em> dengan operasi baris untuk memperbarui tabel.</li>
+                <li>Ulangi iterasi sampai tidak ada lagi perbaikan; solusi optimal telah tercapai.</li>
+              </ol>
+            </section>
+          </div>
+        `
+      },
+      {
+        id: 'spk_m5_12', courseId: 'spk',
+        quizCatId: 'spk_p5_12',
+        badge: 'Pertemuan 5–12',
+        title: 'Multi-Attribute Decision Making (MADM)',
+        subtitle: 'Konsep MADM dan metode SAW, WP, TOPSIS, serta AHP beserta rumus perhitungannya',
+        keywords: 'madm multi attribute decision making saw simple additive weighting normalisasi benefit cost preferensi weighted product wp topsis ideal positif negatif jarak ahp analytic hierarchy process skala saaty ci cr consistency ratio',
+        html: `
+          <div class="space-y-6">
+            <section class="p-4 rounded-xl bg-light-surface-container-low border-2 border-ink-black">
+              <h3 class="font-headline text-headline-sm text-ink-black mb-2">1. Konsep MADM</h3>
+              <p class="text-body-md">MADM mengevaluasi <i>m</i> alternatif (<i>A</i><sub>i</sub>) berdasarkan sejumlah atribut atau kriteria (<i>C</i><sub>j</sub>). Tujuannya mencari alternatif terbaik dengan memaksimalkan kriteria <em>benefit</em> dan meminimalkan kriteria <em>cost</em>.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-body-md mt-3">
+                <div class="p-3 rounded-lg bg-light-surface-container-lowest border-2 border-ink-black"><strong>SAW:</strong> penjumlahan nilai kinerja yang sudah diberi bobot.</div>
+                <div class="p-3 rounded-lg bg-light-surface-container-lowest border-2 border-ink-black"><strong>WP:</strong> perkalian rating berpangkat bobot.</div>
+                <div class="p-3 rounded-lg bg-light-surface-container-lowest border-2 border-ink-black"><strong>TOPSIS:</strong> jarak terdekat dari solusi ideal positif dan terjauh dari solusi ideal negatif.</div>
+                <div class="p-3 rounded-lg bg-light-surface-container-lowest border-2 border-ink-black"><strong>AHP:</strong> hierarki serta perbandingan berpasangan untuk menentukan prioritas.</div>
+              </div>
+            </section>
+
+            <section>
+              <h3 class="font-headline text-headline-sm text-ink-black mb-2">2. Simple Additive Weighting (SAW)</h3>
+              <p class="text-body-md">Susun kriteria dan bobot <i>w</i><sub>j</sub>, buat matriks keputusan <i>X</i>, lalu normalkan setiap nilai berdasarkan jenis kriterianya:</p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                <div class="math-block"><span><strong>Benefit</strong></span><span><i>r</i><sub>ij</sub> =</span><span class="math-frac"><span class="math-num"><i>x</i><sub>ij</sub></span><span class="math-den">max<sub>i</sub> <i>x</i><sub>ij</sub></span></span></div>
+                <div class="math-block"><span><strong>Cost</strong></span><span><i>r</i><sub>ij</sub> =</span><span class="math-frac"><span class="math-num">min<sub>i</sub> <i>x</i><sub>ij</sub></span><span class="math-den"><i>x</i><sub>ij</sub></span></span></div>
+              </div>
+              <div class="math-block"><i>V</i><sub>i</sub> = ∑<sub>j=1</sub><sup>n</sup> <i>w</i><sub>j</sub> <i>r</i><sub>ij</sub></div>
+              <p class="text-body-md">Alternatif dengan nilai preferensi <i>V</i><sub>i</sub> terbesar menempati peringkat terbaik.</p>
+            </section>
+
+            <section>
+              <h3 class="font-headline text-headline-sm text-ink-black mb-2">3. Weighted Product (WP)</h3>
+              <p class="text-body-md">WP mengalikan rating setiap atribut yang dipangkatkan dengan bobot. Jumlah bobot preferensi dinormalisasi menjadi 1; pangkat positif digunakan untuk <em>benefit</em> dan pangkat negatif untuk <em>cost</em>.</p>
+              <div class="math-block"><i>S</i><sub>i</sub> = ∏<sub>j=1</sub><sup>n</sup> <i>x</i><sub>ij</sub><sup><i>w</i><sub>j</sub></sup><span class="mx-2">,</span> ∑<sub>j=1</sub><sup>n</sup> <i>w</i><sub>j</sub> = 1</div>
+              <div class="math-block"><i>V</i><sub>i</sub> = <span class="math-frac"><span class="math-num"><i>S</i><sub>i</sub></span><span class="math-den">∑<sub>i=1</sub><sup>m</sup> <i>S</i><sub>i</sub></span></span></div>
+              <p class="text-body-md">Peringkat ditentukan dari nilai <i>V</i><sub>i</sub> terbesar.</p>
+            </section>
+
+            <section>
+              <h3 class="font-headline text-headline-sm text-ink-black mb-2">4. TOPSIS</h3>
+              <p class="text-body-md mb-2">Alternatif terbaik memiliki jarak terpendek dari solusi ideal positif (<i>A</i><sup>+</sup>) dan jarak terjauh dari solusi ideal negatif (<i>A</i><sup>−</sup>).</p>
+              <ol class="list-decimal pl-5 space-y-2 text-body-md">
+                <li>Tentukan kriteria dan bobot, lalu susun matriks keputusan.</li>
+                <li>Normalisasi matriks keputusan:</li>
+              </ol>
+              <div class="math-block"><i>r</i><sub>ij</sub> = <span class="math-frac"><span class="math-num"><i>x</i><sub>ij</sub></span><span class="math-den"><span class="math-sqrt"><span class="math-sqrt-sym">√</span><span class="math-sqrt-rad">∑<sub>i=1</sub><sup>m</sup> <i>x</i><sub>ij</sub><sup>2</sup></span></span></span></span></div>
+              <p class="text-body-md">3. Hitung matriks ternormalisasi terbobot: <span class="math-eq"><i>y</i><sub>ij</sub> = <i>w</i><sub>j</sub> <i>r</i><sub>ij</sub></span>.</p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-body-md">
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>Ideal positif:</strong> <span class="math-eq"><i>y</i><sub>j</sub><sup>+</sup></span> adalah nilai maksimum untuk <em>benefit</em> dan minimum untuk <em>cost</em>.</div>
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>Ideal negatif:</strong> <span class="math-eq"><i>y</i><sub>j</sub><sup>−</sup></span> adalah nilai minimum untuk <em>benefit</em> dan maksimum untuk <em>cost</em>.</div>
+              </div>
+              <p class="text-body-md mt-3">4. Hitung jarak masing-masing alternatif ke kedua solusi ideal:</p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                <div class="math-block"><i>D</i><sub>i</sub><sup>+</sup> = <span class="math-sqrt"><span class="math-sqrt-sym">√</span><span class="math-sqrt-rad">∑<sub>j=1</sub><sup>n</sup> (<i>y</i><sub>j</sub><sup>+</sup> − <i>y</i><sub>ij</sub>)<sup>2</sup></span></span></div>
+                <div class="math-block"><i>D</i><sub>i</sub><sup>−</sup> = <span class="math-sqrt"><span class="math-sqrt-sym">√</span><span class="math-sqrt-rad">∑<sub>j=1</sub><sup>n</sup> (<i>y</i><sub>ij</sub> − <i>y</i><sub>j</sub><sup>−</sup>)<sup>2</sup></span></span></div>
+              </div>
+              <p class="text-body-md">5. Hitung nilai preferensi; nilai yang lebih besar menunjukkan alternatif lebih dipilih:</p>
+              <div class="math-block"><i>V</i><sub>i</sub> = <span class="math-frac"><span class="math-num"><i>D</i><sub>i</sub><sup>−</sup></span><span class="math-den"><i>D</i><sub>i</sub><sup>−</sup> + <i>D</i><sub>i</sub><sup>+</sup></span></span></div>
+            </section>
+
+            <section>
+              <h3 class="font-headline text-headline-sm text-ink-black mb-2">5. Analytic Hierarchy Process (AHP)</h3>
+              <p class="text-body-md mb-3">AHP memecah masalah menjadi hierarki tujuan, kriteria, dan alternatif, kemudian membandingkan elemen secara berpasangan.</p>
+              <div class="overflow-x-auto border-2 border-ink-black rounded-xl mb-3">
+                <table class="w-full text-left text-body-md border-collapse">
+                  <thead class="bg-sunshine-yellow border-b-2 border-ink-black font-label"><tr><th class="p-3 border-r-2 border-ink-black">Skala</th><th class="p-3">Makna</th></tr></thead>
+                  <tbody class="divide-y-2 divide-paper-line">
+                    <tr><td class="p-3 border-r-2 border-ink-black">1</td><td class="p-3">Sama penting (<em>equal</em>)</td></tr>
+                    <tr><td class="p-3 border-r-2 border-ink-black">3</td><td class="p-3">Cukup penting (<em>moderate</em>)</td></tr>
+                    <tr><td class="p-3 border-r-2 border-ink-black">5</td><td class="p-3">Lebih penting (<em>strong</em>)</td></tr>
+                    <tr><td class="p-3 border-r-2 border-ink-black">7</td><td class="p-3">Sangat lebih penting (<em>very strong</em>)</td></tr>
+                    <tr><td class="p-3 border-r-2 border-ink-black">9</td><td class="p-3">Mutlak lebih penting (<em>extreme</em>)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="text-body-md">Normalisasi dilakukan dengan membagi setiap nilai pada kolom dengan jumlah kolom; bobot diperoleh dari rata-rata setiap baris.</p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                <div class="math-block"><i>CI</i> = <span class="math-frac"><span class="math-num">λ<sub>max</sub> − <i>n</i></span><span class="math-den"><i>n</i> − 1</span></span></div>
+                <div class="math-block"><i>CR</i> = <span class="math-frac"><span class="math-num"><i>CI</i></span><span class="math-den"><i>RI</i></span></span></div>
+              </div>
+              <p class="text-body-md">Matriks dinyatakan konsisten apabila <span class="math-eq"><i>CR</i> ≤ 0,1</span>. Nilai akhir alternatif dihitung dari jumlah hasil kali bobot kriteria dan bobot alternatif.</p>
+              <div class="math-block">Nilai Akhir = ∑ (Bobot Kriteria × Bobot Alternatif)</div>
+            </section>
+          </div>
+        `
+      },
+      {
+        id: 'spk_m13_14', courseId: 'spk',
+        quizCatId: 'spk_p13_14',
+        badge: 'Pertemuan 13–14',
+        title: 'BI, Knowledge Management, EIS, & GDSS',
+        subtitle: 'Kualitas data, data warehouse, analitik bisnis, OLAP, manajemen pengetahuan, sistem eksekutif, dan keputusan kelompok',
+        keywords: 'data terstruktur semi-terstruktur tidak terstruktur kualitas akurasi relevansi keterkinian kelengkapan konsistensi data warehouse data mart ETL analitik deskriptif prediktif preskriptif OLAP MOLAP ROLAP HOLAP knowledge management tacit explicit EIS GDSS GSS groupware',
+        html: `
+          <div class="space-y-6">
+            <section>
+              <h3 class="font-headline text-headline-sm text-ink-black mb-2">1. Data &amp; Kualitas Data</h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-body-md">
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>Terstruktur:</strong> format teratur, seperti transaksi dan inventaris.</div>
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>Semi-terstruktur:</strong> memiliki sebagian elemen terstruktur, seperti XML, JSON, dan log server.</div>
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>Tidak terstruktur:</strong> teks, email, video, audio, dan media sosial.</div>
+              </div>
+              <p class="text-body-md mt-3"><strong>Sumber data:</strong> internal, eksternal, historis, dan real-time. <strong>Masalah umum:</strong> data tidak lengkap, duplikasi, ketidakkonsistenan, atau keaslian yang tidak terjamin.</p>
+              <div class="flex flex-wrap gap-2 mt-3 text-body-md">
+                <span class="px-3 py-1 rounded-full bg-sunshine-yellow border-2 border-ink-black">Akurasi</span><span class="px-3 py-1 rounded-full bg-sky-blue border-2 border-ink-black">Relevansi</span><span class="px-3 py-1 rounded-full bg-light-surface-container-low border-2 border-ink-black">Keterkinian</span><span class="px-3 py-1 rounded-full bg-coral-orange border-2 border-ink-black">Kelengkapan</span><span class="px-3 py-1 rounded-full bg-light-surface-container-low border-2 border-ink-black">Konsistensi</span>
+              </div>
+            </section>
+
+            <section>
+              <h3 class="font-headline text-headline-sm text-ink-black mb-2">2. Data Warehousing &amp; Data Mart</h3>
+              <p class="text-body-md">Data warehousing mengumpulkan, mengelola, dan menyimpan data berskala besar untuk analisis strategis dan pengambilan keputusan.</p>
+              <div class="math-block"><strong>Sumber Data</strong><span>→</span><strong>ETL</strong><span>→</span><strong>Data Warehouse</strong><span>→</span><strong>Analisis &amp; Keputusan</strong></div>
+              <p class="text-body-md"><strong>Karakteristik:</strong> terpusat dan terintegrasi, berorientasi subjek, menyimpan riwayat waktu, non-volatil, serta dioptimalkan untuk analisis. <strong>Data mart</strong> adalah bagian dari data warehouse untuk kebutuhan unit tertentu; jenisnya <em>independent</em> atau <em>dependent</em>.</p>
+            </section>
+
+            <section>
+              <h3 class="font-headline text-headline-sm text-ink-black mb-2">3. Analitik Bisnis &amp; OLAP</h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-body-md">
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>Deskriptif:</strong> menjelaskan apa yang telah terjadi.</div>
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>Prediktif:</strong> memperkirakan apa yang mungkin terjadi.</div>
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>Preskriptif:</strong> merekomendasikan tindakan yang optimal.</div>
+              </div>
+              <p class="text-body-md mt-3"><strong>Siklus analitik:</strong> pengumpulan data → pengolahan → analisis → visualisasi → pengambilan keputusan.</p>
+              <p class="text-body-md mt-2"><strong>OLAP</strong> memungkinkan analisis data multidimensional yang cepat dan interaktif. Operasi utamanya meliputi <em>drill-down</em>, <em>roll-up</em>, <em>slicing</em>, dan <em>dicing</em>.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-body-md mt-3">
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>MOLAP:</strong> multidimensional.</div>
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>ROLAP:</strong> relasional.</div>
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>HOLAP:</strong> gabungan keduanya.</div>
+              </div>
+            </section>
+
+            <section>
+              <h3 class="font-headline text-headline-sm text-ink-black mb-2">4. Knowledge Management (KM)</h3>
+              <p class="text-body-md mb-3">KM adalah proses sistematis untuk menyimpan, membagikan, dan memanfaatkan pengetahuan organisasi agar efisiensi, inovasi, dan daya saing meningkat.</p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-body-md">
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>Explicit knowledge:</strong> terdokumentasi dan mudah dibagikan, seperti SOP, panduan, dan materi pelatihan.</div>
+                <div class="p-3 rounded-lg bg-light-surface-container-low border-2 border-ink-black"><strong>Tacit knowledge:</strong> berasal dari pengalaman, insting, dan keahlian pribadi.</div>
+              </div>
+              <div class="math-block"><strong>Creation</strong><span>→</span><strong>Storage</strong><span>→</span><strong>Sharing</strong><span>→</span><strong>Application</strong></div>
+              <p class="text-body-md">Keberhasilan KM didukung komunikasi, kolaborasi, dan kepercayaan.</p>
+            </section>
+
+            <section>
+              <h3 class="font-headline text-headline-sm text-ink-black mb-2">5. EIS &amp; GDSS</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div class="p-4 rounded-xl bg-light-surface-container-low border-2 border-ink-black">
+                  <h4 class="font-title text-title-md mb-2">Executive Information System (EIS)</h4>
+                  <p class="text-body-md">Menyediakan informasi strategis bagi eksekutif untuk keputusan jangka panjang. Tujuannya meringkas data organisasi, mendeteksi tren, dan memberi akses cepat ke laporan penting.</p>
+                  <p class="text-body-md mt-2"><strong>Ciri utama:</strong> antarmuka mudah digunakan, visualisasi interaktif, akses data real-time, integrasi sistem, filter, dan <em>drill-down</em>.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-light-surface-container-low border-2 border-ink-black">
+                  <h4 class="font-title text-title-md mb-2">Group / Group Decision Support System (GSS/GDSS)</h4>
+                  <p class="text-body-md">Sistem berbasis komputer untuk mendukung keputusan, komunikasi, dan kolaborasi kelompok.</p>
+                  <p class="text-body-md mt-2"><strong>Fungsi:</strong> rapat daring, brainstorming, voting, pengelolaan ide, dan konsensus. Teknologi pendukungnya mencakup groupware, EMS, collaborative tools, dan AI-based GSS.</p>
+                </div>
+              </div>
+              <p class="text-body-md mt-3"><strong>Evolusi sistem informasi:</strong> 1970–1980 (TPS/MIS) → 1980–1990 (DSS/EIS) → 2000–sekarang (ERP, CRM, BI, GSS). EIS memberi pandangan strategis, sedangkan GDSS membantu keputusan kelompok; integrasi keduanya meningkatkan efektivitas organisasi.</p>
+            </section>
+          </div>
+        `
       }
     ];
 
@@ -2866,6 +4194,7 @@
 
     const appState = {
       activeView: 'beranda',
+      activeCourseId: null,
       homeCatFilter: 'semua',
       globalSearch: '',
       selectedCats: new Set(CATEGORIES.map(c => c.id)),
@@ -2985,8 +4314,9 @@
         brandSub.textContent = 'Persiapan UTS • Semester 7';
       } else {
         backBtn.classList.remove('hidden');
-        brandTitle.textContent = 'Business Intelligence';
-        brandSub.textContent = view === 'kuis' ? 'Kuis Interaktif & Ujian' : 'Rangkuman Pertemuan 1–9';
+        const activeCourse = COURSES.find(course => course.id === appState.activeCourseId);
+        brandTitle.textContent = activeCourse ? activeCourse.title : 'Semua Mata Kuliah';
+        brandSub.textContent = 'Kuis Interaktif & Ujian';
       }
 
       // Update Desktop & Mobile Nav active states
@@ -3059,7 +4389,7 @@
         grid.innerHTML = `
           <div class="bg-light-surface-container-lowest border-2 border-ink-black rounded-xl p-gutter-xl text-center hard-shadow">
             <p class="font-headline text-headline-sm text-ink-black mb-1">Mata kuliah tidak ditemukan</p>
-            <p class="font-body text-body-md text-light-on-surface-variant">Saat ini tersedia mata kuliah Business Intelligence.</p>
+            <p class="font-body text-body-md text-light-on-surface-variant">Saat ini tersedia mata kuliah Business Intelligence dan Sistem Penunjang Keputusan.</p>
           </div>
         `;
         return;
@@ -3075,8 +4405,6 @@
         ? hist.reduce((acc, item) => (item.pct > acc.pct ? item : acc), hist[0])
         : null;
       const bestText = best ? `${best.pct}% (${best.correct}/${best.total})` : 'Belum ada';
-      const readSet = loadReadModules();
-
       grid.innerHTML = filtered.map(course => `
         <article class="bg-light-surface-container-lowest border-2 border-ink-black rounded-xl overflow-hidden flex flex-col justify-between hard-shadow">
           <div class="h-2.5 ${course.accentClass} border-b-2 border-ink-black"></div>
@@ -3086,7 +4414,7 @@
                 <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">${course.icon}</span>
               </span>
               <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-sunshine-yellow text-ink-black border-2 border-ink-black font-mono text-mono-md tabular-nums">
-                ${course.totalQuestions} Soal • ${course.totalChapters} Bab
+                ${course.totalQuestions} Soal • Kuis Interaktif
               </span>
             </div>
 
@@ -3106,26 +4434,24 @@
               `).join('')}
             </ul>
 
-            <div class="grid grid-cols-2 gap-2.5 p-3 rounded-xl bg-light-surface-container-low border-2 border-ink-black mt-auto">
+            <div class="p-3 rounded-xl bg-light-surface-container-low border-2 border-ink-black mt-auto">
               <div>
                 <div class="font-label text-[11px] uppercase tracking-wider text-light-on-surface-variant">Skor Terbaik</div>
                 <div class="font-mono text-mono-md text-ink-black tabular-nums mt-0.5">${bestText}</div>
-              </div>
-              <div class="text-right">
-                <div class="font-label text-[11px] uppercase tracking-wider text-light-on-surface-variant">Rangkuman Dibaca</div>
-                <div class="font-mono text-mono-md text-light-primary tabular-nums mt-0.5">${readSet.size} / ${course.totalChapters} Bab</div>
               </div>
             </div>
 
             <div class="flex flex-col gap-2.5 pt-1">
               <button type="button" onclick="openCourseQuiz('${course.id}')" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-ink-black text-light-surface font-label text-label-lg border-2 border-ink-black hover:bg-light-primary hover:border-light-primary transition-colors duration-state-change">
-                <span>Mulai Kuis ${course.shortTitle}</span>
+                <span>Mulai Kuis Interaktif ${course.shortTitle}</span>
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
               </button>
-              <button type="button" onclick="openCourseSummary('${course.id}')" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-sunshine-yellow text-ink-black font-label text-label-lg border-2 border-ink-black hover:bg-coral-orange transition-colors duration-state-change">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
-                <span>Rangkuman Materi (P1–P9)</span>
-              </button>
+              ${SUMMARY_MODULES.some(module => module.courseId === course.id) ? `
+                <button type="button" onclick="openCourseSummary('${course.id}')" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-sunshine-yellow text-ink-black font-label text-label-lg border-2 border-ink-black hover:bg-coral-orange transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+                  <span>Rangkuman Materi</span>
+                </button>
+              ` : ''}
             </div>
           </div>
         </article>
@@ -3133,13 +4459,28 @@
     }
 
     function openCourseQuiz(courseId) {
-      appState.selectedCats = new Set(CATEGORIES.map(c => c.id));
+      appState.activeCourseId = courseId;
+      appState.selectedCats = new Set(CATEGORIES.filter(c => c.courseId === courseId).map(c => c.id));
       appState.questionCount = 'all';
       navigateTo('kuis');
       showQuizConfig();
     }
 
     function openCourseSummary(courseId) {
+      const course = COURSES.find(item => item.id === courseId);
+      const modules = SUMMARY_MODULES.filter(module => module.courseId === courseId);
+      if (!course || modules.length === 0) {
+        console.error(`Rangkuman tidak tersedia untuk mata kuliah "${courseId}".`);
+        return;
+      }
+      appState.activeCourseId = courseId;
+      appState.activeSummaryId = modules.some(module => module.id === course.defaultSummaryId)
+        ? course.defaultSummaryId
+        : modules[0].id;
+      appState.summarySearch = '';
+      document.getElementById('summary-search-input').value = '';
+      document.getElementById('summary-course-badge').textContent = course.summaryBadge;
+      document.getElementById('summary-course-title').textContent = `Rangkuman ${course.title}`;
       navigateTo('rangkuman');
       renderSummaryModuleList();
       renderActiveSummary();
@@ -3163,6 +4504,14 @@
     function showQuizConfig() {
       stopQuizTimer();
       appState.quiz.active = false;
+      const activeCourse = COURSES.find(course => course.id === appState.activeCourseId);
+      const categories = appState.activeCourseId
+        ? CATEGORIES.filter(category => category.courseId === appState.activeCourseId)
+        : CATEGORIES;
+      const questionTotal = categories.reduce((total, category) => total + getCategoryCount(category.id), 0);
+      document.getElementById('quiz-course-label').textContent =
+        `${activeCourse ? activeCourse.title : 'Semua Mata Kuliah'} • ${questionTotal} Soal`;
+      document.getElementById('quiz-course-icon').textContent = activeCourse ? activeCourse.icon : 'quiz';
       document.getElementById('quiz-config-screen').classList.remove('hidden');
       document.getElementById('quiz-runner-screen').classList.add('hidden');
       document.getElementById('quiz-result-screen').classList.add('hidden');
@@ -3173,7 +4522,10 @@
 
     function renderConfigCategories() {
       const container = document.getElementById('config-categories-list');
-      container.innerHTML = CATEGORIES.map(cat => {
+      const categories = appState.activeCourseId
+        ? CATEGORIES.filter(cat => cat.courseId === appState.activeCourseId)
+        : CATEGORIES;
+      container.innerHTML = categories.map(cat => {
         const checked = appState.selectedCats.has(cat.id);
         const count = getCategoryCount(cat.id);
         return `
@@ -3203,8 +4555,11 @@
     }
 
     function toggleAllCategories(selectAll) {
+      const categories = appState.activeCourseId
+        ? CATEGORIES.filter(cat => cat.courseId === appState.activeCourseId)
+        : CATEGORIES;
       if (selectAll) {
-        appState.selectedCats = new Set(CATEGORIES.map(c => c.id));
+        appState.selectedCats = new Set(categories.map(c => c.id));
       } else {
         appState.selectedCats.clear();
       }
@@ -3737,10 +5092,14 @@
     function renderSummaryModuleList() {
       const readSet = loadReadModules();
       const q = appState.summarySearch;
-      document.getElementById('summary-read-progress').textContent = `${readSet.size}/${SUMMARY_MODULES.length} Dibaca`;
+      const courseModules = SUMMARY_MODULES.filter(module =>
+        !appState.activeCourseId || module.courseId === appState.activeCourseId
+      );
+      const readCount = courseModules.filter(module => readSet.has(module.id)).length;
+      document.getElementById('summary-read-progress').textContent = `${readCount}/${courseModules.length} Dibaca`;
 
       const container = document.getElementById('summary-module-tabs');
-      const filtered = SUMMARY_MODULES.filter(m =>
+      const filtered = courseModules.filter(m =>
         !q || m.title.toLowerCase().includes(q) || m.subtitle.toLowerCase().includes(q) || m.keywords.includes(q)
       );
 
@@ -3758,7 +5117,7 @@
         <button type="button" onclick="selectSummaryModule('all')" class="shrink-0 lg:w-full text-left p-3 rounded-xl border-2 border-ink-black transition-colors flex items-center justify-between gap-2 ${allBtnActive ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container-low text-ink-black hover:bg-light-surface-container'}">
           <div class="min-w-0">
             <div class="font-label text-label-sm ${allBtnActive ? 'text-sunshine-yellow' : 'text-light-primary'}">Lengkap</div>
-            <div class="font-title text-body-md font-bold truncate">Semua Pertemuan (P1–P9)</div>
+            <div class="font-title text-body-md font-bold truncate">Semua Materi</div>
           </div>
           <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">view_agenda</span>
         </button>
@@ -3795,9 +5154,17 @@
       const readSet = loadReadModules();
       const container = document.getElementById('summary-reader-content');
       const q = appState.summarySearch;
+      const courseModules = SUMMARY_MODULES.filter(module =>
+        !appState.activeCourseId || module.courseId === appState.activeCourseId
+      );
+
+      if (courseModules.length === 0) {
+        container.innerHTML = '<p class="text-body-md text-light-on-surface-variant py-6 text-center">Rangkuman untuk mata kuliah ini belum tersedia.</p>';
+        return;
+      }
 
       if (appState.activeSummaryId === 'all') {
-        const list = SUMMARY_MODULES.filter(m =>
+        const list = courseModules.filter(m =>
           !q || m.title.toLowerCase().includes(q) || m.subtitle.toLowerCase().includes(q) || m.keywords.includes(q)
         );
         if (list.length === 0) {
@@ -3832,7 +5199,7 @@
         return;
       }
 
-      const mod = SUMMARY_MODULES.find(m => m.id === appState.activeSummaryId) || SUMMARY_MODULES[0];
+      const mod = courseModules.find(m => m.id === appState.activeSummaryId) || courseModules[0];
       const isRead = readSet.has(mod.id);
 
       container.innerHTML = `
