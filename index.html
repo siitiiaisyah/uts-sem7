@@ -670,11 +670,12 @@
         description: 'Arsitektur Data Warehouse, skema bintang & salju, proses ETL, analisis OLAP, pengukuran KPI & NPS, hingga prinsip desain dashboard.',
         highlights: [
           'VCLASS Pertemuan 6 (Materi 3) & Pertemuan 9 (60 Soal)',
+          'Latihan Soal UTS (25 Soal)',
           'Pengantar BI, Arsitektur Keputusan & KPI (P1–P2)',
           'Data Warehouse, ETL & Tools BI (P3–P6)',
           'Jenis Analitik, ML/AI & Desain Dashboard (P8–P9)'
         ],
-        totalQuestions: 130,
+        totalQuestions: 155,
         totalChapters: 7
       },
       {
@@ -717,6 +718,15 @@
         subtitle: 'Quiz P9-PG • Advanced Analytics, Data Mining, ML/DL/AI, Time Series, Big Data, SQL',
         badgeColor: 'bg-sky-blue text-ink-black',
         summaryModuleId: 'p8',
+      },
+      {
+        id: 'bi_uts', courseId: 'bi',
+        group: 'vclass',
+        title: 'Latihan Soal UTS',
+        shortTitle: 'Latihan UTS',
+        subtitle: '25 soal • Data Warehouse, ETL, OLAP, KPI, Power BI, dan arsitektur BI',
+        badgeColor: 'bg-light-tertiary text-light-on-tertiary',
+        summaryModuleId: 'p3_4',
       },
       {
         id: 'p1', courseId: 'bi',
@@ -3309,6 +3319,308 @@
         ],
         ans: 2,
         exp: 'GDSS memfasilitasi kerja kelompok: rapat daring, brainstorming & voting, serta manajemen ide dan pencapaian konsensus.'
+      },
+
+      // ===== Latihan Soal UTS Business Intelligence (25 Soal) =====
+      {
+        id: 'bi_uts_1', cat: 'bi_uts',
+        q: 'Apa fungsi utama Data Mart dalam implementasi Business Intelligence?',
+        options: [
+          'Menggantikan fungsi Data Warehouse sepenuhnya.',
+          'Menyediakan penyimpanan data yang berfokus pada kebutuhan bidang atau departemen tertentu.',
+          'Menyimpan seluruh data tanpa pengelompokan.',
+          'Menghapus data yang memiliki nilai duplikat.'
+        ],
+        ans: 1,
+        exp: 'Data Mart menyimpan subset data yang berfokus pada kebutuhan bidang atau departemen tertentu.'
+      },
+      {
+        id: 'bi_uts_2', cat: 'bi_uts',
+        q: 'Apa fungsi utama Fact Table dalam konsep Data Warehouse multidimensi?',
+        options: [
+          'Menyimpan data pengguna aplikasi.',
+          'Menyimpan konfigurasi jaringan.',
+          'Menyimpan data deskriptif seperti nama produk dan nama wilayah saja.',
+          'Menyimpan metrik atau angka kuantitatif, seperti jumlah penjualan, kuantitas pesanan, dan pendapatan.'
+        ],
+        ans: 3,
+        exp: 'Fact Table menyimpan metrik atau angka kuantitatif untuk dianalisis.'
+      },
+      {
+        id: 'bi_uts_3', cat: 'bi_uts',
+        q: 'Apa fungsi utama operasi OLAP Drill-Down dalam analisis data multidimensi?',
+        options: [
+          'Menghapus data yang tidak diperlukan.',
+          'Menggabungkan seluruh database menjadi satu.',
+          'Mengubah data menjadi format gambar.',
+          'Menampilkan data secara lebih rinci dari tingkat ringkasan.'
+        ],
+        ans: 3,
+        exp: 'Drill-Down menampilkan rincian lebih lanjut dari data yang sebelumnya disajikan secara ringkas.'
+      },
+      {
+        id: 'bi_uts_4', cat: 'bi_uts',
+        q: 'Apa perbedaan fokus utama antara pengguna teknis dan pengguna bisnis dalam lingkungan Business Intelligence?',
+        options: [
+          'Pengguna teknis berfokus pada strategi pemasaran, sedangkan pengguna bisnis mengelola server.',
+          'Pengguna teknis hanya menggunakan laporan, sedangkan pengguna bisnis membuat database.',
+          'Pengguna teknis berfokus pada infrastruktur dan proses ETL, sedangkan pengguna bisnis berfokus pada dashboard dan keputusan strategis.',
+          'Pengguna teknis dan pengguna bisnis memiliki tugas yang sama.'
+        ],
+        ans: 2,
+        exp: 'Pengguna teknis mengelola infrastruktur dan ETL, sedangkan pengguna bisnis menggunakan dashboard untuk mendukung keputusan.'
+      },
+      {
+        id: 'bi_uts_5', cat: 'bi_uts',
+        q: 'Apa perbedaan utama antara arsitektur Data Warehouse 2-Tier dan 3-Tier?',
+        options: [
+          'Arsitektur 2-Tier menggabungkan fungsi klien dan aplikasi, sedangkan 3-Tier menambahkan Application Server di antara klien dan database.',
+          'Arsitektur 2-Tier memiliki tiga database, sedangkan 3-Tier hanya satu database.',
+          'Arsitektur 3-Tier hanya digunakan untuk aplikasi desktop.',
+          'Arsitektur 2-Tier tidak membutuhkan database.'
+        ],
+        ans: 0,
+        exp: 'Arsitektur 3-Tier menambahkan Application Server di antara klien dan database.'
+      },
+      {
+        id: 'bi_uts_6', cat: 'bi_uts',
+        q: 'Apa perbedaan utama antara OLTP dan OLAP?',
+        options: [
+          'OLTP digunakan untuk analisis multidimensi, sedangkan OLAP digunakan untuk transaksi harian.',
+          'OLTP dan OLAP memiliki fungsi yang sama.',
+          'OLTP hanya digunakan untuk menyimpan gambar, sedangkan OLAP menyimpan dokumen.',
+          'OLTP berfokus pada transaksi operasional, sedangkan OLAP berfokus pada analisis data dan pengambilan keputusan.'
+        ],
+        ans: 3,
+        exp: 'OLTP menangani transaksi operasional; OLAP digunakan untuk analisis data dan keputusan.'
+      },
+      {
+        id: 'bi_uts_7', cat: 'bi_uts',
+        q: 'Apa tujuan utama penerapan Business Intelligence (BI) dalam organisasi?',
+        options: [
+          'Membatasi akses terhadap informasi perusahaan.',
+          'Mengubah data menjadi informasi untuk mendukung pengambilan keputusan.',
+          'Menghapus data transaksi yang sudah lama.',
+          'Menggantikan seluruh pekerjaan karyawan.'
+        ],
+        ans: 1,
+        exp: 'BI mengubah data menjadi informasi yang mendukung pengambilan keputusan.'
+      },
+      {
+        id: 'bi_uts_8', cat: 'bi_uts',
+        q: 'Apa tujuan utama penerapan Business Intelligence (BI) dalam sebuah organisasi atau perusahaan?',
+        options: [
+          'Mengubah data mentah menjadi informasi dan pengetahuan untuk mendukung pengambilan keputusan strategis.',
+          'Menggantikan seluruh pekerjaan karyawan dengan komputer.',
+          'Menyimpan data tanpa melakukan analisis.',
+          'Menghapus seluruh data operasional perusahaan.'
+        ],
+        ans: 0,
+        exp: 'BI mengolah data mentah menjadi informasi dan pengetahuan untuk keputusan strategis.'
+      },
+      {
+        id: 'bi_uts_9', cat: 'bi_uts',
+        q: 'Apa tujuan utama perusahaan membangun Data Warehouse?',
+        options: [
+          'Menggantikan seluruh aktivitas transaksi harian.',
+          'Menyimpan data tanpa melakukan pengolahan.',
+          'Mengumpulkan, membersihkan, dan mengintegrasikan data dari berbagai sumber menjadi pusat informasi terpadu.',
+          'Menghapus seluruh data operasional perusahaan.'
+        ],
+        ans: 2,
+        exp: 'Data Warehouse mengintegrasikan data dari berbagai sumber sebagai pusat informasi terpadu.'
+      },
+      {
+        id: 'bi_uts_10', cat: 'bi_uts',
+        q: 'Berikut ini yang merupakan empat pilar utama Data Warehouse adalah ....',
+        options: [
+          'Flexible, Dynamic, Interactive, dan Automatic.',
+          'Subject-Oriented, Integrated, Time-Variant, dan Non-Volatile.',
+          'Secure, Fast, Simple, dan Efficient.',
+          'Extract, Transform, Load, dan Analyze.'
+        ],
+        ans: 1,
+        exp: 'Empat pilar Data Warehouse adalah Subject-Oriented, Integrated, Time-Variant, dan Non-Volatile.'
+      },
+      {
+        id: 'bi_uts_11', cat: 'bi_uts',
+        q: 'Berikut ini yang merupakan karakteristik Key Performance Indicator (KPI) yang baik adalah ....',
+        options: [
+          'Fleksibel, Tidak terukur, Tidak memiliki target, dan Tidak memiliki batas waktu.',
+          'Strategis, Rahasia, Tidak memiliki indikator, dan Tidak memiliki pembanding.',
+          'Terukur, Tidak memiliki target, dan hanya berfokus pada laporan keuangan.',
+          'Strategis, Terukur (Target), Rentang, Encodings (Warna), Kerangka Waktu, dan Benchmark.'
+        ],
+        ans: 3,
+        exp: 'KPI yang baik memiliki keterkaitan strategis, target terukur, rentang, encoding, kerangka waktu, dan benchmark.'
+      },
+      {
+        id: 'bi_uts_12', cat: 'bi_uts',
+        q: 'Berikut ini yang merupakan salah satu fitur utama Power BI adalah ....',
+        options: [
+          'Power Query untuk membersihkan dan mentransformasikan data.',
+          'Power Paint untuk mengedit gambar.',
+          'Power Mail untuk mengirim laporan.',
+          'Power Game untuk mengolah transaksi.'
+        ],
+        ans: 0,
+        exp: 'Power Query digunakan untuk membersihkan dan mentransformasikan data.'
+      },
+      {
+        id: 'bi_uts_13', cat: 'bi_uts',
+        q: 'Dalam arsitektur Data Warehouse, komponen yang berfungsi sebagai tempat penyimpanan sementara data operasional sebelum diproses lebih lanjut adalah ....',
+        options: [
+          'Data Mart.',
+          'Operational Data Store (ODS).',
+          'Fact Table.',
+          'Enterprise Data Warehouse.'
+        ],
+        ans: 1,
+        exp: 'ODS menyimpan data operasional sementara sebelum diproses lebih lanjut.'
+      },
+      {
+        id: 'bi_uts_14', cat: 'bi_uts',
+        q: 'Dalam Logical Data Model, elemen yang mulai diidentifikasi untuk menggambarkan hubungan antar-data adalah ....',
+        options: [
+          'Kecepatan jaringan internet.',
+          'Kapasitas perangkat keras.',
+          'Entitas, atribut, primary key, foreign key, dan relasi.',
+          'Warna dashboard dan grafik.'
+        ],
+        ans: 2,
+        exp: 'Logical Data Model mengidentifikasi entitas, atribut, key, dan relasi antar-data.'
+      },
+      {
+        id: 'bi_uts_15', cat: 'bi_uts',
+        q: 'Dalam proses ETL (Extract, Transform, Load), tahap Transform memiliki fungsi untuk ....',
+        options: [
+          'Memasukkan data langsung ke dashboard.',
+          'Mengambil data dari berbagai sumber.',
+          'Menghapus seluruh data yang tidak digunakan.',
+          'Membersihkan dan mengubah format data agar konsisten.'
+        ],
+        ans: 3,
+        exp: 'Transform membersihkan dan menstandarkan format data agar konsisten.'
+      },
+      {
+        id: 'bi_uts_16', cat: 'bi_uts',
+        q: 'Dalam rantai nilai Business Intelligence, tahapan setelah Data (Fakta Mentah) adalah ....',
+        options: [
+          'Pengetahuan.',
+          'Kebijakan.',
+          'Informasi (Konteks).',
+          'Keputusan.'
+        ],
+        ans: 2,
+        exp: 'Tahap setelah Data (Fakta Mentah) pada rantai nilai adalah Informasi (Konteks).'
+      },
+      {
+        id: 'bi_uts_17', cat: 'bi_uts',
+        q: 'Faktor eksternal yang mendorong organisasi untuk mengadopsi sistem Business Intelligence (BI) adalah ....',
+        options: [
+          'Penurunan jumlah pengguna komputer.',
+          'Pembatasan penggunaan teknologi informasi.',
+          'Pengurangan kebutuhan informasi perusahaan.',
+          'Globalisasi, tuntutan pelanggan, regulasi, dan persaingan pasar.'
+        ],
+        ans: 3,
+        exp: 'Globalisasi, tuntutan pelanggan, regulasi, dan persaingan pasar mendorong organisasi mengadopsi BI.'
+      },
+      {
+        id: 'bi_uts_18', cat: 'bi_uts',
+        q: 'Keunggulan utama Star Schema dibandingkan Snowflake Schema adalah ....',
+        options: [
+          'Memiliki struktur sederhana dengan sedikit JOIN sehingga proses query lebih cepat.',
+          'Menggunakan lebih banyak tabel relasi.',
+          'Menghemat kapasitas penyimpanan secara maksimal.',
+          'Memiliki normalisasi penuh pada seluruh tabel dimensi.'
+        ],
+        ans: 0,
+        exp: 'Struktur Star Schema yang sederhana membutuhkan sedikit JOIN sehingga query lebih cepat.'
+      },
+      {
+        id: 'bi_uts_19', cat: 'bi_uts',
+        q: 'Komponen arsitektur utama Business Intelligence yang berfungsi menyimpan data historis dan mengintegrasikan data dari berbagai sistem operasional adalah ....',
+        options: [
+          'User Interface.',
+          'Data Warehouse.',
+          'Business Analytics.',
+          'Dashboard System.'
+        ],
+        ans: 1,
+        exp: 'Data Warehouse menyimpan data historis terintegrasi dari berbagai sistem operasional.'
+      },
+      {
+        id: 'bi_uts_20', cat: 'bi_uts',
+        q: 'Mengapa sebuah departemen, misalnya HRD, lebih disarankan menggunakan Data Mart daripada langsung mengakses Enterprise Data Warehouse (EDW)?',
+        options: [
+          'Data Mart menyaring data menjadi informasi spesifik sesuai kebutuhan unit sehingga lebih relevan dan cepat diakses.',
+          'Data Mart hanya digunakan untuk menyimpan data transaksi harian.',
+          'Data Mart menghilangkan kebutuhan analisis data.',
+          'Data Mart menyimpan seluruh data perusahaan tanpa pengelompokan.'
+        ],
+        ans: 0,
+        exp: 'Data Mart menyediakan subset data relevan bagi unit sehingga lebih cepat diakses.'
+      },
+      {
+        id: 'bi_uts_21', cat: 'bi_uts',
+        q: 'Sebuah perusahaan ingin membandingkan total penjualan berdasarkan wilayah, kategori produk, dan periode waktu. Teknologi yang paling tepat digunakan untuk melakukan analisis tersebut adalah ....',
+        options: [
+          'Antivirus komputer.',
+          'Aplikasi pengolah kata.',
+          'Sistem operasi.',
+          'OLAP (Online Analytical Processing).'
+        ],
+        ans: 3,
+        exp: 'OLAP menganalisis data pada berbagai dimensi seperti wilayah, produk, dan waktu.'
+      },
+      {
+        id: 'bi_uts_22', cat: 'bi_uts',
+        q: 'Sebuah perusahaan melakukan survei terhadap 1.000 pelanggan. Hasil survei menunjukkan 60% pelanggan termasuk Promotor dan 15% termasuk Pencela (Detractor). Berapakah nilai Net Promoter Score (NPS) perusahaan tersebut?',
+        options: [
+          '60%',
+          '45%',
+          '40%',
+          '35%'
+        ],
+        ans: 1,
+        exp: 'NPS = persentase Promotor - persentase Pencela = 60% - 15% = 45%.'
+      },
+      {
+        id: 'bi_uts_23', cat: 'bi_uts',
+        q: 'Sebuah perusahaan memiliki Data Warehouse dengan banyak tabel dimensi yang saling terhubung melalui sub-dimensi. Perusahaan ingin mengurangi redundansi data dan menghemat kapasitas penyimpanan. Skema yang paling sesuai adalah ....',
+        options: [
+          'Flat File Schema.',
+          'Star Schema.',
+          'Snowflake Schema.',
+          'Transaction Schema.'
+        ],
+        ans: 2,
+        exp: 'Snowflake Schema menormalisasi dimensi ke beberapa sub-dimensi sehingga mengurangi redundansi.'
+      },
+      {
+        id: 'bi_uts_24', cat: 'bi_uts',
+        q: 'Tahap Conceptual Data Model dalam perancangan Data Warehouse berfokus pada ....',
+        options: [
+          'Mengatur konfigurasi server penyimpanan.',
+          'Membuat kode program aplikasi.',
+          'Menentukan tipe data dan indeks database.',
+          'Menentukan struktur data berdasarkan kebutuhan dan sudut pandang bisnis secara umum.'
+        ],
+        ans: 3,
+        exp: 'Conceptual Data Model menggambarkan struktur data berdasarkan kebutuhan bisnis secara umum.'
+      },
+      {
+        id: 'bi_uts_25', cat: 'bi_uts',
+        q: 'Urutan tahapan proses ETL (Extract, Transform, Load) yang benar adalah ....',
+        options: [
+          'Extract – Load – Analyze.',
+          'Extract – Transform – Load.',
+          'Load – Extract – Transform.',
+          'Transform – Load – Extract.'
+        ],
+        ans: 1,
+        exp: 'Urutan ETL yang benar adalah Extract, Transform, lalu Load.'
       }
     ];
 
