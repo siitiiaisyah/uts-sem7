@@ -676,6 +676,7 @@
 
   </div>
 
+  <script src="./distributed-systems-data.js"></script>
   <script>
     // ==================== DATA MATA KULIAH (BERANDA) ====================
     const COURSES = [
@@ -733,6 +734,20 @@
         ],
         totalQuestions: 90,
         totalChapters: 1
+      },
+      {
+        id: 'sd',
+        title: 'Sistem Terdistribusi',
+        shortTitle: 'Sistem Terdistribusi',
+        icon: 'hub',
+        accentClass: 'bg-sky-blue',
+        description: 'Konsep sistem operasi terdistribusi dan database terdistribusi, termasuk thread, komunikasi, DDBMS, transaksi, fragmentasi, dan skalabilitas.',
+        highlights: [
+          'VCLASS Sistem Operasi Terdistribusi (100 Soal)',
+          'VCLASS Database Terdistribusi (140 Soal)'
+        ],
+        totalQuestions: 240,
+        totalChapters: 0
       }
     ];
 
@@ -911,6 +926,23 @@
         subtitle: '20 soal • Mikrofon, EQ, mixing, kontrol kualitas, dan sinkronisasi audio',
         badgeColor: 'bg-sky-blue text-ink-black',
         summaryModuleId: 'sm_kisi',
+      },
+      // --- Sistem Terdistribusi ---
+      {
+        id: 'sd_os', courseId: 'sd',
+        group: 'vclass',
+        title: 'VCLASS Sistem Operasi Terdistribusi',
+        shortTitle: 'VCLASS OS Terdistribusi',
+        subtitle: '100 soal • Sistem operasi, kernel, proses, thread, komunikasi, dan resource sharing',
+        badgeColor: 'bg-light-primary text-light-on-primary',
+      },
+      {
+        id: 'sd_db', courseId: 'sd',
+        group: 'vclass',
+        title: 'VCLASS Database Terdistribusi',
+        shortTitle: 'VCLASS Database Terdistribusi',
+        subtitle: '140 soal • DDBMS, protokol jaringan, transaksi, concurrency, fragmentasi, dan skalabilitas',
+        badgeColor: 'bg-coral-orange text-ink-black',
       }
     ];
 
@@ -3860,7 +3892,8 @@
         exp: 'Urutan ETL yang benar adalah Extract, Transform, lalu Load.'
       },
       ...MULTIMEDIA_KISI_QUESTIONS,
-      ...MULTIMEDIA_VCLASS8_QUESTIONS
+      ...MULTIMEDIA_VCLASS8_QUESTIONS,
+      ...globalThis.DISTRIBUTED_SYSTEMS_QUESTIONS
     ];
 
     // ==================== DATA RANGKUMAN PERTEMUAN 1 - 9 ====================
@@ -5135,7 +5168,7 @@
         grid.innerHTML = `
           <div class="bg-light-surface-container-lowest border-2 border-ink-black rounded-xl p-gutter-xl text-center hard-shadow">
             <p class="font-headline text-headline-sm text-ink-black mb-1">Mata kuliah tidak ditemukan</p>
-            <p class="font-body text-body-md text-light-on-surface-variant">Saat ini tersedia mata kuliah Business Intelligence, Sistem Penunjang Keputusan, dan Sistem Multimedia.</p>
+            <p class="font-body text-body-md text-light-on-surface-variant">Saat ini tersedia mata kuliah Business Intelligence, Sistem Penunjang Keputusan, Sistem Multimedia, dan Sistem Terdistribusi.</p>
           </div>
         `;
         return;
