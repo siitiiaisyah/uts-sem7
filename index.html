@@ -332,8 +332,8 @@
                 </div>
               </div>
               <div class="flex items-center gap-2">
-                <button type="button" onclick="toggleAllCategories(true)" class="px-3 py-1.5 rounded-full bg-light-surface-container-low border-2 border-ink-black font-label text-label-sm text-ink-black hover:bg-sunshine-yellow transition-colors">
-                  Pilih Semua
+                      <button type="button" onclick="toggleAllCategories(true)" class="px-3 py-1.5 rounded-full bg-light-surface-container-low border-2 border-ink-black font-label text-label-sm text-ink-black hover:bg-sunshine-yellow transition-colors">
+                        Pilih Semua PG
                 </button>
                 <button type="button" onclick="toggleAllCategories(false)" class="px-3 py-1.5 rounded-full bg-light-surface-container-low border-2 border-ink-black font-label text-label-sm text-ink-black hover:bg-light-error-container transition-colors">
                   Kosongkan
@@ -352,11 +352,14 @@
                 <!-- Checkbox rows injected by JS -->
               </div>
             </div>
+            <p id="config-essay-note" class="hidden rounded-lg border-2 border-ink-black bg-coral-orange/25 px-3.5 py-2.5 text-body-md text-ink-black">
+              Latihan esai dikerjakan terpisah dari pilihan ganda. Pilih kategori Esai saja untuk memulainya.
+            </p>
 
             <!-- Jumlah Soal & Mode Kuis -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg pt-2 border-t-2 border-paper-line">
+            <div id="config-question-count-panel" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg pt-2 border-t-2 border-paper-line">
               <!-- Jumlah Soal -->
-              <div class="flex flex-col gap-gutter-sm">
+              <div id="config-question-count" class="flex flex-col gap-gutter-sm">
                 <span class="font-title text-title-md text-ink-black">Jumlah Soal</span>
                 <div id="config-count-pills" class="grid grid-cols-4 gap-2 p-1.5 rounded-xl bg-light-surface-container-low border-2 border-ink-black">
                   <button type="button" data-count="10" onclick="selectQuestionCount(10)" class="count-pill py-2.5 px-2 rounded-lg font-mono text-mono-md text-ink-black hover:bg-light-surface-container-lowest transition-colors">10</button>
@@ -384,7 +387,7 @@
 
             <!-- Shuffle Info Badge & Start Button -->
             <div class="flex flex-col gap-gutter-md pt-1">
-              <div class="flex items-center gap-2 px-3.5 py-2.5 rounded-lg bg-sunshine-yellow/35 border-2 border-ink-black text-body-md text-ink-black">
+              <div id="config-shuffle-info" class="flex items-center gap-2 px-3.5 py-2.5 rounded-lg bg-sunshine-yellow/35 border-2 border-ink-black text-body-md text-ink-black">
                 <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">shuffle</span>
                 <span><strong>Acak Otomatis:</strong> Urutan soal dan opsi pilihan ganda (A–D / A–E) akan selalu diacak ulang setiap kali kamu memulai atau memainkan ulang kuis.</span>
               </div>
@@ -430,6 +433,23 @@
               </p>
             </div>
           </aside>
+        </div>
+
+        <div id="essay-practice-screen" class="hidden flex flex-col gap-gutter-lg">
+          <section class="bg-light-surface-container-lowest border-2 border-ink-black rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg hard-shadow">
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b-2 border-paper-line pb-4">
+              <div>
+                <span class="inline-flex px-3 py-1 rounded-full bg-coral-orange border-2 border-ink-black font-label text-label-sm text-ink-black mb-2">Sistem Multimedia • Esai</span>
+                <h2 class="font-headline text-headline-md text-ink-black">Latihan Esai</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-1">Kerjakan dahulu, lalu periksa hasil atau buka panduan jawaban untuk evaluasi mandiri.</p>
+              </div>
+              <button type="button" onclick="showQuizConfig()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-surface-container-low border-2 border-ink-black font-label text-label-sm hover:bg-sunshine-yellow">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+                <span>Kembali ke kategori</span>
+              </button>
+            </div>
+            <div id="essay-practice-list" class="flex flex-col gap-gutter-md"></div>
+          </section>
         </div>
 
         <!-- SUB-VIEW 2B: ACTIVE QUIZ RUNNER -->
@@ -695,6 +715,24 @@
         ],
         totalQuestions: 70,
         totalChapters: 4
+      },
+      {
+        id: 'sm',
+        title: 'Sistem Multimedia',
+        shortTitle: 'Sistem Multimedia',
+        icon: 'perm_media',
+        accentClass: 'bg-light-tertiary',
+        summaryBadge: 'Kisi-kisi & Esai UTS',
+        defaultSummaryId: 'sm_kisi',
+        description: 'Konsep sistem multimedia, media dan transmisi, tipografi, citra, audio, video, editing, serta tahapan produksi multimedia.',
+        highlights: [
+          '60 soal pilihan ganda berdasarkan kisi-kisi',
+          'Latihan esai: bitmap/vektor dan perhitungan audio',
+          'VCLASS Pertemuan 8: perekaman, mixing, dan sinkronisasi audio',
+          'Rangkuman materi berdasarkan 20 kisi-kisi UTS'
+        ],
+        totalQuestions: 90,
+        totalChapters: 1
       }
     ];
 
@@ -845,8 +883,207 @@
         subtitle: 'Sifat Data, Data Warehouse & Data Mart, Analitik Bisnis, OLAP/HOLAP, KM, EIS & GDSS',
         badgeColor: 'bg-sunshine-yellow text-ink-black',
         summaryModuleId: 'spk_m13_14',
+      },
+      // --- Sistem Multimedia ---
+      {
+        id: 'sm_kisi', courseId: 'sm',
+        group: 'pertemuan',
+        title: 'Berdasarkan Kisi-kisi',
+        shortTitle: 'Kisi-kisi UTS',
+        subtitle: '60 soal • 20 topik kisi-kisi Sistem Multimedia',
+        badgeColor: 'bg-light-tertiary text-light-on-tertiary',
+        summaryModuleId: 'sm_kisi',
+      },
+      {
+        id: 'sm_essay', courseId: 'sm',
+        group: 'esai',
+        title: 'Esai',
+        shortTitle: 'Esai Multimedia',
+        subtitle: 'Latihan jawaban uraian, klasifikasi bitmap/vektor, dan hitungan ukuran file audio',
+        badgeColor: 'bg-coral-orange text-ink-black',
+        summaryModuleId: 'sm_essay',
+      },
+      {
+        id: 'sm_vclass8', courseId: 'sm',
+        group: 'vclass',
+        title: 'VCLASS Pertemuan 8',
+        shortTitle: 'VCLASS P8',
+        subtitle: '20 soal • Mikrofon, EQ, mixing, kontrol kualitas, dan sinkronisasi audio',
+        badgeColor: 'bg-sky-blue text-ink-black',
+        summaryModuleId: 'sm_kisi',
       }
     ];
+
+    const ESSAY_QUESTIONS = [
+      {
+        type: 'written',
+        prompt: 'Jelaskan perbedaan gambar Bitmap dan Vektor berdasarkan dasar penyusun, ketergantungan resolusi, ukuran penyimpanan, dan kecocokan penggunaan warna.',
+        rubric: [
+          'Bitmap tersusun dari pixel; vektor tersusun dari garis, kurva, dan objek geometris.',
+          'Bitmap bergantung pada resolusi dan dapat tampak pecah saat diperbesar; vektor tetap jelas karena resolution independent.',
+          'Ukuran file bitmap umumnya lebih besar; vektor umumnya lebih kecil.',
+          'Bitmap cocok untuk gambar kaya warna dan gradasi; vektor cocok untuk ilustrasi sederhana, layout, dan font.'
+        ]
+      },
+      {
+        type: 'classify',
+        prompt: 'Kelompokkan setiap pernyataan sebagai ciri Bitmap atau Vektor.',
+        items: [
+          { text: 'Memiliki gradasi warna yang lebih nyata dan luwes', answer: 'Bitmap' },
+          { text: 'Disusun dari objek geometris berdasarkan perhitungan matematis', answer: 'Vektor' },
+          { text: 'Tampak kurang jelas ketika diperbesar', answer: 'Bitmap' },
+          { text: 'Bersifat resolution independent', answer: 'Vektor' },
+          { text: 'Cocok untuk layout halaman, ilustrasi, dan membuat font', answer: 'Vektor' },
+          { text: 'Kualitas gambar dipengaruhi banyaknya pixel', answer: 'Bitmap' }
+        ]
+      },
+      {
+        type: 'numeric',
+        prompt: 'Rekaman stereo berdurasi 40 detik menggunakan sampling rate 44,1 kHz dan resolusi 16 bit. Hitung ukuran file dalam Byte dan KB (1 KB = 1024 Byte).',
+        inputs: [
+          { label: 'Ukuran file', unit: 'Byte', answer: 7056000, tolerance: 0 },
+          { label: 'Ukuran file', unit: 'KB', answer: 6890.625, tolerance: 0.05 }
+        ],
+        explanation: '44.100 × 40 × (16/8) × 2 = 7.056.000 Byte; 7.056.000/1024 = 6.890,625 KB.'
+      },
+      {
+        type: 'numeric',
+        prompt: 'Lagu berdurasi 4 menit direkam stereo pada 48.000 Hz dengan resolusi 24 bit. Hitung ukuran file dalam MB (1 MB = 1.048.576 Byte).',
+        inputs: [{ label: 'Ukuran file', unit: 'MB', answer: 65.91796875, tolerance: 0.05 }],
+        explanation: '240 × 48.000 × (24/8) × 2 = 69.120.000 Byte; dibagi 1.048.576 = sekitar 65,92 MB.'
+      },
+      {
+        type: 'numeric',
+        prompt: 'Narasi mono berdurasi 6 menit direkam pada 22.050 Hz dengan resolusi 16 bit. Hitung ukuran file dalam MB.',
+        inputs: [{ label: 'Ukuran file', unit: 'MB', answer: 15.140533447265625, tolerance: 0.05 }],
+        explanation: '360 × 22.050 × (16/8) × 1 = 15.876.000 Byte; dibagi 1.048.576 = sekitar 15,14 MB.'
+      },
+      {
+        type: 'numeric',
+        prompt: 'File audio stereo berukuran 52.920.000 Byte direkam pada 44.100 Hz dan resolusi 16 bit. Tentukan durasinya dalam menit.',
+        inputs: [{ label: 'Durasi', unit: 'menit', answer: 5, tolerance: 0 }],
+        explanation: '52.920.000 ÷ (44.100 × (16/8) × 2) = 300 detik = 5 menit.'
+      },
+      {
+        type: 'numeric',
+        prompt: 'Rekaman mono berdurasi 3 menit menggunakan sampling rate 44.100 Hz dan resolusi 16 bit. Hitung ukuran file dalam MB.',
+        inputs: [{ label: 'Ukuran file', unit: 'MB', answer: 15.140533447265625, tolerance: 0.05 }],
+        explanation: '180 × 44.100 × (16/8) × 1 = 15.876.000 Byte; dibagi 1.048.576 = sekitar 15,14 MB.'
+      },
+      {
+        type: 'numeric',
+        prompt: 'Lagu berdurasi 5 menit direkam stereo pada sampling rate 48.000 Hz dan resolusi 24 bit. Hitung ukuran file dalam MB.',
+        inputs: [{ label: 'Ukuran file', unit: 'MB', answer: 82.3974609375, tolerance: 0.05 }],
+        explanation: '300 × 48.000 × (24/8) × 2 = 86.400.000 Byte; dibagi 1.048.576 = sekitar 82,40 MB.'
+      },
+      {
+        type: 'numeric',
+        prompt: 'Podcast berdurasi 5 menit direkam stereo pada sampling rate 44.100 Hz dan resolusi 24 bit. Hitung ukuran file dalam MB.',
+        inputs: [{ label: 'Ukuran file', unit: 'MB', answer: 75.70266723632812, tolerance: 0.05 }],
+        explanation: '300 × 44.100 × (24/8) × 2 = 79.380.000 Byte; dibagi 1.048.576 = sekitar 75,70 MB.'
+      },
+      {
+        type: 'numeric',
+        prompt: 'File audio stereo berukuran 105.840.000 Byte direkam pada sampling rate 44.100 Hz dan resolusi 16 bit. Tentukan durasinya dalam menit.',
+        inputs: [{ label: 'Durasi', unit: 'menit', answer: 10, tolerance: 0 }],
+        explanation: '105.840.000 ÷ (44.100 × (16/8) × 2) = 600 detik = 10 menit.'
+      }
+    ];
+
+    const makeMultimediaQuestions = (categoryId, idPrefix, items) => items.map(([q, options, ans, exp], index) => ({
+      id: `${idPrefix}_${String(index + 1).padStart(2, '0')}`,
+      cat: categoryId,
+      q,
+      options,
+      ans,
+      exp
+    }));
+
+    const MULTIMEDIA_KISI_QUESTIONS = makeMultimediaQuestions('sm_kisi', 'smk', [
+      ['Penggunaan beberapa media untuk menyampaikan informasi dalam bentuk teks, audio, grafik, animasi, dan video disebut...', ['Sistem Operasi', 'Multimedia', 'Hypertext', 'Transmisi Data', 'Broadcast Video'], 1, 'Multimedia menggabungkan beberapa bentuk media untuk menyampaikan informasi.'],
+      ['Sistem yang mengintegrasikan penyimpanan, transmisi, dan representasi media melalui komputer disebut...', ['Sistem Informasi Manajemen', 'Sistem Jaringan Komputer', 'Sistem Multimedia', 'Sistem Basis Data', 'Sistem Kompresi'], 2, 'Sistem multimedia mendukung media secara terintegrasi melalui komputer.'],
+      ['Yang bukan termasuk elemen media dalam definisi multimedia adalah...', ['Teks', 'Audio', 'Grafik', 'Animasi', 'Hardware'], 4, 'Hardware adalah perangkat pendukung, bukan bentuk media informasi.'],
+      ['Menurut Fetterman & Gupta, media transmisi diskrit (ruang) mencakup...', ['Suara, video, animasi', 'Grafik, teks, foto', 'Video, teks, animasi', 'Foto, suara, video', 'Animasi, grafik, suara'], 1, 'Grafik, teks, dan foto bersifat diskrit dalam ruang.'],
+      ['Manakah contoh media transmisi berbasis ruang (diskrit)?', ['Video', 'Suara', 'Animasi', 'Grafik', 'Streaming'], 3, 'Grafik tidak bergantung pada perubahan waktu.'],
+      ['Yang bukan termasuk media transmisi diskrit adalah...', ['Grafik', 'Teks', 'Foto', 'Gambar', 'Animasi'], 4, 'Animasi berubah seiring waktu sehingga termasuk media continuous.'],
+      ['Multimedia tanpa kendali pengguna atas aliran informasi dan tanpa interaksi timbal balik disebut...', ['Interactive Multimedia', 'Nonlinear Multimedia', 'Non-Interactive / Linear Multimedia', 'Hypermedia', 'Distributed Multimedia'], 2, 'Multimedia linear berjalan dari awal hingga akhir tanpa kendali aktif pengguna.'],
+      ['Contoh aplikasi Interactive / Nonlinear Multimedia adalah...', ['Film layar lebar', 'Demo tutorial pasif', 'Siaran televisi analog', 'Games dan E-application', 'Pemutaran dokumentasi'], 3, 'Games dan e-application memungkinkan pengguna mengatur alur.'],
+      ['Pernyataan yang tidak tepat mengenai Non-Interactive Multimedia adalah...', ['Disebut Linear Multimedia', 'Pengguna tidak mengendalikan aliran informasi', 'Tidak ada interaksi timbal balik', 'Pengguna aktif mengatur arus informasi', 'Contohnya film atau demo tutorial'], 3, 'Pengguna aktif mengatur alur merupakan ciri multimedia interaktif.'],
+      ['Karakter utama Asynchronous Transmission Mode adalah...', ['Batas waktu tunda maksimal dan minimal', 'Paket dikirim tanpa batas waktu dan mencapai penerima secepat mungkin', 'Buffer penerima sangat besar', 'Client terus melaporkan status kepada server', 'Sinkronisasi ketat antar-paket'], 1, 'Mode asynchronous mengirimkan paket secepat mungkin tanpa batas waktu tunda.'],
+      ['Paket asynchronous dapat dikirim cepat karena...', ['Ukuran paket selalu berubah periodik', 'Tidak memerlukan sinkronisasi', 'Penerimaan paket dijamin sempurna', 'Data selalu berupa continuous stream', 'Menggunakan jaringan konferensi khusus'], 1, 'Tidak adanya kebutuhan sinkronisasi memungkinkan paket langsung dikirim.'],
+      ['Berikut karakteristik Asynchronous Transmission Mode, kecuali...', ['Komunikasi tanpa batas waktu', 'Paket mencapai penerima secepat mungkin', 'Media diskrit dapat ditransmisikan sebagai asynchronous data stream', 'Contohnya transmisi e-mail', 'Penerima harus menunggu paket lengkap dalam buffer besar'], 4, 'Buffer untuk menunggu paket lengkap merupakan karakteristik mode synchronous.'],
+      ['Mode transmisi dengan batas tunda maksimal, sinkronisasi, dan buffer penerima adalah...', ['Asynchronous', 'Synchronous', 'Isochronous', 'Strongly Periodic', 'Aperiodic'], 1, 'Synchronous memerlukan sinkronisasi dan buffer untuk data yang datang.'],
+      ['Contoh penggunaan Isochronous Transmission Mode adalah...', ['Transmisi e-mail', 'Pengiriman file teks', 'Audio streaming dan video conference', 'Unduhan dokumen statis', 'Pertukaran plain text'], 2, 'Audio/video real-time membutuhkan batas tunda dan kelancaran waktu.'],
+      ['Batas tunda minimum dan maksimum, garansi paket, status client ke server, serta buffer besar adalah ciri...', ['Asynchronous', 'Synchronous', 'Isochronous', 'Irregular Data Stream', 'Weakly Regular Stream'], 2, 'Isochronous mengatur rentang tunda dan mendukung transmisi real-time.'],
+      ['Stream dengan interval waktu antar-paket yang tetap disebut...', ['Strongly Periodic Stream', 'Weakly Periodic Stream', 'Aperiodic Stream', 'Strongly Regular Stream', 'Aperiodic Data'], 0, 'Strongly periodic memiliki interval antar-paket yang konstan.'],
+      ['Contoh Strongly Periodic Stream adalah...', ['MPEG', 'PCM coded', 'Transmisi e-mail', 'Kompresi ZIP', 'Video tanpa kompresi berinterval acak'], 1, 'PCM mengirim sampel audio pada interval waktu tetap.'],
+      ['Stream dengan interval waktu antar-paket tidak beraturan disebut...', ['Strongly Periodic', 'Weakly Periodic', 'Aperiodic Stream', 'Strongly Regular', 'Weakly Regular'], 2, 'Aperiodic berarti tidak memiliki interval waktu yang teratur.'],
+      ['Strongly Regular Stream memiliki karakteristik...', ['Ukuran paket berubah periodik', 'Ukuran paket konstan', 'Ukuran paket tidak tentu', 'Interval waktu tidak beraturan', 'Hanya untuk teks'], 1, 'Strongly regular memiliki ukuran paket yang konstan.'],
+      ['Contoh Weakly Regular Stream dengan ukuran paket berubah secara periodik adalah...', ['PCM coded', 'Uncompressed audio/video', 'MPEG', 'E-mail', 'Plain text'], 2, 'Pada MPEG, ukuran paket berubah mengikuti tipe frame secara periodik.'],
+      ['Stream dengan ukuran paket data yang tidak tentu disebut...', ['Strongly Regular Stream', 'Weakly Regular Stream', 'Irregular Data Stream', 'Aperiodic Stream', 'Strongly Periodic Stream'], 2, 'Irregular Data Stream memiliki ukuran paket yang tidak tetap.'],
+      ['Standar format font digital yang dikembangkan Apple Computer dan Microsoft adalah...', ['OpenType', 'Type 1 PostScript', 'TrueType Font', 'Bitmap Font', 'Raster Font'], 2, 'TrueType dikembangkan bersama oleh Apple dan Microsoft.'],
+      ['TrueType Font merupakan hasil pengembangan...', ['Adobe dan Microsoft', 'Apple Computer dan Microsoft', 'Adobe Systems dan Apple Computer', 'IBM dan Microsoft', 'Corel dan Adobe'], 1, 'TrueType merupakan format font digital hasil kolaborasi Apple dan Microsoft.'],
+      ['Format font yang bukan dikembangkan Apple dan Microsoft adalah...', ['TrueType Font', 'Format kolaborasi Apple dan Microsoft', 'Type 1 PostScript', 'Outline font Apple/Microsoft', 'Font digital scalable'], 2, 'Type 1 PostScript dikembangkan oleh Adobe Systems.'],
+      ['Atribut yang mengatur jumlah spasi pada sejumlah huruf dalam kata disebut...', ['Kerning', 'Leading', 'Tracking', 'Weight', 'Case'], 2, 'Tracking mengatur jarak antarhuruf pada rentang teks.'],
+      ['Jika spasi ditambahkan di antara huruf melalui Tracking, hasilnya menjadi...', ['Lebih rapat', 'Lebih renggang', 'Jarak antarbaris makin rapat', 'Huruf makin tebal', 'Huruf menjadi kapital'], 1, 'Semakin banyak spasi antarhuruf, tracking semakin longgar.'],
+      ['Perbedaan Tracking dan Leading adalah...', ['Tracking mengatur jarak antarbaris; Leading mengatur ketebalan', 'Tracking mengatur jarak antarhuruf; Leading mengatur jarak antarbaris', 'Tracking mengatur tinggi huruf; Leading mengatur baseline', 'Tracking hanya untuk kapital; Leading untuk huruf kecil', 'Tracking mengatur warna; Leading mengatur jenis font'], 1, 'Tracking bersifat horizontal antarhuruf, sedangkan leading vertikal antarbaris.'],
+      ['Jarak dari bagian tertinggi Ascender sampai bagian terendah Descender disebut...', ['X-Height', 'Set Width', 'Point Size', 'Mean Line', 'Baseline'], 2, 'Point Size diukur dari batas tertinggi hingga batas terendah karakter.'],
+      ['Batas atas huruf kecil pada pengukuran character metric disebut...', ['Baseline', 'Ascender', 'Descender', 'Mean Line', 'Set Width'], 3, 'Mean Line menjadi batas atas karakter lowercase.'],
+      ['Pernyataan yang tepat tentang character metric adalah...', ['Ascender adalah batas bawah karakter', 'Descender adalah batas atas karakter', 'X-Height adalah tinggi huruf X kapital', 'Tinggi semua huruf lowercase selalu sama', 'Baseline adalah batas bawah badan huruf'], 4, 'Baseline merupakan garis dasar atau batas bawah tempat huruf berdiri.'],
+      ['Perangkat berikut menghasilkan citra analog, kecuali...', ['Kamera foto analog', 'CT Scan dan Rontgen', 'Sensor gelombang pendek radar', 'Sistem ultrasound USG', 'Kamera DSLR dengan sensor CMOS digital'], 4, 'DSLR digital menghasilkan citra digital dari sensor CMOS.'],
+      ['Agar citra analog dapat diproses komputer, perlu dilakukan...', ['Resampling', 'Digitasi atau konversi ke citra digital', 'Dithering', 'Indexing', 'Rendering'], 1, 'Digitasi mengubah citra kontinu menjadi bentuk digital melalui sampling dan kuantisasi.'],
+      ['Citra dari CT Scan, Rontgen, dan ultrasound secara konsep termasuk...', ['Citra vektor', 'Citra bitmap', 'Citra analog', 'Citra biner', 'Citra true color'], 2, 'Sensor tersebut menangkap sinyal fisik kontinu sebagai citra analog.'],
+      ['Kompresi yang dapat mengembalikan data sama persis seperti file asli disebut...', ['Lossy Compression', 'Lossless Compression', 'Spatial Compression', 'Temporal Compression', 'Quantization'], 1, 'Lossless tidak membuang informasi sehingga data dapat direkonstruksi tanpa kehilangan.'],
+      ['Contoh format kompresi gambar lossless adalah...', ['JPEG', 'MP3', 'PNG dan GIF', 'AAC', 'WMA lossy'], 2, 'PNG dan GIF mendukung kompresi gambar lossless.'],
+      ['Pernyataan yang benar mengenai Lossy Compression adalah...', ['Data hasil sama persis dengan file asli', 'Tidak ada data yang hilang', 'Data yang dianggap kurang penting dikurangi sehingga hasil berbeda dari file asli', 'PNG dan ZIP adalah contohnya', 'FLAC adalah contoh format gambar'], 2, 'Lossy mengecilkan file dengan membuang sebagian informasi.'],
+      ['Representasi citra dari sampling dan kuantisasi yang tersusun atas pixel adalah...', ['Citra analog', 'Citra vektor', 'Citra bitmap', 'Citra simbolik', 'Citra kontinu'], 2, 'Bitmap dibentuk oleh pixel dari sampling dan kuantisasi.'],
+      ['Proses yang membagi bidang gambar menjadi kotak baris dan kolom untuk menentukan pixel adalah...', ['Kuantisasi', 'Sampling', 'Dithering', 'Indexing', 'Anti-aliasing'], 1, 'Sampling menentukan kisi spasial dan jumlah pixel citra.'],
+      ['Proses yang menentukan nilai kecerahan atau tingkat keabuan tiap pixel disebut...', ['Sampling', 'Resampling', 'Kuantisasi', 'Rasterisasi', 'Interpolasi'], 2, 'Kuantisasi memetakan nilai sampel ke tingkat warna atau keabuan.'],
+      ['Kelompok format file citra berbasis vektor adalah...', ['JPG, PNG, GIF, TIFF', 'SVG, GEM, AI, CDR, PDF', 'BMP, JPEG, SVG, PNG', 'WAV, MP3, AIFF, OGG', 'AVI, MOV, MP4, WMV'], 1, 'SVG, GEM, AI, CDR, dan PDF merupakan format yang digunakan untuk grafik vektor.'],
+      ['Format vektor untuk aplikasi GUI yang dikembangkan Digital Research adalah...', ['SVG', 'GEM', 'AI', 'CDR', 'PDF'], 1, 'GEM adalah Graphics Exchange Metafile dari Digital Research.'],
+      ['Format citra yang bukan berbasis vektor adalah...', ['SVG', 'GEM', 'CDR', 'PDF', 'TIFF'], 4, 'TIFF umumnya merupakan format citra raster/bitmap.'],
+      ['Satuan untuk mengukur sampling rate audio digital adalah...', ['Desibel (dB)', 'Hertz (Hz)', 'Bit per second (bps)', 'Point (pt)', 'Pixel per inch (ppi)'], 1, 'Sampling rate menyatakan jumlah sampel per detik dalam satuan Hertz.'],
+      ['Sampling rate menunjukkan berapa sering sampel suara diambil per detik, dalam satuan...', ['Byte', 'Hertz (Hz)', 'LUFS', 'dBFS', 'Frame per second'], 1, 'Frekuensi sampel audio dinyatakan dalam Hz, misalnya 44.100 Hz.'],
+      ['Dalam perhitungan ukuran file audio, sampling rate harus dinyatakan dalam...', ['Kilobyte', 'Desibel', 'Hertz', 'Detik', 'Bit'], 2, 'Rumus ukuran file menggunakan frekuensi dalam Hz.'],
+      ['Teknik interlaced pada layar raster menampilkan gambar dengan cara...', ['Progressive scan', 'Garis ganjil dan genap bergantian cepat', 'Chroma subsampling', 'Motion compensation', 'Spatial compression'], 1, 'Interlaced membagi frame ke dua field garis ganjil dan genap.'],
+      ['Refresh rate yang disarankan untuk metode interlaced menurut materi adalah...', ['10–24 Hz', '24–30 Hz', '50–80 Hz', '100–120 Hz', '144–240 Hz'], 2, 'Materi menyebut rentang refresh rate 50–80 Hz untuk interlaced.'],
+      ['Pernyataan yang tidak benar tentang interlaced adalah...', ['Garis ganjil dan genap ditampilkan bergantian', 'Digunakan pada PAL, SECAM, dan NTSC', 'Refresh rate yang disarankan 50–80 Hz', 'Setiap baris digambar berurutan dari atas ke bawah sekaligus', 'Contohnya format 1080i'], 3, 'Menggambar semua baris berurutan adalah progressive scan.'],
+      ['Kamera video digital modern termasuk kamera handphone umumnya memakai...', ['Interlaced scan', 'Progressive scan', 'Analog scan', 'Composite scan', 'Alternate line scan'], 1, 'Kamera modern merekam frame utuh dengan progressive scan.'],
+      ['Mengapa LCD, LED, dan OLED sesuai dengan video kamera handphone modern?', ['Membagi frame menjadi field ganjil dan genap', 'Menampilkan setiap frame penuh secara progressive', 'Hanya mendukung 50 Hz', 'Sensor CMOS menghasilkan sinyal analog', 'Memisahkan luminance dan chrominance melalui RCA'], 1, 'Panel modern menampilkan frame secara progressive, selaras dengan video kamera digital.'],
+      ['Komponen kamera handphone yang merekam frame penuh sebagai gambar utuh adalah...', ['Tabung CRT', 'Sensor CMOS', 'Magnetic videotape', 'Filter bank polyphase', 'VCR'], 1, 'Sensor CMOS menangkap dan membaca pixel untuk setiap frame digital.'],
+      ['H.261 dan H.263 memiliki tipe frame...', ['I-frame dan B-frame', 'P-frame dan B-frame', 'Intra-frame (I) dan Inter-frame (P)', 'Key-frame dan Tween-frame', 'Odd-frame dan Even-frame'], 2, 'H.261/H.263 menggunakan I-frame dan P-frame.'],
+      ['Pada H.261, frame pseudo-differences yang merujuk pada frame sebelumnya adalah...', ['Intra-frame (I-frame)', 'Inter-frame (P-frame)', 'Bidirectional-frame (B-frame)', 'Macroblock frame', 'Slice frame'], 1, 'P-frame menyimpan perubahan berdasarkan prediksi dari frame sebelumnya.'],
+      ['Pernyataan yang tepat tentang jenis frame H.261 adalah...', ['Memiliki I, P, dan B frame', 'I-frame menyimpan frame utuh; P-frame menyimpan perbedaan berdasarkan frame sebelumnya', 'P-frame tidak pernah merujuk frame lain', 'Menggunakan B-frame untuk menghubungkan masa lalu dan depan', 'I-frame hanya menyimpan audio'], 1, 'I-frame dikodekan secara mandiri; P-frame menggunakan referensi frame sebelumnya.'],
+      ['Perangkat lunak untuk editing video profesional yang banyak digunakan di industri film adalah...', ['Audacity', 'CorelDRAW', 'Adobe Premiere Pro', 'Adobe Illustrator', 'Blender'], 2, 'Adobe Premiere Pro merupakan perangkat lunak Non-Linear Editing untuk video.'],
+      ['Fitur Premiere Pro untuk menyatukan klip berdasarkan gelombang audio adalah...', ['Auto Ducking', 'Merge Clips / Sync by Audio', 'Noise Reduction', 'Rigging & Tweening', 'Rasterisasi'], 1, 'Merge Clips / Sync by Audio menyelaraskan klip menggunakan waveform.'],
+      ['Premiere Pro terintegrasi untuk motion graphics dan efek visual dengan...', ['Adobe After Effects', 'Audacity', 'CorelDRAW', 'Articulate Storyline', 'Touch Designer'], 0, 'Dynamic Link menghubungkan Premiere Pro dengan After Effects.'],
+      ['Kegiatan yang termasuk tahap pra-produksi multimedia adalah...', ['Rendering ke format akhir', 'Testing kompatibilitas produk', 'Membuat storyboard, script, dan flowchart', 'Pengambilan gambar di lokasi', 'Distribusi ke YouTube'], 2, 'Storyboard, script, dan flowchart disiapkan sebelum produksi.'],
+      ['Tahap perencanaan awal yang meliputi analisis kebutuhan, konsep, jadwal, dan anggaran disebut...', ['Produksi', 'Pra-produksi', 'Pasca-produksi', 'Distribusi', 'Evaluasi akhir'], 1, 'Pra-produksi berisi perencanaan dan persiapan sebelum eksekusi aset.'],
+      ['Aktivitas yang bukan termasuk pra-produksi multimedia adalah...', ['Analisis kebutuhan pengguna dan media', 'Penentuan konsep dan tujuan', 'Pembuatan storyboard, script, flowchart', 'Penjadwalan, budgeting, pemilihan tim', 'Editing final gambar, video, audio, warna, transisi'], 4, 'Editing final merupakan kegiatan pasca-produksi.']
+    ]);
+
+    const MULTIMEDIA_VCLASS8_QUESTIONS = makeMultimediaQuestions('sm_vclass8', 'smv8', [
+      ['Bagian mikrofon yang bergerak mengikuti getaran diafragma sehingga menghasilkan sinyal listrik adalah...', ['Shock mount', 'Magnet permanen', 'Voice coil', 'Pop filter'], 2, 'Voice coil bergerak mengikuti getaran diafragma dan menghasilkan sinyal listrik.'],
+      ['Compression pada suara digunakan untuk...', ['Menambah ambience', 'Membuat suara lebih keras tanpa batas', 'Menstabilkan dinamika suara', 'Menghilangkan suara latar'], 2, 'Compressor mengendalikan rentang dinamika agar level suara lebih konsisten.'],
+      ['Rentang frekuensi 2–4 kHz pada EQ umumnya berfungsi untuk...', ['Air/sparkle', 'Sub-bass', 'Keempukan suara', 'Kejelasan ucapan (intelligibility)'], 3, 'Rentang 2–4 kHz membantu kejelasan dan artikulasi ucapan.'],
+      ['Fungsi pop filter adalah...', ['Mempersempit pola tangkap mikrofon', 'Mengurangi plosive seperti “P” dan “B”', 'Menambah warna suara', 'Mengurangi clipping digital'], 1, 'Pop filter mengurangi hembusan udara yang menimbulkan bunyi plosive.'],
+      ['Jarak ideal mikrofon saat pidato atau presentasi adalah...', ['10–20 cm', '5–10 cm', '1–5 cm', '50 cm'], 0, 'Jarak 10–20 cm memberi hasil tangkap yang jelas dengan plosive lebih terkendali.'],
+      ['Jenis mikrofon yang paling rapuh dan tidak cocok untuk suara keras adalah...', ['Ribbon', 'Dynamic', 'Condenser', 'USB'], 0, 'Ribbon microphone memiliki pita tipis yang rapuh dan perlu ditangani dengan hati-hati.'],
+      ['Level gain yang aman untuk mencegah clipping saat presentasi adalah...', ['−30 dB', '−1 dB', '−12 dB hingga −6 dB', '0 dB'], 2, 'Menyisakan headroom pada kisaran −12 dB hingga −6 dB membantu menghindari clipping.'],
+      ['Mikrofon dynamic bekerja berdasarkan prinsip...', ['Pita logam tipis yang menghasilkan induksi', 'Mikrofon digital dengan converter internal', 'Diafragma dan koil dalam medan magnet', 'Membran tipis dengan phantom power'], 2, 'Getaran diafragma menggerakkan koil di dalam medan magnet untuk menghasilkan sinyal.'],
+      ['Mikrofon yang membutuhkan phantom power 48V adalah...', ['Dynamic microphone', 'Lavalier dynamic', 'Ribbon microphone vintage', 'Condenser microphone'], 3, 'Condenser microphone umumnya membutuhkan phantom power 48V.'],
+      ['Mikrofon yang umum digunakan untuk film dan pengambilan suara jarak jauh adalah...', ['Shotgun microphone', 'Cardioid handheld', 'USB microphone', 'Lavalier'], 0, 'Shotgun microphone memiliki pola tangkap terarah untuk mengambil suara dari jarak lebih jauh.'],
+      ['Normalisasi akhir audio untuk YouTube yang benar adalah...', ['−24 LUFS', '−14 LUFS', '−16 LUFS', '−10 LUFS'], 1, 'Target loudness umum untuk YouTube adalah sekitar −14 LUFS.'],
+      ['Pada kontrol kualitas audio, hal yang perlu diperiksa adalah...', ['Desain waveform', 'Clipping, noise, dan konsistensi level', 'Jumlah plugin', 'Warna casing mikrofon'], 1, 'Pemeriksaan QC audio mencakup clipping, noise, dan konsistensi level.'],
+      ['Dalam mixing, panning digunakan untuk...', ['Menempatkan suara ke kiri–kanan', 'Menambah kompresi', 'Menambah reverb', 'Menghilangkan noise'], 0, 'Panning mengatur posisi suara dalam bidang stereo kiri dan kanan.'],
+      ['Peralatan untuk mengubah sinyal analog mikrofon menjadi sinyal digital adalah...', ['Pop filter', 'Audio interface', 'Mixer', 'DAW'], 1, 'Audio interface mengonversi sinyal analog menjadi data digital.'],
+      ['Pola polar yang menangkap suara dari segala arah (360°) adalah...', ['Supercardioid', 'Cardioid', 'Omnidirectional', 'Figure-8'], 2, 'Omnidirectional menangkap suara dari seluruh arah di sekitar mikrofon.'],
+      ['Pola tangkap untuk wawancara dua arah yang menangkap dari depan dan belakang adalah...', ['Cardioid', 'Hypercardioid', 'Figure-of-eight', 'Omnidirectional'], 2, 'Figure-of-eight memiliki area tangkap di depan dan belakang mikrofon.'],
+      ['Metode sinkronisasi profesional untuk produksi film dan TV adalah...', ['Manual', 'CapCut sync', 'Auto sync', 'Timecode'], 3, 'Timecode memberikan acuan waktu yang konsisten untuk sinkronisasi perangkat.'],
+      ['Teknik EQ yang paling aman untuk memperbaiki suara adalah...', ['Cut frekuensi yang mengganggu', 'Boost seluruh frekuensi low', 'Boost frekuensi tinggi', 'Boost sub-bass'], 0, 'Pemotongan frekuensi bermasalah biasanya lebih aman daripada boost berlebihan.'],
+      ['Teknik sinkronisasi yang menggunakan tepukan slate (clapperboard) disebut...', ['Timecode sync', 'Clapper sync', 'Auto sync', 'Manual sync'], 1, 'Tepukan slate menghasilkan penanda visual dan audio untuk menyelaraskan rekaman.'],
+      ['Level musik latar yang ideal agar tidak menutupi dialog adalah...', ['Sama keras dengan dialog', '−5 dB dari dialog', 'Lebih keras dari dialog', '−18 dB hingga −25 dB dari dialog'], 3, 'Musik latar dibuat jauh lebih rendah agar dialog tetap jelas.']
+    ]);
 
     // Each question stores options as array and correctIndex (0..3) in the canonical array.
     // On quiz start / replay, options are shuffled via Fisher-Yates and mapped by option identity!
@@ -3621,7 +3858,9 @@
         ],
         ans: 1,
         exp: 'Urutan ETL yang benar adalah Extract, Transform, lalu Load.'
-      }
+      },
+      ...MULTIMEDIA_KISI_QUESTIONS,
+      ...MULTIMEDIA_VCLASS8_QUESTIONS
     ];
 
     // ==================== DATA RANGKUMAN PERTEMUAN 1 - 9 ====================
@@ -4497,6 +4736,200 @@
       }
     ];
 
+    SUMMARY_MODULES.push({
+      id: 'sm_kisi',
+      courseId: 'sm',
+      quizCatId: 'sm_kisi',
+      badge: 'Rangkuman Kisi-kisi',
+      title: 'Rangkuman Sistem Multimedia',
+      subtitle: 'Intisari 20 kisi-kisi UTS dari konsep media hingga pra-produksi',
+      keywords: 'multimedia media diskrit continuous interaksi asynchronous synchronous isochronous stream periodic regular font truetype tracking leading character metric analog lossless lossy bitmap vector sampling kuantisasi audio hertz interlaced progressive H261 premiere pra-produksi',
+      html: `
+        <div class="space-y-6">
+          <section class="rounded-xl border-2 border-ink-black bg-sunshine-yellow/30 p-4">
+            <h3 class="mb-2 font-headline text-headline-sm">1. Definisi Sistem Multimedia</h3>
+            <p class="text-body-md">Multimedia menggabungkan teks, audio, grafik, animasi, dan video untuk menyampaikan informasi. Sistem multimedia mengintegrasikan penyimpanan, transmisi, dan representasi media melalui komputer.</p>
+          </section>
+          <section class="rounded-xl border-2 border-ink-black bg-light-surface-container-low p-4">
+            <h3 class="mb-2 font-headline text-headline-sm">2–3. Tipe Media dan Interaksi</h3>
+            <ul class="list-disc space-y-1 pl-5 text-body-md">
+              <li><strong>Diskrit (ruang):</strong> teks, grafik, dan foto. <strong>Continuous (waktu):</strong> suara, video, dan animasi.</li>
+              <li><strong>Non-interactive / linear:</strong> pengguna mengikuti alur tetap, seperti film atau demo pasif.</li>
+              <li><strong>Interactive / nonlinear:</strong> pengguna mengatur alur aplikasi, seperti games dan e-application.</li>
+            </ul>
+          </section>
+          <section class="rounded-xl border-2 border-ink-black bg-light-surface-container-low p-4">
+            <h3 class="mb-2 font-headline text-headline-sm">4–7. Mode Transmisi dan Stream</h3>
+            <ul class="list-disc space-y-1 pl-5 text-body-md">
+              <li><strong>Asynchronous:</strong> paket dikirim secepat mungkin tanpa sinkronisasi atau batas waktu, contohnya e-mail.</li>
+              <li><strong>Synchronous:</strong> memiliki batas tunda maksimal, memerlukan sinkronisasi dan buffer; contohnya video streaming dan game online.</li>
+              <li><strong>Isochronous:</strong> memiliki batas tunda minimum dan maksimum untuk kebutuhan real-time, seperti audio streaming dan video conference.</li>
+              <li><strong>Strongly periodic:</strong> interval paket tetap (PCM). <strong>Weakly periodic:</strong> interval mengikuti fungsi periodik. <strong>Aperiodic:</strong> interval tidak beraturan.</li>
+              <li><strong>Strongly regular:</strong> ukuran paket tetap. <strong>Weakly regular:</strong> ukuran berubah periodik (MPEG). <strong>Irregular:</strong> ukuran paket tidak tentu.</li>
+            </ul>
+          </section>
+          <section class="rounded-xl border-2 border-ink-black bg-light-surface-container-low p-4">
+            <h3 class="mb-2 font-headline text-headline-sm">8–10. Font dan Character Metric</h3>
+            <ul class="list-disc space-y-1 pl-5 text-body-md">
+              <li><strong>TrueType Font:</strong> standar font digital yang dikembangkan Apple Computer dan Microsoft.</li>
+              <li><strong>Tracking</strong> mengatur jarak antarhuruf; lebih banyak spasi membuatnya lebih longgar. <strong>Leading</strong> mengatur jarak antarbaris.</li>
+              <li><strong>Ascender</strong> adalah batas atas; <strong>Descender</strong> batas bawah; <strong>Point Size</strong> jarak dari ascender ke descender.</li>
+              <li><strong>X-Height</strong> adalah tinggi huruf x lowercase; <strong>Mean Line</strong> batas atas lowercase; <strong>Baseline</strong> garis dasar; <strong>Set Width</strong> lebar karakter.</li>
+            </ul>
+          </section>
+          <section class="rounded-xl border-2 border-ink-black bg-light-surface-container-low p-4">
+            <h3 class="mb-2 font-headline text-headline-sm">11–14. Citra, Kompresi, dan Format</h3>
+            <ul class="list-disc space-y-1 pl-5 text-body-md">
+              <li><strong>Citra analog</strong> bersifat kontinu; agar diproses komputer perlu digitasi melalui sampling dan kuantisasi. Contoh sumbernya kamera analog, Rontgen, radar, dan USG.</li>
+              <li><strong>Lossless</strong> mempertahankan data asli (contoh gambar: PNG, GIF; arsip: ZIP). <strong>Lossy</strong> membuang sebagian data agar file lebih kecil (contoh: JPEG, MP3, AAC).</li>
+              <li><strong>Bitmap</strong> tersusun atas pixel. Sampling menentukan kisi/baris-kolom dan kuantisasi menentukan tingkat warna atau keabuan.</li>
+              <li><strong>Vektor</strong> tersusun atas garis, kurva, dan objek matematis; tidak pecah saat diperbesar. Format yang dibahas: SVG, GEM, AI, CDR, dan PDF.</li>
+            </ul>
+          </section>
+          <section class="rounded-xl border-2 border-ink-black bg-light-surface-container-low p-4">
+            <h3 class="mb-2 font-headline text-headline-sm">15. Sampling Audio Digital</h3>
+            <p class="text-body-md">Sampling rate adalah banyaknya sampel yang diambil setiap detik, dinyatakan dalam <strong>Hertz (Hz)</strong>. Ukuran audio PCM: <strong>durasi (detik) × sampling rate (Hz) × (bit depth/8) × jumlah kanal</strong>. Mono = 1 kanal, stereo = 2 kanal; 1 KB = 1024 Byte.</p>
+          </section>
+          <section class="rounded-xl border-2 border-ink-black bg-light-surface-container-low p-4">
+            <h3 class="mb-2 font-headline text-headline-sm">16–18. Pemrosesan dan Coding Video</h3>
+            <ul class="list-disc space-y-1 pl-5 text-body-md">
+              <li><strong>Interlaced:</strong> satu frame ditampilkan sebagai field garis ganjil dan genap secara bergantian; digunakan pada sistem TV analog.</li>
+              <li><strong>Progressive scan:</strong> setiap baris frame digambar berurutan. Kamera digital/handphone modern serta layar LCD, LED, dan OLED umumnya menggunakannya.</li>
+              <li><strong>H.261/H.263:</strong> menggunakan I-frame (intra, gambar utuh) dan P-frame (inter, prediksi/perbedaan terhadap frame sebelumnya).</li>
+            </ul>
+          </section>
+          <section class="rounded-xl border-2 border-ink-black bg-light-surface-container-low p-4">
+            <h3 class="mb-2 font-headline text-headline-sm">19–20. Editing dan Pra-produksi</h3>
+            <ul class="list-disc space-y-1 pl-5 text-body-md">
+              <li><strong>Adobe Premiere Pro</strong> digunakan untuk editing video profesional. Merge Clips / Sync by Audio menyelaraskan klip berdasarkan waveform.</li>
+              <li><strong>Pra-produksi</strong> mencakup analisis kebutuhan, penentuan konsep dan tujuan, storyboard/script/flowchart, penjadwalan, budgeting, dan pemilihan tim.</li>
+              <li>Pengambilan gambar termasuk produksi; editing final dan rendering termasuk pasca-produksi.</li>
+            </ul>
+          </section>
+        </div>
+      `
+    });
+
+    SUMMARY_MODULES.push({
+      id: 'sm_essay',
+      courseId: 'sm',
+      quizCatId: 'sm_essay',
+      badge: 'Rangkuman Esai',
+      title: 'Rangkuman Materi Esai Sistem Multimedia',
+      subtitle: 'Perbandingan Bitmap dan Vektor serta rumus dan contoh perhitungan ukuran file audio',
+      keywords: 'esai bitmap vektor pixel resolusi resolution dependent independent kurva garis ukuran file sampling rate bit depth bit resolusi mono stereo byte kilobyte megabyte Hz M4 M10 perhitungan audio',
+      html: `
+        <div class="space-y-6">
+          <section class="rounded-xl border-2 border-ink-black bg-sunshine-yellow/30 p-4">
+            <h3 class="mb-3 font-headline text-headline-sm">1. Ciri dan Perbandingan Bitmap dengan Vektor</h3>
+            <div class="overflow-x-auto rounded-lg border-2 border-ink-black">
+              <table class="w-full min-w-[600px] border-collapse text-left text-body-md">
+                <thead class="bg-sunshine-yellow">
+                  <tr>
+                    <th class="border-b-2 border-r border-ink-black p-3">Aspek</th>
+                    <th class="border-b-2 border-r border-ink-black p-3">Vektor</th>
+                    <th class="border-b-2 border-ink-black p-3">Bitmap</th>
+                  </tr>
+                </thead>
+                <tbody class="bg-light-surface-container-lowest">
+                  <tr>
+                    <th class="border-b border-r border-ink-black p-3">Dasar penyusun</th>
+                    <td class="border-b border-r border-ink-black p-3">Kurva, garis, dan objek geometris yang dihitung secara matematis.</td>
+                    <td class="border-b border-ink-black p-3">Kumpulan pixel dengan warna tertentu.</td>
+                  </tr>
+                  <tr>
+                    <th class="border-b border-r border-ink-black p-3">Resolusi dan pembesaran</th>
+                    <td class="border-b border-r border-ink-black p-3">Resolution independent; tetap jelas meskipun diperbesar.</td>
+                    <td class="border-b border-ink-black p-3">Resolution dependent; dapat tampak pecah atau kurang jelas saat diperbesar.</td>
+                  </tr>
+                  <tr>
+                    <th class="border-b border-r border-ink-black p-3">Ukuran penyimpanan</th>
+                    <td class="border-b border-r border-ink-black p-3">Umumnya lebih kecil.</td>
+                    <td class="border-b border-ink-black p-3">Umumnya lebih besar.</td>
+                  </tr>
+                  <tr>
+                    <th class="border-r border-ink-black p-3">Warna dan penggunaan</th>
+                    <td class="border-r border-ink-black p-3">Cocok untuk sedikit warna, gambar sederhana, layout, ilustrasi, dan font.</td>
+                    <td class="p-3">Cocok untuk banyak warna dan gradasi yang nyata dan luwes; kualitas dipengaruhi jumlah pixel.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-3 text-body-md"><strong>Inti jawaban esai:</strong> Bitmap dibentuk oleh pixel dan kualitasnya bergantung pada resolusi; vektor dibentuk oleh kurva/garis matematis sehingga kualitasnya tidak bergantung pada resolusi.</p>
+          </section>
+
+          <section class="rounded-xl border-2 border-ink-black bg-light-surface-container-low p-4">
+            <h3 class="mb-2 font-headline text-headline-sm">2. Rumus Ukuran File Audio Digital</h3>
+            <div class="math-block">
+              <strong>Ukuran (Byte)</strong><span>=</span><strong>Durasi (detik)</strong><span>×</span><strong>Sampling rate (Hz)</strong><span>×</span><strong>(Bit resolusi ÷ 8)</strong><span>×</span><strong>Jumlah kanal</strong>
+            </div>
+            <ul class="list-disc space-y-1 pl-5 text-body-md">
+              <li><strong>Mono:</strong> 1 kanal. <strong>Stereo:</strong> 2 kanal.</li>
+              <li>Sampling rate harus dalam Hz dan durasi dalam detik.</li>
+              <li>Byte per sampel = bit resolusi ÷ 8.</li>
+              <li><strong>1 KB = 1024 Byte</strong>; <strong>1 MB = 1.048.576 Byte</strong>.</li>
+              <li>Konversi hasil: Byte ÷ 1024 untuk KB; Byte ÷ 1.048.576 untuk MB.</li>
+            </ul>
+          </section>
+
+          <section class="rounded-xl border-2 border-ink-black bg-light-surface-container-low p-4">
+            <h3 class="mb-3 font-headline text-headline-sm">3. Contoh Perhitungan M4</h3>
+            <div class="space-y-4 text-body-md">
+              <div class="rounded-lg border-2 border-ink-black bg-light-surface-container-lowest p-3">
+                <h4 class="font-title text-title-md">Mono • 1 menit • 11 kHz • 8 bit</h4>
+                <p class="mt-1">11 kHz = 11.000 Hz; 1 menit = 60 detik; mono = 1 kanal.</p>
+                <p class="mt-1 font-mono">11.000 × 60 × (8 ÷ 8) × 1 = 660.000 Byte</p>
+                <p>660.000 ÷ 1024 = <strong>644,53 KB</strong> (sekitar 644 KB jika dibulatkan ke bawah).</p>
+              </div>
+              <div class="rounded-lg border-2 border-ink-black bg-light-surface-container-lowest p-3">
+                <h4 class="font-title text-title-md">Stereo • 30 detik • 44,1 kHz • 16 bit</h4>
+                <p class="mt-1">44,1 kHz = 44.100 Hz; stereo = 2 kanal.</p>
+                <p class="mt-1 font-mono">44.100 × 30 × (16 ÷ 8) × 2 = 5.292.000 Byte</p>
+                <p>5.292.000 ÷ 1024 = <strong>5.167,97 KB</strong> (sekitar 5.167 KB jika dibulatkan ke bawah).</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="rounded-xl border-2 border-ink-black bg-light-surface-container-low p-4">
+            <h3 class="mb-3 font-headline text-headline-sm">4. Latihan M10: Menghitung Ukuran dalam MB</h3>
+            <div class="space-y-4 text-body-md">
+              <div class="rounded-lg border-2 border-ink-black bg-light-surface-container-lowest p-3">
+                <h4 class="font-title text-title-md">Mono • 3 menit • 44.100 Hz • 16 bit</h4>
+                <p class="mt-1">Durasi = 180 detik; kanal = 1.</p>
+                <p class="mt-1 font-mono">180 × 44.100 × (16 ÷ 8) × 1 = 15.876.000 Byte</p>
+                <p>15.876.000 ÷ 1.048.576 = <strong>15,14 MB</strong>.</p>
+              </div>
+              <div class="rounded-lg border-2 border-ink-black bg-light-surface-container-lowest p-3">
+                <h4 class="font-title text-title-md">Stereo • 5 menit • 48.000 Hz • 24 bit</h4>
+                <p class="mt-1">Durasi = 300 detik; kanal = 2.</p>
+                <p class="mt-1 font-mono">300 × 48.000 × (24 ÷ 8) × 2 = 86.400.000 Byte</p>
+                <p>86.400.000 ÷ 1.048.576 = <strong>82,40 MB</strong>.</p>
+              </div>
+              <div class="rounded-lg border-2 border-ink-black bg-light-surface-container-lowest p-3">
+                <h4 class="font-title text-title-md">Podcast stereo • 5 menit • 44.100 Hz • 24 bit</h4>
+                <p class="mt-1 font-mono">300 × 44.100 × (24 ÷ 8) × 2 = 79.380.000 Byte</p>
+                <p>79.380.000 ÷ 1.048.576 = <strong>75,70 MB</strong>.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="rounded-xl border-2 border-ink-black bg-light-surface-container-low p-4">
+            <h3 class="mb-3 font-headline text-headline-sm">5. Latihan M10: Mencari Durasi Rekaman</h3>
+            <p class="text-body-md">File stereo = 105.840.000 Byte; sampling rate = 44.100 Hz; resolusi = 16 bit; jumlah kanal = 2.</p>
+            <div class="math-block">
+              <strong>Durasi (detik)</strong><span>=</span><strong>Ukuran file</strong><span>÷</span><strong>[Sampling rate × (Bit depth ÷ 8) × Kanal]</strong>
+            </div>
+            <p class="text-body-md">105.840.000 ÷ [44.100 × (16 ÷ 8) × 2] = 600 detik.</p>
+            <p class="text-body-md">600 ÷ 60 = <strong>10 menit</strong>.</p>
+          </section>
+
+          <aside class="rounded-xl border-2 border-ink-black bg-sky-blue/20 p-4 text-body-md">
+            <strong>Langkah mengerjakan:</strong> samakan satuan Hz dan detik, hitung byte per sampel, kalikan jumlah kanal, lalu konversikan Byte ke KB/MB. Jika yang dicari durasi, ubah rumus menjadi ukuran file dibagi laju data per detik.
+          </aside>
+        </div>
+      `
+    });
+
     // ==================== STATE MANAGEMENT & LOCALSTORAGE ====================
     const STORAGE_KEYS = {
       POINTS: 'bi_quiz_points_v1',
@@ -4509,7 +4942,7 @@
       activeCourseId: null,
       homeCatFilter: 'semua',
       globalSearch: '',
-      selectedCats: new Set(CATEGORIES.map(c => c.id)),
+      selectedCats: new Set(CATEGORIES.filter(c => c.group !== 'esai').map(c => c.id)),
       questionCount: 'all', // 10 | 25 | 50 | 'all'
       quizMode: 'latihan',  // 'latihan' | 'ujian'
       activeSummaryId: 'p1',
@@ -4542,6 +4975,7 @@
     }
 
     function getCategoryCount(catId) {
+      if (catId === 'sm_essay') return ESSAY_QUESTIONS.length;
       return QUESTIONS.filter(q => q.cat === catId).length;
     }
 
@@ -4701,7 +5135,7 @@
         grid.innerHTML = `
           <div class="bg-light-surface-container-lowest border-2 border-ink-black rounded-xl p-gutter-xl text-center hard-shadow">
             <p class="font-headline text-headline-sm text-ink-black mb-1">Mata kuliah tidak ditemukan</p>
-            <p class="font-body text-body-md text-light-on-surface-variant">Saat ini tersedia mata kuliah Business Intelligence dan Sistem Penunjang Keputusan.</p>
+            <p class="font-body text-body-md text-light-on-surface-variant">Saat ini tersedia mata kuliah Business Intelligence, Sistem Penunjang Keputusan, dan Sistem Multimedia.</p>
           </div>
         `;
         return;
@@ -4772,7 +5206,7 @@
 
     function openCourseQuiz(courseId) {
       appState.activeCourseId = courseId;
-      appState.selectedCats = new Set(CATEGORIES.filter(c => c.courseId === courseId).map(c => c.id));
+      appState.selectedCats = new Set(CATEGORIES.filter(c => c.courseId === courseId && c.group !== 'esai').map(c => c.id));
       appState.questionCount = 'all';
       navigateTo('kuis');
       showQuizConfig();
@@ -4826,6 +5260,7 @@
       document.getElementById('quiz-course-icon').textContent = activeCourse ? activeCourse.icon : 'quiz';
       document.getElementById('quiz-config-screen').classList.remove('hidden');
       document.getElementById('quiz-runner-screen').classList.add('hidden');
+      document.getElementById('essay-practice-screen').classList.add('hidden');
       document.getElementById('quiz-result-screen').classList.add('hidden');
       renderConfigCategories();
       renderConfigControls();
@@ -4871,7 +5306,7 @@
         ? CATEGORIES.filter(cat => cat.courseId === appState.activeCourseId)
         : CATEGORIES;
       if (selectAll) {
-        appState.selectedCats = new Set(categories.map(c => c.id));
+        appState.selectedCats = new Set(categories.filter(c => c.group !== 'esai').map(c => c.id));
       } else {
         appState.selectedCats.clear();
       }
@@ -4880,7 +5315,7 @@
     }
 
     function getSelectedPoolCount() {
-      return QUESTIONS.filter(q => appState.selectedCats.has(q.cat)).length;
+      return [...appState.selectedCats].reduce((total, catId) => total + getCategoryCount(catId), 0);
     }
 
     function updateConfigSummaryText() {
@@ -4930,8 +5365,15 @@
       }
 
       const isLatihan = appState.quizMode === 'latihan';
+      const essaySelected = appState.selectedCats.has('sm_essay');
+      const otherCategorySelected = [...appState.selectedCats].some(catId => catId !== 'sm_essay');
+      const essayConflict = essaySelected && otherCategorySelected;
+      const essayOnly = essaySelected && !otherCategorySelected;
       const btnLat = document.getElementById('mode-btn-latihan');
       const btnUji = document.getElementById('mode-btn-ujian');
+      document.getElementById('config-question-count-panel').classList.toggle('hidden', essayOnly);
+      document.getElementById('config-shuffle-info').classList.toggle('hidden', essayOnly);
+      document.getElementById('config-essay-note').classList.toggle('hidden', !essayConflict);
 
       btnLat.className = isLatihan
         ? 'py-2.5 px-3 rounded-lg font-label text-label-lg bg-light-primary text-light-on-primary border-2 border-ink-black transition-colors flex items-center justify-center gap-1.5'
@@ -4941,10 +5383,12 @@
         ? 'py-2.5 px-3 rounded-lg font-label text-label-lg bg-coral-orange text-ink-black border-2 border-ink-black transition-colors flex items-center justify-center gap-1.5'
         : 'py-2.5 px-3 rounded-lg font-label text-label-lg text-ink-black hover:bg-light-surface-container-lowest transition-colors flex items-center justify-center gap-1.5';
 
-      document.getElementById('btn-start-quiz-label').textContent = isLatihan ? 'Mulai Latihan' : 'Mulai Ujian';
       const startBtn = document.getElementById('btn-start-quiz');
-      startBtn.disabled = total === 0;
-      startBtn.classList.toggle('opacity-40', total === 0);
+      startBtn.disabled = total === 0 || essayConflict;
+      startBtn.classList.toggle('opacity-40', total === 0 || essayConflict);
+      document.getElementById('btn-start-quiz-label').textContent = essayOnly
+        ? 'Mulai Latihan Esai'
+        : (essayConflict ? 'Pisahkan kategori esai' : (isLatihan ? 'Mulai Latihan' : 'Mulai Ujian'));
     }
 
     function renderQuizHistory() {
@@ -4985,9 +5429,108 @@
     function startConfiguredQuiz() {
       const cats = [...appState.selectedCats];
       if (cats.length === 0) return;
+      if (cats.includes('sm_essay')) {
+        if (cats.length > 1) return;
+        launchEssayPractice();
+        return;
+      }
       const poolCount = getSelectedPoolCount();
       const targetCount = appState.questionCount === 'all' ? poolCount : Math.min(appState.questionCount, poolCount);
       launchQuiz(targetCount, appState.quizMode, cats);
+    }
+
+    function launchEssayPractice() {
+      document.getElementById('quiz-config-screen').classList.add('hidden');
+      document.getElementById('quiz-runner-screen').classList.add('hidden');
+      document.getElementById('quiz-result-screen').classList.add('hidden');
+      document.getElementById('essay-practice-screen').classList.remove('hidden');
+      renderEssayPractice();
+    }
+
+    function renderEssayPractice() {
+      const container = document.getElementById('essay-practice-list');
+      container.innerHTML = ESSAY_QUESTIONS.map((item, index) => {
+        const prompt = `
+          <div class="flex items-start gap-3">
+            <span class="shrink-0 rounded-lg border-2 border-ink-black bg-sunshine-yellow px-2.5 py-1 font-mono text-mono-md">Esai ${index + 1}</span>
+            <h3 class="font-title text-title-md text-ink-black">${item.prompt}</h3>
+          </div>`;
+        let exercise = '';
+        let guide = '';
+
+        if (item.type === 'written') {
+          exercise = `
+            <textarea rows="5" class="w-full rounded-xl border-2 border-ink-black bg-light-surface-container-low p-3 font-body text-body-md focus:ring-light-primary" placeholder="Tuliskan jawabanmu di sini..."></textarea>
+            <button type="button" onclick="toggleEssayGuide(${index})" class="self-start rounded-full border-2 border-ink-black bg-light-primary px-4 py-2 font-label text-label-sm text-light-on-primary hover:bg-ink-black">Tampilkan rubrik jawaban</button>`;
+          guide = `<ul class="list-disc space-y-1 pl-5 text-body-md">${item.rubric.map(point => `<li>${point}</li>`).join('')}</ul>`;
+        } else if (item.type === 'classify') {
+          exercise = `
+            <div class="flex flex-col gap-2">${item.items.map((statement, itemIndex) => `
+              <label class="grid grid-cols-1 gap-2 rounded-lg border-2 border-ink-black bg-light-surface-container-low p-3 sm:grid-cols-[1fr_auto] sm:items-center">
+                <span class="font-body text-body-md">${statement.text}</span>
+                <select id="essay-input-${index}-${itemIndex}" class="rounded-lg border-2 border-ink-black bg-white font-body text-body-md">
+                  <option value="">Pilih kategori</option>
+                  <option value="Bitmap">Bitmap</option>
+                  <option value="Vektor">Vektor</option>
+                </select>
+              </label>`).join('')}</div>
+            <button type="button" onclick="checkEssayAnswer(${index})" class="self-start rounded-full border-2 border-ink-black bg-light-primary px-4 py-2 font-label text-label-sm text-light-on-primary hover:bg-ink-black">Periksa klasifikasi</button>`;
+          guide = `<ol class="list-decimal space-y-1 pl-5 text-body-md">${item.items.map(statement => `<li><strong>${statement.answer}:</strong> ${statement.text}</li>`).join('')}</ol>`;
+        } else {
+          exercise = `
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">${item.inputs.map((input, inputIndex) => `
+              <label class="flex flex-col gap-1 font-label text-label-sm text-ink-black">
+                ${input.label} (${input.unit})
+                <input id="essay-input-${index}-${inputIndex}" type="number" step="any" class="rounded-lg border-2 border-ink-black bg-white px-3 py-2 font-mono text-mono-md" placeholder="Masukkan angka">
+              </label>`).join('')}</div>
+            <button type="button" onclick="checkEssayAnswer(${index})" class="self-start rounded-full border-2 border-ink-black bg-light-primary px-4 py-2 font-label text-label-sm text-light-on-primary hover:bg-ink-black">Periksa jawaban</button>`;
+          guide = `<p class="font-body text-body-md">${item.explanation}</p>`;
+        }
+
+        return `
+          <article class="flex flex-col gap-4 rounded-xl border-2 border-ink-black bg-light-surface-container-lowest p-4 md:p-5">
+            ${prompt}
+            ${exercise}
+            <div id="essay-feedback-${index}" class="hidden rounded-lg border-2 border-ink-black bg-sunshine-yellow/35 p-3 font-body text-body-md"></div>
+            <div id="essay-guide-${index}" class="hidden rounded-lg border-2 border-ink-black bg-light-surface-container-low p-3">
+              <p class="mb-2 font-label text-label-sm text-light-primary">Panduan jawaban</p>${guide}
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    function checkEssayAnswer(index) {
+      const item = ESSAY_QUESTIONS[index];
+      const feedback = document.getElementById(`essay-feedback-${index}`);
+      let isCorrect = true;
+      let hasAnswer = true;
+
+      if (item.type === 'classify') {
+        item.items.forEach((statement, inputIndex) => {
+          const value = document.getElementById(`essay-input-${index}-${inputIndex}`).value;
+          if (!value) hasAnswer = false;
+          if (value !== statement.answer) isCorrect = false;
+        });
+      } else if (item.type === 'numeric') {
+        item.inputs.forEach((answer, inputIndex) => {
+          const rawValue = document.getElementById(`essay-input-${index}-${inputIndex}`).value;
+          const value = rawValue === '' ? NaN : Number(rawValue);
+          if (!Number.isFinite(value)) hasAnswer = false;
+          if (!Number.isFinite(value) || Math.abs(value - answer.answer) > answer.tolerance) isCorrect = false;
+        });
+      } else {
+        return;
+      }
+
+      feedback.classList.remove('hidden');
+      feedback.textContent = !hasAnswer
+        ? 'Lengkapi semua jawaban terlebih dahulu.'
+        : (isCorrect ? 'Benar! Lihat panduan untuk langkah atau alasan jawabannya.' : 'Belum tepat. Periksa kembali jawaban, lalu buka panduan untuk membandingkan.');
+      if (hasAnswer) document.getElementById(`essay-guide-${index}`).classList.remove('hidden');
+    }
+
+    function toggleEssayGuide(index) {
+      document.getElementById(`essay-guide-${index}`).classList.toggle('hidden');
     }
 
     function launchQuiz(targetCount, mode, catIds) {
@@ -5126,7 +5669,7 @@
       document.getElementById('runner-answered-count').textContent = `${answeredCount}/${total}`;
 
       // Options rendering
-      const letters = ['A', 'B', 'C', 'D'];
+      const letters = ['A', 'B', 'C', 'D', 'E'];
       const chosenIdx = qz.answers[idx];
       const isLatihanEvaluated = qz.mode === 'latihan' && chosenIdx !== null;
 
@@ -5353,7 +5896,7 @@
         btn.classList.toggle('text-ink-black', !isAct);
       });
 
-      const letters = ['A', 'B', 'C', 'D'];
+      const letters = ['A', 'B', 'C', 'D', 'E'];
       const qz = appState.quiz;
       const list = document.getElementById('result-review-list');
 
