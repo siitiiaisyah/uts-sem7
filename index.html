@@ -954,6 +954,7 @@
         shortTitle: 'SDLC',
         subtitle: '25 soal pilihan ganda • Konsep, tahapan, desain, pengujian, deployment, dan maintenance',
         badgeColor: 'bg-coral-orange text-ink-black',
+        summaryModuleId: 'tis_sdlc',
       },
       {
         id: 'tis_cqa', courseId: 'tis',
@@ -962,6 +963,7 @@
         shortTitle: 'Continuous Quality',
         subtitle: '25 soal pilihan ganda • Shift-Left, piramida pengujian, CI/CD, Quality Gates, dan DevSecOps',
         badgeColor: 'bg-sky-blue text-ink-black',
+        summaryModuleId: 'tis_cqa',
       },
       {
         id: 'tis_spk', courseId: 'tis',
@@ -970,6 +972,7 @@
         shortTitle: 'Pemodelan Matematika SPK',
         subtitle: '20 soal pilihan ganda • Elemen model matematika, heuristik, simulasi, dan Collaborative DSS',
         badgeColor: 'bg-light-primary text-light-on-primary',
+        summaryModuleId: 'tis_spk',
       },
       {
         id: 'tis_sdlc_essay', courseId: 'tis',
@@ -978,6 +981,7 @@
         shortTitle: 'Esai SDLC',
         subtitle: '10 soal esai • Jawaban referensi dan pencocokan kata kunci',
         badgeColor: 'bg-coral-orange text-ink-black',
+        summaryModuleId: 'tis_sdlc',
       },
       {
         id: 'tis_cqa_essay', courseId: 'tis',
@@ -986,6 +990,7 @@
         shortTitle: 'Esai Continuous Quality',
         subtitle: '10 soal esai • Jawaban referensi dan pencocokan kata kunci',
         badgeColor: 'bg-sky-blue text-ink-black',
+        summaryModuleId: 'tis_cqa',
       },
       {
         id: 'tis_spk_essay', courseId: 'tis',
@@ -994,6 +999,7 @@
         shortTitle: 'Esai Pemodelan SPK',
         subtitle: '5 soal esai • Jawaban referensi dan pencocokan kata kunci',
         badgeColor: 'bg-light-primary text-light-on-primary',
+        summaryModuleId: 'tis_spk',
       },
       // --- Sistem Terdistribusi ---
       {
@@ -4837,6 +4843,235 @@
         `
       }
     ];
+
+    SUMMARY_MODULES.push({
+      id: 'tis_sdlc',
+      courseId: 'tis',
+      quizCatId: 'tis_sdlc',
+      badge: 'Bagian 1',
+      title: 'Konsep Dasar & Tahapan SDLC',
+      subtitle: 'Kerangka terstruktur untuk merancang, menguji, merilis, dan memelihara perangkat lunak',
+      keywords: 'sdlc software development life cycle planning requirements analysis srs desain hld lld dfd flowchart uml wireframe mockup erd coding unit test testing black box white box integration uat deployment maintenance hotfix patching',
+      html: `
+        <div class="space-y-6">
+          <section class="rounded-xl border-2 border-ink-black bg-coral-orange/30 p-4">
+            <h3 class="mb-2 font-headline text-headline-sm">1. Definisi & Peran SDLC</h3>
+            <p class="text-body-md"><strong>Software Development Life Cycle (SDLC)</strong> adalah kerangka kerja terstruktur bagi tim IT untuk merancang, menguji, merilis, dan memelihara perangkat lunak berkualitas tinggi secara tepat waktu dan hemat biaya.</p>
+            <div class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="p-3 rounded-lg border-2 border-ink-black bg-light-surface-container-lowest text-center"><strong>Panduan kerja</strong><br><span class="text-body-md">Alur dan tanggung jawab terukur</span></div>
+              <div class="p-3 rounded-lg border-2 border-ink-black bg-light-surface-container-lowest text-center"><strong>Jaminan kualitas</strong><br><span class="text-body-md">Produk sesuai kebutuhan</span></div>
+              <div class="p-3 rounded-lg border-2 border-ink-black bg-light-surface-container-lowest text-center"><strong>Kontrol proyek</strong><br><span class="text-body-md">Biaya dan jadwal terkendali</span></div>
+            </div>
+          </section>
+
+          <section class="rounded-xl border-2 border-ink-black bg-light-surface-container-low p-4">
+            <h3 class="mb-3 font-headline text-headline-sm">2. Tujuh Tahapan SDLC</h3>
+            <ol class="grid grid-cols-1 md:grid-cols-2 gap-2.5 list-none">
+              <li class="p-3 rounded-lg border-2 border-ink-black bg-light-surface-container-lowest"><strong>1. Planning:</strong> strategi bisnis, estimasi sumber daya/jadwal, kelayakan teknis-finansial-operasional, dan risiko awal.</li>
+              <li class="p-3 rounded-lg border-2 border-ink-black bg-light-surface-container-lowest"><strong>2. Requirements:</strong> wawancara & observasi; hasilnya SRS sebagai kontrak acuan resmi.</li>
+              <li class="p-3 rounded-lg border-2 border-ink-black bg-light-surface-container-lowest"><strong>3. System Design:</strong> arsitektur/alur data, UI/UX, ERD, bahasa pemrograman, framework, dan DBMS.</li>
+              <li class="p-3 rounded-lg border-2 border-ink-black bg-light-surface-container-lowest"><strong>4. Coding:</strong> menerjemahkan desain, clean code/convention, integrasi API, dan unit testing dasar.</li>
+              <li class="p-3 rounded-lg border-2 border-ink-black bg-light-surface-container-lowest"><strong>5. Testing:</strong> black-box, white-box, integration testing, dan UAT bersama end-user.</li>
+              <li class="p-3 rounded-lg border-2 border-ink-black bg-light-surface-container-lowest"><strong>6. Deployment:</strong> staging ke produksi, migrasi data/configuration, dan pelatihan pengguna.</li>
+              <li class="p-3 rounded-lg border-2 border-ink-black bg-light-surface-container-lowest md:col-span-2"><strong>7. Maintenance:</strong> hotfix untuk bug operasional, patching keamanan berkala, optimasi, dan penambahan fitur.</li>
+            </ol>
+          </section>
+
+          <section class="rounded-xl border-2 border-ink-black bg-light-surface-container-low p-4">
+            <h3 class="mb-2 font-headline text-headline-sm">3. Requirements dan Desain Sistem</h3>
+            <ul class="list-disc space-y-1.5 pl-5 text-body-md">
+              <li><strong>SRS</strong> memuat kebutuhan <strong>fungsional</strong> (login, transaksi, laporan) dan <strong>non-fungsional</strong> (performa, keamanan, reliabilitas).</li>
+              <li><strong>Arsitektur & alur data:</strong> HLD, LLD, DFD, flowchart, UML Class/Sequence Diagram.</li>
+              <li><strong>UI/UX:</strong> wireframe dan mockup untuk interaksi yang intuitif.</li>
+              <li><strong>Database & teknologi:</strong> ERD, bahasa pemrograman, framework, dan DBMS.</li>
+            </ul>
+          </section>
+
+          <section class="rounded-xl border-2 border-ink-black bg-light-surface-container-low p-4">
+            <h3 class="mb-2 font-headline text-headline-sm">4. Jenis Pengujian yang Sering Tertukar</h3>
+            <div class="overflow-x-auto rounded-lg border-2 border-ink-black">
+              <table class="w-full min-w-[620px] border-collapse text-left text-body-md">
+                <thead class="bg-sunshine-yellow"><tr><th class="border-b-2 border-r border-ink-black p-3">Jenis</th><th class="border-b-2 border-r border-ink-black p-3">Fokus</th><th class="border-b-2 border-ink-black p-3">Cara Mengingat</th></tr></thead>
+                <tbody class="bg-light-surface-container-lowest">
+                  <tr><th class="border-b border-r border-ink-black p-3">Black-Box</th><td class="border-b border-r border-ink-black p-3">Input dan output tanpa melihat kode</td><td class="border-b border-ink-black p-3">Isi kotak tidak terlihat</td></tr>
+                  <tr><th class="border-b border-r border-ink-black p-3">White-Box</th><td class="border-b border-r border-ink-black p-3">Alur logika, struktur internal, code coverage</td><td class="border-b border-ink-black p-3">Isi kodenya terlihat</td></tr>
+                  <tr><th class="border-b border-r border-ink-black p-3">Unit</th><td class="border-b border-r border-ink-black p-3">Komponen atau fungsi terkecil</td><td class="border-b border-ink-black p-3">Developer menguji satu satuan</td></tr>
+                  <tr><th class="border-b border-r border-ink-black p-3">Integration</th><td class="border-b border-r border-ink-black p-3">Interaksi antar modul yang digabungkan</td><td class="border-b border-ink-black p-3">Cek koneksi modul</td></tr>
+                  <tr><th class="border-r border-ink-black p-3">UAT</th><td class="border-r border-ink-black p-3">Persetujuan akhir kelayakan oleh end-user</td><td class="p-3">Validasi pengguna bisnis</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="rounded-xl border-2 border-ink-black bg-sunshine-yellow/30 p-4">
+            <h3 class="mb-2 font-headline text-headline-sm">Urutan Wajib Hafal</h3>
+            <p class="font-mono text-mono-md">Planning → Requirements → Design → Coding → Testing → Deployment → Maintenance</p>
+            <p class="mt-2 text-body-md">SDLC penting untuk proses terencana, mutu dan risiko terkendali, anggaran/estimasi terukur, serta nilai jangka panjang aplikasi.</p>
+          </section>
+        </div>
+      `
+    });
+
+    SUMMARY_MODULES.push({
+      id: 'tis_cqa',
+      courseId: 'tis',
+      quizCatId: 'tis_cqa',
+      badge: 'Bagian 2',
+      title: 'Continuous Quality Architecture',
+      subtitle: 'Shift-Left, CI/CD, Piramida Pengujian, Quality Gates, dan DevSecOps',
+      keywords: 'shift-left continuous testing ci cd quality gate 100x cost rule piramida unit api integration ui end-to-end pre-commit pull request build staging devsecops sast sca dast secrets scanning sonarqube playwright k6',
+      html: `
+        <div class="space-y-6">
+          <section class="rounded-xl border-2 border-ink-black bg-sky-blue/30 p-4">
+            <h3 class="mb-2 font-headline text-headline-sm">1. Masalah Pengujian Tradisional & 100x Cost Rule</h3>
+            <p class="text-body-md">Menguji setelah kode selesai menciptakan bottleneck, menumpuk technical debt, dan context-switching dapat menggerus produktivitas developer sekitar <strong>40–60%</strong>.</p>
+            <div class="mt-3 grid grid-cols-2 md:grid-cols-4 gap-2.5">
+              <div class="p-3 rounded-lg border-2 border-ink-black bg-light-surface-container-lowest text-center"><strong>Desain</strong><br>$10 / 5 menit</div>
+              <div class="p-3 rounded-lg border-2 border-ink-black bg-light-surface-container-lowest text-center"><strong>Coding</strong><br>$50–$100</div>
+              <div class="p-3 rounded-lg border-2 border-ink-black bg-light-surface-container-lowest text-center"><strong>QA</strong><br>$100–$250</div>
+              <div class="p-3 rounded-lg border-2 border-ink-black bg-light-surface-container-lowest text-center"><strong>Produksi</strong><br>$10.000+</div>
+            </div>
+          </section>
+
+          <section class="rounded-xl border-2 border-ink-black bg-light-surface-container-low p-4">
+            <h3 class="mb-2 font-headline text-headline-sm">2. Shift-Left Testing</h3>
+            <p class="text-body-md">Shift-Left adalah filosofi untuk memindahkan validasi, keamanan, dan pengujian sedini mungkin ke awal SDLC—bukan nama alat tertentu.</p>
+            <ul class="mt-2 list-disc space-y-1.5 pl-5 text-body-md">
+              <li>Validasi dimulai sejak requirements.</li>
+              <li>Tanggung jawab bersama Developer, QA, dan DevOps.</li>
+              <li>Umpan balik muncul dalam hitungan menit melalui CI/CD.</li>
+              <li>Lebih dari <strong>80% pengujian otomatis</strong>.</li>
+            </ul>
+            <div class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              <div class="p-3 rounded-lg border-2 border-ink-black bg-light-surface-container-lowest"><strong>Tradisional:</strong> pengujian dimajukan dalam alur Waterfall.</div>
+              <div class="p-3 rounded-lg border-2 border-ink-black bg-light-surface-container-lowest"><strong>Inkremental/Agile:</strong> pengujian menyatu di setiap Sprint.</div>
+              <div class="p-3 rounded-lg border-2 border-ink-black bg-light-surface-container-lowest"><strong>Model-Based:</strong> arsitektur dan spesifikasi diuji sebelum koding.</div>
+              <div class="p-3 rounded-lg border-2 border-ink-black bg-light-surface-container-lowest"><strong>DevOps/Continuous:</strong> otomatisasi penuh pada pipeline CI/CD.</div>
+            </div>
+          </section>
+
+          <section class="rounded-xl border-2 border-ink-black bg-light-surface-container-low p-4">
+            <h3 class="mb-3 font-headline text-headline-sm">3. Piramida Pengujian</h3>
+            <div class="space-y-2">
+              <div class="mx-auto max-w-md rounded-lg border-2 border-ink-black bg-coral-orange p-3 text-center"><strong>UI / End-to-End</strong><br>2 detik ke atas • lambat dan rapuh • jumlah terbatas</div>
+              <div class="mx-auto max-w-lg rounded-lg border-2 border-ink-black bg-sunshine-yellow p-3 text-center"><strong>API / Integration</strong><br>100ms–2s • cek interaksi antar layanan/modul</div>
+              <div class="rounded-lg border-2 border-ink-black bg-light-primary text-light-on-primary p-3 text-center"><strong>Unit Test</strong><br>&lt;100ms • jumlah masif • eksekusi tercepat • biaya termurah</div>
+            </div>
+          </section>
+
+          <section class="rounded-xl border-2 border-ink-black bg-light-surface-container-low p-4">
+            <h3 class="mb-2 font-headline text-headline-sm">4. Pipeline CI/CD & Quality Gates</h3>
+            <ol class="list-decimal space-y-1.5 pl-5 text-body-md">
+              <li><strong>Pre-Commit:</strong> linter dan unit test cepat di laptop developer.</li>
+              <li><strong>Pull Request Gate:</strong> full unit test dan SAST (mis. SonarQube).</li>
+              <li><strong>Build:</strong> integrasi dependensi dan API test automation.</li>
+              <li><strong>Staging/Pre-Prod:</strong> smoke test kritis dan performance baseline memakai Playwright/k6.</li>
+            </ol>
+            <p class="mt-3 text-body-md"><strong>Quality Gate</strong> adalah pemeriksaan otomatis berbasis ambang: coverage minimum 80% dan pass rate minimum 95%. Jika gagal, sistem memblokir merge dengan status <strong>MERGE BLOCKED</strong>.</p>
+          </section>
+
+          <section class="rounded-xl border-2 border-ink-black bg-light-surface-container-low p-4">
+            <h3 class="mb-2 font-headline text-headline-sm">5. Lapisan Keamanan DevSecOps</h3>
+            <div class="overflow-x-auto rounded-lg border-2 border-ink-black">
+              <table class="w-full min-w-[620px] border-collapse text-left text-body-md">
+                <thead class="bg-sunshine-yellow"><tr><th class="border-b-2 border-r border-ink-black p-3">Teknik</th><th class="border-b-2 border-r border-ink-black p-3">Tahap</th><th class="border-b-2 border-ink-black p-3">Yang Diperiksa</th></tr></thead>
+                <tbody class="bg-light-surface-container-lowest">
+                  <tr><th class="border-b border-r border-ink-black p-3">Secrets Scanning</th><td class="border-b border-r border-ink-black p-3">Pre-commit</td><td class="border-b border-ink-black p-3">Password/API key bocor ke repositori</td></tr>
+                  <tr><th class="border-b border-r border-ink-black p-3">SAST</th><td class="border-b border-r border-ink-black p-3">Commit/PR Gate</td><td class="border-b border-ink-black p-3">Kode sumber secara statis</td></tr>
+                  <tr><th class="border-b border-r border-ink-black p-3">SCA</th><td class="border-b border-r border-ink-black p-3">Build</td><td class="border-b border-ink-black p-3">Dependensi/pustaka pihak ketiga</td></tr>
+                  <tr><th class="border-r border-ink-black p-3">DAST</th><td class="border-r border-ink-black p-3">Staging</td><td class="p-3">Serangan dinamis pada aplikasi berjalan</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-3 text-body-md"><strong>$4,5 juta:</strong> rata-rata kerugian pelanggaran data. European Investment Bank menghemat $700.000/tahun dan menurunkan waktu rilis 2.000+ jam menjadi sekitar 400 jam. Pick n Pay mempercepat rilis dari bulanan menjadi mingguan dengan uptime 99,9%.</p>
+          </section>
+
+          <section class="rounded-xl border-2 border-ink-black bg-sunshine-yellow/30 p-4">
+            <h3 class="mb-2 font-headline text-headline-sm">Sintesis</h3>
+            <p class="text-body-md"><strong>Shift-Left</strong> = strategi waktunya • <strong>Continuous Testing/CI-CD</strong> = mesin penggeraknya • <strong>Quality Gates</strong> = aturan matematisnya • <strong>DevSecOps</strong> = budaya dan perisainya.</p>
+          </section>
+        </div>
+      `
+    });
+
+    SUMMARY_MODULES.push({
+      id: 'tis_spk',
+      courseId: 'tis',
+      quizCatId: 'tis_spk',
+      badge: 'Bagian 3',
+      title: 'Pemodelan Matematika SPK',
+      subtitle: 'Data informed decision, elemen model, heuristik, simulasi, prototyping, dan Collaborative DSS',
+      keywords: 'spk data informed decision ask acquire analyze apply announce assess variabel parameter fungsi tujuan kendala asumsi heuristik simulasi prototyping sdlc dbms mms saw wp topsis collaborative dss gdss',
+      html: `
+        <div class="space-y-6">
+          <section class="rounded-xl border-2 border-ink-black bg-light-primary/10 p-4">
+            <h3 class="mb-2 font-headline text-headline-sm">1. Siklus Data Informed Decision Making</h3>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-2.5 text-center">
+              <div class="p-3 rounded-lg border-2 border-ink-black bg-light-surface-container-lowest"><strong>Ask</strong><br><span class="text-body-md">Rumusan pertanyaan</span></div>
+              <div class="p-3 rounded-lg border-2 border-ink-black bg-light-surface-container-lowest"><strong>Acquire</strong><br><span class="text-body-md">Cari data terbaik</span></div>
+              <div class="p-3 rounded-lg border-2 border-ink-black bg-light-surface-container-lowest"><strong>Analyze</strong><br><span class="text-body-md">Analisis kritis</span></div>
+              <div class="p-3 rounded-lg border-2 border-ink-black bg-light-surface-container-lowest"><strong>Apply</strong><br><span class="text-body-md">Gabung dengan keahlian</span></div>
+              <div class="p-3 rounded-lg border-2 border-ink-black bg-light-surface-container-lowest"><strong>Announce</strong><br><span class="text-body-md">Putuskan & komunikasi</span></div>
+              <div class="p-3 rounded-lg border-2 border-ink-black bg-light-surface-container-lowest"><strong>Assess</strong><br><span class="text-body-md">Pantau hasil</span></div>
+            </div>
+          </section>
+
+          <section class="rounded-xl border-2 border-ink-black bg-light-surface-container-low p-4">
+            <h3 class="mb-2 font-headline text-headline-sm">2. Lima Elemen Model Matematika</h3>
+            <ul class="list-disc space-y-1.5 pl-5 text-body-md">
+              <li><strong>Variabel:</strong> unsur yang nilainya tidak tetap dan berubah.</li>
+              <li><strong>Parameter:</strong> nilai tetap yang sudah diketahui.</li>
+              <li><strong>Fungsi tujuan:</strong> target optimasi yang ingin dicapai.</li>
+              <li><strong>Kendala:</strong> batasan yang wajib dipenuhi.</li>
+              <li><strong>Asumsi:</strong> kondisi yang dianggap benar untuk penyederhanaan model.</li>
+            </ul>
+          </section>
+
+          <section class="rounded-xl border-2 border-ink-black bg-light-surface-container-low p-4">
+            <h3 class="mb-2 font-headline text-headline-sm">3. Heuristik & Simulasi</h3>
+            <p class="text-body-md"><strong>Pemrograman heuristik</strong> menggunakan aturan praktis untuk menemukan solusi dengan cepat saat metode klasik terlalu lambat atau gagal. Kelebihannya cepat dan efisien, tetapi mengorbankan optimalitas. Contoh: rute, machine learning, desain jaringan, jadwal, dan inventaris.</p>
+            <p class="mt-3 text-body-md"><strong>Simulasi SPK</strong> mengevaluasi dampak keputusan melalui skenario: pemetaan faktor keputusan → eksekusi skenario → evaluasi kualitas dan risiko.</p>
+          </section>
+
+          <section class="rounded-xl border-2 border-ink-black bg-light-surface-container-low p-4">
+            <h3 class="mb-2 font-headline text-headline-sm">4. SDLC Tradisional vs Prototyping</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="p-3 rounded-lg border-2 border-ink-black bg-light-surface-container-lowest"><strong>SDLC tradisional:</strong> sekuensial dan linier. Kurang fleksibel, umpan balik terlambat, serta berisiko tinggi (42% proyek dibatalkan).</div>
+              <div class="p-3 rounded-lg border-2 border-ink-black bg-light-surface-container-lowest"><strong>Prototyping:</strong> versi awal untuk validasi cepat.</div>
+              <div class="p-3 rounded-lg border-2 border-ink-black bg-light-surface-container-lowest"><strong>Early Sample:</strong> validasi konsep dasar.</div>
+              <div class="p-3 rounded-lg border-2 border-ink-black bg-light-surface-container-lowest"><strong>Model:</strong> simulasi fitur utama untuk feedback desain.</div>
+              <div class="p-3 rounded-lg border-2 border-ink-black bg-light-surface-container-lowest md:col-span-2"><strong>Release:</strong> produk minimal fungsional untuk uji pasar.</div>
+            </div>
+          </section>
+
+          <section class="rounded-xl border-2 border-ink-black bg-light-surface-container-low p-4">
+            <h3 class="mb-2 font-headline text-headline-sm">5. Teknologi dan Pengembangan SPK</h3>
+            <ul class="list-disc space-y-1.5 pl-5 text-body-md">
+              <li><strong>Tingkat teknologi:</strong> Data, Model, dan Knowledge.</li>
+              <li><strong>Komponen teknis:</strong> hardware, software, interface, DBMS, dan MMS.</li>
+              <li><strong>DBMS:</strong> menyimpan dan mengelola data; <strong>MMS:</strong> mengelola model analitis.</li>
+              <li><strong>Platform modern:</strong> SPK web berbasis HTML/CSS/JS, misalnya kombinasi SAW, WP, dan TOPSIS.</li>
+            </ul>
+          </section>
+
+          <section class="rounded-xl border-2 border-ink-black bg-light-surface-container-low p-4">
+            <h3 class="mb-2 font-headline text-headline-sm">6. Individu, Tim, dan Collaborative DSS</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="p-3 rounded-lg border-2 border-ink-black bg-light-surface-container-lowest"><strong>Individu:</strong> fleksibel dan iterasi cepat, tetapi keahlian terbatas serta berisiko single point of failure.</div>
+              <div class="p-3 rounded-lg border-2 border-ink-black bg-light-surface-container-lowest"><strong>Tim:</strong> terstruktur, beragam keahlian, dan skalabel, tetapi koordinasi rumit, proses lebih lama, dan biaya SDM lebih tinggi.</div>
+            </div>
+            <p class="mt-3 text-body-md"><strong>Collaborative DSS</strong> mendukung komunikasi dan konsensus bersama. Contoh pendekatannya meliputi Communications-Driven DSS, CDM Software, MAMCA Framework, dan Neuro-Symbolic DSS.</p>
+          </section>
+
+          <section class="rounded-xl border-2 border-ink-black bg-sunshine-yellow/30 p-4">
+            <h3 class="mb-2 font-headline text-headline-sm">Quick Cheat Sheet</h3>
+            <p class="text-body-md"><strong>Urutan keputusan:</strong> Ask → Acquire → Analyze → Apply → Announce → Assess</p>
+            <p class="text-body-md"><strong>Variabel</strong> berubah; <strong>Parameter</strong> tetap dan diketahui.</p>
+            <p class="text-body-md"><strong>Fungsi tujuan</strong> yang dioptimasi; <strong>Kendala</strong> batas wajib.</p>
+          </section>
+        </div>
+      `
+    });
 
     SUMMARY_MODULES.push({
       id: 'sm_kisi',
