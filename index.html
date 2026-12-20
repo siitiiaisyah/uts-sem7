@@ -291,7 +291,7 @@
           </p>
         </section>
 
-        <!-- Mata Kuliah Cards Container (1 matkul saat ini: Business Intelligence) -->
+        <!-- Mata Kuliah Cards Container -->
         <section aria-labelledby="courses-list-heading" class="flex flex-col gap-gutter-md">
           <h2 id="courses-list-heading" class="sr-only">Daftar Mata Kuliah</h2>
           <div id="courses-grid" class="w-full">
@@ -439,7 +439,7 @@
           <section class="bg-light-surface-container-lowest border-2 border-ink-black rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg hard-shadow">
             <div class="flex flex-wrap items-start justify-between gap-3 border-b-2 border-paper-line pb-4">
               <div>
-                <span class="inline-flex px-3 py-1 rounded-full bg-coral-orange border-2 border-ink-black font-label text-label-sm text-ink-black mb-2">Sistem Multimedia • Esai</span>
+                <span id="essay-course-label" class="inline-flex px-3 py-1 rounded-full bg-coral-orange border-2 border-ink-black font-label text-label-sm text-ink-black mb-2"></span>
                 <h2 class="font-headline text-headline-md text-ink-black">Latihan Esai</h2>
                 <p class="font-body text-body-md text-light-on-surface-variant mt-1">Kerjakan dahulu, lalu periksa hasil atau buka panduan jawaban untuk evaluasi mandiri.</p>
               </div>
@@ -677,6 +677,7 @@
   </div>
 
   <script src="./distributed-systems-data.js"></script>
+  <script src="./testing-implementasi-data.js"></script>
   <script>
     // ==================== DATA MATA KULIAH (BERANDA) ====================
     const COURSES = [
@@ -736,6 +737,24 @@
         totalChapters: 1
       },
       {
+        id: 'tis',
+        title: 'Testing dan Implementasi Sistem',
+        shortTitle: 'Testing dan Implementasi Sistem',
+        icon: 'fact_check',
+        accentClass: 'bg-coral-orange',
+        summaryBadge: 'Materi Testing dan Implementasi Sistem',
+        description: 'Konsep dasar dan tahapan SDLC, Continuous Quality Architecture, serta pemodelan matematika dalam SPK.',
+        highlights: [
+          '70 soal pilihan ganda dalam 3 bagian',
+          '25 soal esai dengan kata kunci dan jawaban referensi',
+          'Konsep Dasar & Tahapan SDLC',
+          'Continuous Quality Architecture',
+          'Pemodelan Matematika SPK'
+        ],
+        totalQuestions: 95,
+        totalChapters: 3
+      },
+      {
         id: 'sd',
         title: 'Sistem Terdistribusi',
         shortTitle: 'Sistem Terdistribusi',
@@ -751,7 +770,7 @@
       }
     ];
 
-    // ==================== DATA KATEGORI & 200 SOAL ====================
+    // ==================== DATA KATEGORI & SOAL ====================
     const CATEGORIES = [
       // --- Business Intelligence ---
       {
@@ -926,6 +945,55 @@
         subtitle: '20 soal • Mikrofon, EQ, mixing, kontrol kualitas, dan sinkronisasi audio',
         badgeColor: 'bg-sky-blue text-ink-black',
         summaryModuleId: 'sm_kisi',
+      },
+      // --- Testing dan Implementasi Sistem ---
+      {
+        id: 'tis_sdlc', courseId: 'tis',
+        group: 'pertemuan',
+        title: 'Bagian 1: Konsep Dasar & Tahapan SDLC',
+        shortTitle: 'SDLC',
+        subtitle: '25 soal pilihan ganda • Konsep, tahapan, desain, pengujian, deployment, dan maintenance',
+        badgeColor: 'bg-coral-orange text-ink-black',
+      },
+      {
+        id: 'tis_cqa', courseId: 'tis',
+        group: 'pertemuan',
+        title: 'Bagian 2: Continuous Quality Architecture',
+        shortTitle: 'Continuous Quality',
+        subtitle: '25 soal pilihan ganda • Shift-Left, piramida pengujian, CI/CD, Quality Gates, dan DevSecOps',
+        badgeColor: 'bg-sky-blue text-ink-black',
+      },
+      {
+        id: 'tis_spk', courseId: 'tis',
+        group: 'pertemuan',
+        title: 'Bagian 3: Pemodelan Matematika SPK',
+        shortTitle: 'Pemodelan Matematika SPK',
+        subtitle: '20 soal pilihan ganda • Elemen model matematika, heuristik, simulasi, dan Collaborative DSS',
+        badgeColor: 'bg-light-primary text-light-on-primary',
+      },
+      {
+        id: 'tis_sdlc_essay', courseId: 'tis',
+        group: 'esai',
+        title: 'Esai Bagian 1: Konsep Dasar & Tahapan SDLC',
+        shortTitle: 'Esai SDLC',
+        subtitle: '10 soal esai • Jawaban referensi dan pencocokan kata kunci',
+        badgeColor: 'bg-coral-orange text-ink-black',
+      },
+      {
+        id: 'tis_cqa_essay', courseId: 'tis',
+        group: 'esai',
+        title: 'Esai Bagian 2: Continuous Quality Architecture',
+        shortTitle: 'Esai Continuous Quality',
+        subtitle: '10 soal esai • Jawaban referensi dan pencocokan kata kunci',
+        badgeColor: 'bg-sky-blue text-ink-black',
+      },
+      {
+        id: 'tis_spk_essay', courseId: 'tis',
+        group: 'esai',
+        title: 'Esai Bagian 3: Pemodelan Matematika SPK',
+        shortTitle: 'Esai Pemodelan SPK',
+        subtitle: '5 soal esai • Jawaban referensi dan pencocokan kata kunci',
+        badgeColor: 'bg-light-primary text-light-on-primary',
       },
       // --- Sistem Terdistribusi ---
       {
@@ -3893,6 +3961,7 @@
       },
       ...MULTIMEDIA_KISI_QUESTIONS,
       ...MULTIMEDIA_VCLASS8_QUESTIONS,
+      ...globalThis.TESTING_IMPLEMENTASI_QUESTIONS,
       ...globalThis.DISTRIBUTED_SYSTEMS_QUESTIONS
     ];
 
@@ -4973,6 +5042,7 @@
     const appState = {
       activeView: 'beranda',
       activeCourseId: null,
+      activeEssayCategoryIds: [],
       homeCatFilter: 'semua',
       globalSearch: '',
       selectedCats: new Set(CATEGORIES.filter(c => c.group !== 'esai').map(c => c.id)),
@@ -5008,12 +5078,21 @@
     }
 
     function getCategoryCount(catId) {
-      if (catId === 'sm_essay') return ESSAY_QUESTIONS.length;
+      if (getCategoryById(catId)?.group === 'esai') return getEssayQuestionsForCategory(catId).length;
       return QUESTIONS.filter(q => q.cat === catId).length;
     }
 
     function getCategoryById(catId) {
       return CATEGORIES.find(c => c.id === catId);
+    }
+
+    function getEssayQuestionsForCategory(catId) {
+      if (catId === 'sm_essay') return ESSAY_QUESTIONS;
+      return globalThis.TESTING_IMPLEMENTASI_ESSAYS.filter(question => question.cat === catId);
+    }
+
+    function getActiveEssayQuestions() {
+      return appState.activeEssayCategoryIds.flatMap(getEssayQuestionsForCategory);
     }
 
     function loadPoints() {
@@ -5168,7 +5247,7 @@
         grid.innerHTML = `
           <div class="bg-light-surface-container-lowest border-2 border-ink-black rounded-xl p-gutter-xl text-center hard-shadow">
             <p class="font-headline text-headline-sm text-ink-black mb-1">Mata kuliah tidak ditemukan</p>
-            <p class="font-body text-body-md text-light-on-surface-variant">Saat ini tersedia mata kuliah Business Intelligence, Sistem Penunjang Keputusan, Sistem Multimedia, dan Sistem Terdistribusi.</p>
+            <p class="font-body text-body-md text-light-on-surface-variant">Saat ini tersedia Business Intelligence, Sistem Penunjang Keputusan, Sistem Multimedia, Testing dan Implementasi Sistem, serta Sistem Terdistribusi.</p>
           </div>
         `;
         return;
@@ -5398,8 +5477,8 @@
       }
 
       const isLatihan = appState.quizMode === 'latihan';
-      const essaySelected = appState.selectedCats.has('sm_essay');
-      const otherCategorySelected = [...appState.selectedCats].some(catId => catId !== 'sm_essay');
+      const essaySelected = [...appState.selectedCats].some(catId => getCategoryById(catId)?.group === 'esai');
+      const otherCategorySelected = [...appState.selectedCats].some(catId => getCategoryById(catId)?.group !== 'esai');
       const essayConflict = essaySelected && otherCategorySelected;
       const essayOnly = essaySelected && !otherCategorySelected;
       const btnLat = document.getElementById('mode-btn-latihan');
@@ -5462,9 +5541,10 @@
     function startConfiguredQuiz() {
       const cats = [...appState.selectedCats];
       if (cats.length === 0) return;
-      if (cats.includes('sm_essay')) {
-        if (cats.length > 1) return;
-        launchEssayPractice();
+      const essayCats = cats.filter(catId => getCategoryById(catId)?.group === 'esai');
+      if (essayCats.length > 0) {
+        if (essayCats.length !== cats.length) return;
+        launchEssayPractice(essayCats);
         return;
       }
       const poolCount = getSelectedPoolCount();
@@ -5472,7 +5552,14 @@
       launchQuiz(targetCount, appState.quizMode, cats);
     }
 
-    function launchEssayPractice() {
+    function launchEssayPractice(categoryIds) {
+      appState.activeEssayCategoryIds = categoryIds;
+      const courseIds = new Set(categoryIds.map(catId => getCategoryById(catId)?.courseId).filter(Boolean));
+      const course = courseIds.size === 1
+        ? COURSES.find(item => item.id === [...courseIds][0])
+        : null;
+      document.getElementById('essay-course-label').textContent =
+        `${course ? course.title : 'Semua Mata Kuliah'} • Esai`;
       document.getElementById('quiz-config-screen').classList.add('hidden');
       document.getElementById('quiz-runner-screen').classList.add('hidden');
       document.getElementById('quiz-result-screen').classList.add('hidden');
@@ -5482,10 +5569,11 @@
 
     function renderEssayPractice() {
       const container = document.getElementById('essay-practice-list');
-      container.innerHTML = ESSAY_QUESTIONS.map((item, index) => {
+      container.innerHTML = getActiveEssayQuestions().map((item, index) => {
+        const category = getCategoryById(item.cat || appState.activeEssayCategoryIds[0]);
         const prompt = `
           <div class="flex items-start gap-3">
-            <span class="shrink-0 rounded-lg border-2 border-ink-black bg-sunshine-yellow px-2.5 py-1 font-mono text-mono-md">Esai ${index + 1}</span>
+            <span class="shrink-0 rounded-lg border-2 border-ink-black bg-sunshine-yellow px-2.5 py-1 font-mono text-mono-md">Esai ${index + 1}${category ? ` • ${category.shortTitle}` : ''}</span>
             <h3 class="font-title text-title-md text-ink-black">${item.prompt}</h3>
           </div>`;
         let exercise = '';
@@ -5496,6 +5584,13 @@
             <textarea rows="5" class="w-full rounded-xl border-2 border-ink-black bg-light-surface-container-low p-3 font-body text-body-md focus:ring-light-primary" placeholder="Tuliskan jawabanmu di sini..."></textarea>
             <button type="button" onclick="toggleEssayGuide(${index})" class="self-start rounded-full border-2 border-ink-black bg-light-primary px-4 py-2 font-label text-label-sm text-light-on-primary hover:bg-ink-black">Tampilkan rubrik jawaban</button>`;
           guide = `<ul class="list-disc space-y-1 pl-5 text-body-md">${item.rubric.map(point => `<li>${point}</li>`).join('')}</ul>`;
+        } else if (item.type === 'written-keywords') {
+          exercise = `
+            <textarea id="essay-input-${index}" rows="5" class="w-full rounded-xl border-2 border-ink-black bg-light-surface-container-low p-3 font-body text-body-md focus:ring-light-primary" placeholder="Tuliskan jawabanmu dengan bahasamu sendiri..."></textarea>
+            <button type="button" onclick="checkEssayAnswer(${index})" class="self-start rounded-full border-2 border-ink-black bg-light-primary px-4 py-2 font-label text-label-sm text-light-on-primary hover:bg-ink-black">Cek konsep jawaban</button>`;
+          guide = `
+            <p class="mb-3 text-body-md">${item.answer}</p>
+            <p class="text-body-md"><strong>Kata kunci:</strong> ${item.keywords.join(' • ')}</p>`;
         } else if (item.type === 'classify') {
           exercise = `
             <div class="flex flex-col gap-2">${item.items.map((statement, itemIndex) => `
@@ -5533,12 +5628,22 @@
     }
 
     function checkEssayAnswer(index) {
-      const item = ESSAY_QUESTIONS[index];
+      const item = getActiveEssayQuestions()[index];
       const feedback = document.getElementById(`essay-feedback-${index}`);
       let isCorrect = true;
       let hasAnswer = true;
 
-      if (item.type === 'classify') {
+      if (item.type === 'written-keywords') {
+        const response = document.getElementById(`essay-input-${index}`).value;
+        hasAnswer = response.trim().length > 0;
+        const normalizedResponse = normalizeEssayText(response);
+        const matched = item.keywords.filter(keyword =>
+          normalizedResponse.includes(normalizeEssayText(keyword))
+        );
+        feedback.textContent = !hasAnswer
+          ? 'Tuliskan jawaban terlebih dahulu, lalu cek kembali konsep yang sudah tercakup.'
+          : `Konsep terdeteksi: ${matched.length} dari ${item.keywords.length}. Cocokkan jawabanmu dengan referensi dan kata kunci di bawah.`;
+      } else if (item.type === 'classify') {
         item.items.forEach((statement, inputIndex) => {
           const value = document.getElementById(`essay-input-${index}-${inputIndex}`).value;
           if (!value) hasAnswer = false;
@@ -5555,11 +5660,21 @@
         return;
       }
 
+      if (item.type !== 'written-keywords') {
+        feedback.textContent = !hasAnswer
+          ? 'Lengkapi semua jawaban terlebih dahulu.'
+          : (isCorrect ? 'Benar! Lihat panduan untuk langkah atau alasan jawabannya.' : 'Belum tepat. Periksa kembali jawaban, lalu buka panduan untuk membandingkan.');
+      }
       feedback.classList.remove('hidden');
-      feedback.textContent = !hasAnswer
-        ? 'Lengkapi semua jawaban terlebih dahulu.'
-        : (isCorrect ? 'Benar! Lihat panduan untuk langkah atau alasan jawabannya.' : 'Belum tepat. Periksa kembali jawaban, lalu buka panduan untuk membandingkan.');
       if (hasAnswer) document.getElementById(`essay-guide-${index}`).classList.remove('hidden');
+    }
+
+    function normalizeEssayText(value) {
+      return value.toLocaleLowerCase('id-ID')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim();
     }
 
     function toggleEssayGuide(index) {
